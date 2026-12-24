@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liam Neville</title>
+<meta name="description" content="Liam Neville, software engineer at Sift. Rummage through the drawer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23d8f043'/><path d='M5 6q9 10 0 20M27 6q-9 10 0 20' fill='none' stroke='white' stroke-width='2.5'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--blue:#1f43d1;--deep:#142f9b;--pink:#ffc4d9;--pink2:#ffb0cc;--ink:#14183a;--white:#fff;--ball:#d8f043;--red:#f0432e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:var(--white);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bagel Fat One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit;text-underline-offset:.18em}
+p{margin:0;max-width:62ch}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 48px;align-items:end;padding-block:28px 22px}
+h1{font-size:clamp(44px,7.4vw,92px)}
+header p{justify-self:end;max-width:50ch}
+
+/* The drawer */
+.drawer{position:relative;border-radius:18px;background:var(--deep);padding:16px 16px 0;box-shadow:0 0 0 3px #0f267f}
+.liner{position:relative;height:clamp(500px,66svh,700px);border-radius:10px;overflow:hidden;
+  background:repeating-linear-gradient(90deg,#ff8fb655 0 26px,#0000 26px 52px),repeating-linear-gradient(0deg,#ff8fb655 0 26px,#0000 26px 52px),var(--pink)}
+.liner::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:10px;box-shadow:inset 0 26px 0 -8px #14183a2e,inset 14px 0 0 -4px #14183a17}
+.front{display:flex;align-items:center;justify-content:center;height:78px;position:relative}
+.pull{width:min(200px,38%);height:22px;border-radius:12px;background:linear-gradient(#fbfcff,#a9b4d8);box-shadow:0 7px 0 #0c1f6b}
+.acts{position:absolute;right:0;top:17px;display:flex;gap:8px}
+.acts button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--ball);color:var(--ink);font-weight:800}
+.acts button:hover{background:#fff}
+.hint{position:absolute;left:4px;top:26px;font-weight:600}
+.thing{position:absolute;left:0;top:0;border:0;padding:0;background:none;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;will-change:transform;transform-origin:50% 50%}
+.thing:active{cursor:grabbing}
+.thing>*{display:block;pointer-events:none}
+.thing svg{overflow:visible}
+.thing b{position:absolute;left:50%;bottom:-30px;translate:-50% 0;padding:3px 12px;border-radius:14px;background:var(--ink);color:#fff;font-size:17px;white-space:nowrap;opacity:0}
+.thing:hover b,.thing:focus-visible b{opacity:1}
+.held{z-index:50!important}
+
+dialog{border:0;padding:0;width:min(520px,100% - 32px);max-height:88svh;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 18px 0 #14183a40}
+dialog::backdrop{background:#0b1b5ec7}
+dialog img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+dialog .in{padding:26px 28px 28px;display:grid;gap:14px}
+dialog h2{font-size:36px}
+dialog ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.go a,.go button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;border:0;background:var(--blue);color:#fff;font-weight:800;text-decoration:none}
+.go button{background:var(--pink);color:var(--ink)}
+.go a:hover{background:var(--ink)}
+
+/* Below the drawer */
+.band{padding-block:clamp(56px,8vw,104px)}
+.pinkb{background:var(--pink);color:var(--ink)}
+.whiteb{background:#fff;color:var(--ink)}
+h2{font-size:clamp(34px,4.6vw,52px)}
+.jobs{margin-top:36px;display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 48px;padding-block:28px;border-top:3px solid var(--ink)}
+.job h3{font-size:clamp(30px,4vw,46px)}
+.job ul{margin:12px 0 0;padding-left:20px;display:grid;gap:6px}
+.made{margin-top:36px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 28px}
+.made article{grid-column:span 2;display:grid;gap:10px;align-content:start}
+.made article:nth-child(-n+2){grid-column:span 3}
+.made img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:16px;display:block}
+.made h3{font-size:28px}
+.made a{font-weight:800;margin-right:16px}
+footer h2{font-size:clamp(40px,7vw,84px)}
+footer ul{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:20px;font-weight:600}
+footer a{display:inline-block;padding-block:8px}
+@media(max-width:760px){
+  header{grid-template-columns:1fr}header p{justify-self:start}
+  .wrap{width:calc(100% - 32px)}
+  .drawer{padding:10px 10px 0;margin-inline:-6px}
+  .hint{display:none}.acts{position:static}.pull{position:absolute;top:auto;bottom:-10px}
+  .liner{height:560px}
+  .job{grid-template-columns:1fr}
+  .made article,.made article:nth-child(-n+2){grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Liam Neville</h1>
+    <p id="bio"></p>
+  </header>
+  <div class="drawer">
+    <div class="liner" id="liner"></div>
+    <div class="front">
+      <span class="hint">Throw things around. Click one for its story.</span>
+      <span class="pull" aria-hidden="true"></span>
+      <div class="acts"><button id="shake">Shake</button><button id="tidy">Tidy up</button></div>
+    </div>
+  </div>
+</div>
+
+<section class="band"><div class="wrap">
+  <h2>Where I’ve worked</h2>
+  <div class="jobs" id="jobs"></div>
+</div></section>
+
+<section class="band pinkb"><div class="wrap">
+  <h2>Things I’ve made</h2>
+  <div class="made" id="made"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <h2>If found, please return</h2>
+  <ul id="links"></ul>
+</div></footer>
+
+<dialog id="card" aria-labelledby="cardT"><div id="cardB"></div></dialog>
+
+<script src="../content.js"></script>
+<script>
+{
+const S=SITE,$=i=>document.getElementById(i),P=Object.fromEntries(S.projects.map(p=>[p.id,p])),W=Object.fromEntries(S.work.map(p=>[p.id,p]));
+const ext=(t,u)=>`<a href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${t}</a>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+// Reading version, always on the page
+$('bio').textContent=S.bio;
+$('jobs').innerHTML=S.work.map(j=>`<article class="job"><div><h3>${j.name}</h3><p>${j.role}, ${j.when}</p></div><div><p>${j.long}</p><ul>${j.bits.map(b=>`<li>${b}</li>`).join('')}</ul></div></article>`).join('')
+ +`<article class="job"><div><h3>${S.school.name}</h3><p>${S.school.when}</p></div><p>${S.school.long}</p></article>`;
+$('made').innerHTML=S.projects.map(p=>`<article><img src="../img/${p.img}" alt="${p.alt}" loading="lazy"><h3>${p.name}</h3><p>${p.long}</p><p>${p.links.map(l=>ext(...l)).join('')}</p></article>`).join('');
+$('links').innerHTML=S.links.map(l=>`<li>${ext(l.text,l.url)}</li>`).join('');
+
+// Drawn objects. Light comes from the upper left, shadows are flat and fall down-right.
+const sh='#14183a38';
+const art={
+ polaroid:`<svg width="190" height="224" viewBox="0 0 190 224"><rect x="9" y="11" width="190" height="224" rx="5" fill="${sh}"/><rect width="190" height="224" rx="5" fill="#fff"/><image href="../img/liam.webp" x="13" y="13" width="164" height="164" preserveAspectRatio="xMidYMid slice"/><text x="95" y="209" text-anchor="middle" font-family="Bagel Fat One" font-size="25" fill="#14183a">hi, I’m Liam</text></svg>`,
+ raccoon:`<svg width="236" height="236" viewBox="0 0 236 236"><defs><clipPath id="rc"><circle cx="118" cy="118" r="106"/></clipPath></defs><circle cx="126" cy="128" r="116" fill="${sh}"/><circle cx="118" cy="118" r="116" fill="#fff"/><circle cx="118" cy="118" r="106" fill="#f60872"/><image href="../img/raccoon.webp" x="-6" y="14" width="248" height="248" clip-path="url(#rc)"/></svg>`,
+ ball:`<svg width="104" height="104" viewBox="0 0 104 104"><circle cx="59" cy="61" r="50" fill="${sh}"/><circle cx="52" cy="52" r="50" fill="#d8f043"/><path d="M52 102A50 50 0 0 0 98 32 58 58 0 0 1 20 90a50 50 0 0 0 32 12z" fill="#b5cf22"/><path d="M14 20c26 16 30 42 6 71M90 20c-26 16-30 42-6 71" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`,
+ racket:`<svg width="150" height="380" viewBox="0 0 150 380"><g transform="translate(9 11)" fill="none" stroke="${sh}"><ellipse cx="75" cy="92" rx="66" ry="85" stroke-width="13"/><path d="M75 210v160" stroke-width="24" stroke-linecap="round"/></g><g stroke="#fff" stroke-width="2.4">${[24,41,58,75,92,109,126].map(x=>{const h=80*Math.sqrt(1-((x-75)/62)**2);return`<path d="M${x} ${92-h}V${92+h}"/>`}).join('')}${[30,50,70,90,110,130,152].map(y=>{const w=62*Math.sqrt(1-((y-92)/82)**2);return`<path d="M${75-w} ${y}H${75+w}"/>`}).join('')}</g><path d="M34 158 66 226h18l32-68" fill="none" stroke="#f0432e" stroke-width="12" stroke-linejoin="round"/><ellipse cx="75" cy="92" rx="66" ry="85" fill="none" stroke="#f0432e" stroke-width="13"/><path d="M14 66a66 85 0 0 1 48-56" fill="none" stroke="#ff9c8c" stroke-width="5" stroke-linecap="round"/><rect x="62" y="222" width="26" height="152" rx="9" fill="#14183a"/><path d="M62 252l26-12M62 276l26-12M62 300l26-12M62 324l26-12M62 348l26-12" stroke="#4a5189" stroke-width="4"/></svg>`,
+ patch:`<svg width="176" height="176" viewBox="0 0 176 176"><circle cx="95" cy="98" r="86" fill="${sh}"/><circle cx="88" cy="88" r="86" fill="#ff7a1a"/><circle cx="88" cy="88" r="80" fill="none" stroke="#ffd0a6" stroke-width="3" stroke-dasharray="7 5"/><circle cx="88" cy="88" r="70" fill="#10184a"/><g fill="#fff"><circle cx="48" cy="58" r="2.5"/><circle cx="130" cy="50" r="3"/><circle cx="122" cy="84" r="2"/><circle cx="58" cy="36" r="2"/></g><path d="M20 108h32l8-16 11 34 12-54 11 44 8-8h54" fill="none" stroke="#6fe3ff" stroke-width="5" stroke-linejoin="round"/><g transform="translate(92 62) rotate(28)"><path d="M0-42c17 14 18 36 12 54h-24c-6-18-5-40 12-54z" fill="#fff"/><path d="M0-42c17 14 18 36 12 54H0z" fill="#ccd3ee"/><path d="M-13-2l-13 18 15-4zM13-2l13 18-15-4z" fill="#ff7a1a"/><circle cy="-14" r="6" fill="#1f43d1"/><path d="M-7 14h14L0 34z" fill="#ffd23c"/></g><text x="88" y="146" text-anchor="middle" font-family="Bagel Fat One" font-size="24" fill="#fff">Sift</text></svg>`,
+ battery:`<svg width="84" height="188" viewBox="0 0 84 188"><rect x="8" y="24" width="84" height="172" rx="10" fill="${sh}"/><rect x="25" width="34" height="20" rx="5" fill="#c9cfdf"/><rect y="13" width="84" height="175" rx="10" fill="#14183a"/><rect y="13" width="84" height="56" rx="10" fill="#f2a72c"/><rect y="50" width="84" height="22" fill="#f2a72c"/><rect x="10" y="16" width="11" height="168" rx="5" fill="#ffffff4d"/><path d="M42 27v26M29 40h26" stroke="#14183a" stroke-width="7"/><path d="M50 88 26 130h16l-8 34 26-44H44z" fill="#fff"/></svg>`,
+ key:`<svg width="126" height="126" viewBox="0 0 126 126"><rect x="9" y="11" width="126" height="126" rx="20" fill="${sh}"/><rect width="126" height="126" rx="20" fill="#3a2f8f"/><rect x="12" y="7" width="102" height="96" rx="15" fill="#7d6bf0"/><rect x="18" y="11" width="90" height="82" rx="13" fill="#9485ff"/><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M46 38v32M46 58c0-8 30-2 32-18"/></g><g fill="#fff"><circle cx="46" cy="32" r="9"/><circle cx="46" cy="75" r="9"/><circle cx="79" cy="33" r="9"/></g></svg>`,
+ cards:`<svg width="190" height="186" viewBox="0 0 190 186"><g transform="rotate(-12 60 100)"><rect x="17" y="26" width="112" height="156" rx="10" fill="${sh}"/><rect x="10" y="16" width="112" height="156" rx="10" fill="#fff"/><text x="20" y="50" font-family="Bagel Fat One" font-size="33" fill="#14183a">A</text><path d="M21 80c6 11 19 16 19 27 0 9-12 11-16 4 0 7 2 10 5 13H13c3-3 5-6 5-13-4 7-16 5-16-4 0-11 13-16 19-27z" transform="translate(16 -10)" fill="#14183a"/></g><g transform="translate(7 0) rotate(13 130 100)"><rect x="77" y="24" width="112" height="156" rx="10" fill="${sh}"/><rect x="70" y="14" width="112" height="156" rx="10" fill="#fff"/><text x="80" y="48" font-family="Bagel Fat One" font-size="33" fill="#f0432e">J</text><path d="M126 138c-40-28-40-42-40-52 0-22 30-26 40-6 10-20 40-16 40 6 0 10 0 24-40 52z" fill="#f0432e"/></g></svg>`,
+ guess:`<svg width="122" height="164" viewBox="0 0 122 164"><rect x="8" y="10" width="122" height="164" rx="12" fill="${sh}"/><rect width="122" height="164" rx="12" fill="#e7352b"/><rect x="10" y="10" width="102" height="116" rx="6" fill="#ffe27a"/><path d="M22 126c2-26 18-34 39-34s37 8 39 34z" fill="#1f43d1"/><rect x="50" y="78" width="22" height="24" fill="#d99570"/><ellipse cx="61" cy="62" rx="25" ry="29" fill="#f2b48d"/><path d="M33 58c-4-32 18-38 34-34 18 0 24 16 20 36-6-14-20-10-28-18-8 10-22 4-26 16z" fill="#6b3a1e"/><g fill="none" stroke="#14183a" stroke-width="3"><circle cx="51" cy="63" r="8"/><circle cx="72" cy="63" r="8"/><path d="M59 63h5M54 80q8 6 15 0"/></g><text x="61" y="152" text-anchor="middle" font-family="Bagel Fat One" font-size="22" fill="#fff">who?</text></svg>`,
+ book:`<svg width="138" height="178" viewBox="0 0 138 178"><rect x="9" y="11" width="138" height="178" rx="6" fill="${sh}"/><rect x="5" y="5" width="133" height="173" rx="5" fill="#fff"/><path d="M130 10v164M134 10v164" stroke="#c7cce0" stroke-width="1.5"/><rect width="127" height="178" rx="6" fill="#008f86"/><rect width="15" height="178" rx="6" fill="#006a64"/><text x="71" y="60" text-anchor="middle" font-family="Bagel Fat One" font-size="31" fill="#fff" id="hello">Hello</text><path d="M33 78h78" stroke="#7fe0d6" stroke-width="4"/><text x="71" y="106" text-anchor="middle" font-family="Figtree" font-weight="600" font-size="16" fill="#fff">and 15 other</text><text x="71" y="126" text-anchor="middle" font-family="Figtree" font-weight="600" font-size="16" fill="#fff">ways to say it</text></svg>`,
+ crab:`<svg width="150" height="112" viewBox="0 0 150 112"><g transform="translate(6 9)" fill="${sh}"><ellipse cx="75" cy="68" rx="48" ry="33"/><circle cx="22" cy="30" r="20"/><circle cx="128" cy="30" r="20"/></g><g stroke="#c4511b" stroke-width="7" fill="none" stroke-linecap="round"><path d="M36 76 14 90M42 88 26 106M114 76l22 14M108 88l16 18M34 58 22 40M116 58l12-18"/></g><path d="M22 10a20 20 0 1 0 20 20L24 32z" fill="#f4743b"/><path d="M128 10a20 20 0 1 1-20 20l18 2z" fill="#f4743b"/><ellipse cx="75" cy="68" rx="48" ry="33" fill="#f4743b"/><path d="M34 56c10-16 34-22 54-18" stroke="#ffb48f" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="60" cy="60" r="9" fill="#fff"/><circle cx="90" cy="60" r="9" fill="#fff"/><circle cx="62" cy="61" r="5" fill="#14183a"/><circle cx="88" cy="61" r="5" fill="#14183a"/><path d="M62 80q13 9 26 0" stroke="#14183a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ pennant:`<svg width="232" height="116" viewBox="0 0 232 116"><path d="M9 11 241 66 9 126z" fill="${sh}"/><path d="M0 0 232 57 0 115z" fill="#8c1f3f"/><path d="M0 0h20v115H0z" fill="#d9dce8"/><text x="32" y="69" font-family="Bagel Fat One" font-size="35" fill="#fff">Vassar</text></svg>`,
+ tag:`<svg width="172" height="96" viewBox="0 0 172 96"><path d="M36 11h136a9 9 0 0 1 9 9v78a9 9 0 0 1-9 9H36L9 78V40z" fill="${sh}"/><path d="M28 0h135a9 9 0 0 1 9 9v78a9 9 0 0 1-9 9H28L0 67V29z" fill="#ffd23c"/><circle cx="22" cy="48" r="9" fill="#ffc4d9" stroke="#b98a00" stroke-width="4"/><path d="M22 48C-10 20-24 66-52 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><text x="100" y="42" text-anchor="middle" font-family="Bagel Fat One" font-size="27" fill="#14183a">say hi</text><path d="M52 60h96M52 76h66" stroke="#14183a" stroke-width="4" stroke-linecap="round"/></svg>`,
+};
+const job=j=>({t:j.name,b:`<p>${j.role}, ${j.when}.</p><p>${j.long}</p><ul>${j.bits.map(x=>`<li>${x}</li>`).join('')}</ul>`,l:[[j.name,j.url]]});
+const proj=p=>({t:p.name,img:p.img,alt:p.alt,b:`<p>${p.long}</p>`,l:p.links});
+// id, label, w, h, home x/y (0..1), tilt, bounce, story
+const things=[
+ ['polaroid','Me',190,224,.12,.27,-8,.3,{t:'That’s me',b:`<p>${S.bio}</p><p>${S.tennis}</p>`,l:[]}],
+ ['raccoon','Splitski',236,236,.52,.34,6,.35,proj(P.splitski)],
+ ['racket','Shadow Swing',150,380,.92,.44,14,.3,proj(P.shadow)],
+ ['patch','Sift',176,176,.32,.25,-10,.35,job(W.sift)],
+ ['key','GitHub',126,126,.71,.2,12,.4,job(W.github)],
+ ['battery','QuantumScape',84,188,.23,.74,72,.3,job(W.quantumscape)],
+ ['cards','Break Even',190,186,.74,.71,0,.3,proj(P['break-even'])],
+ ['guess','Guess Who',122,164,.4,.74,9,.3,proj(P.guess)],
+ ['book','Phrasebook',138,178,.57,.78,-14,.3,{t:'Sixteen hellos',b:`<p style="font-size:22px;line-height:1.7">${S.hellos.join(' · ')}</p><p>My old site cycled through these at the top of the page.</p>`,l:[]}],
+ ['pennant','Vassar',232,116,.11,.89,-9,.3,{t:S.school.name,b:`<p>${S.school.when}.</p><p>${S.school.long}</p>`,l:[]}],
+ ['ball','Tennis',104,104,.83,.88,0,.86,{t:'Tennis',img:'usta-cli.webp',alt:P['tennis-cli'].alt,b:`<p>${S.tennis}</p><p>${P['tennis-cli'].long}</p>`,l:P['tennis-cli'].links}],
+ ['crab','Open source',150,112,.2,.52,10,.5,{t:'Open source',b:`<p>${S.openSource}</p><p>The crab is for Rust.</p>`,l:[['Octocrab','https://github.com/XAMPPRocky/octocrab'],['Octokit.net','https://github.com/octokit/octokit.net']]}],
+ ['tag','Contact',172,96,.68,.94,-6,.3,{t:'Say hi',b:'<p>Work, tennis, or a bug in one of my games. All welcome.</p>',l:S.links.map(l=>[l.text,l.url])}],
+];
+
+// Portrait screens start from their own arrangement
+const tall={polaroid:[.25,.17],patch:[.7,.1],raccoon:[.66,.31],key:[.2,.4],racket:[.86,.56],crab:[.43,.47],battery:[.2,.55],guess:[.55,.62],book:[.22,.72],cards:[.55,.8],pennant:[.26,.92],ball:[.88,.8],tag:[.72,.94]};
+const box=$('liner');let u=1,BW=0,BH=0,top_=1,raf=0;
+const B=things.map(([id,label,w,h,hx,hy,a,e,story])=>{
+  const el=document.createElement('button');el.className='thing';el.innerHTML=art[id]+`<b>${label}</b>`;el.setAttribute('aria-label',label+', open its story');
+  box.append(el);
+  // collision radius a little under the mean half-size, so things may overlap like in a real drawer
+  return{id,el,w,h,hx,hy,ha:a,a,e,story,r:(w+h)/4*.8,x:0,y:0,vx:0,vy:0,va:0,held:false};
+});
+const put=b=>{b.el.style.transform=`translate(${b.x-b.w/2}px,${b.y-b.h/2}px) rotate(${b.a}deg) scale(${u})`};
+function size(){
+  const w=box.clientWidth,h=box.clientHeight,first=!BW,sx=first?1:w/BW,sy=first?1:h/BH;
+  BW=w;BH=h;u=Math.min(1.12,Math.sqrt(w*h)/(h>w?1010:905));
+  for(const b of B){if(first){const[X,Y]=h>w?tall[b.id]:[b.hx,b.hy];b.x=X*w;b.y=Y*h}else{b.x*=sx;b.y*=sy}}
+  for(let i=0;i<(first?30:6);i++)solve(0);
+  B.forEach(put);
+}
+function solve(k){
+  for(const b of B){const m=b.r*u*.8;
+    if(b.x<m){b.x=m;if(b.vx<0){b.vx*=-b.e*k;b.va+=b.vy*.1}}else if(b.x>BW-m){b.x=BW-m;if(b.vx>0){b.vx*=-b.e*k;b.va-=b.vy*.1}}
+    if(b.y<m){b.y=m;if(b.vy<0)b.vy*=-b.e*k}else if(b.y>BH-m){b.y=BH-m;if(b.vy>0)b.vy*=-b.e*k}}
+  for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){
+    const p=B[i],q=B[j],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,min=(p.r+q.r)*u*.86;
+    if(d>=min)continue;
+    const nx=dx/d,ny=dy/d,mp=q.held?0:p.held?1:p.r*p.r,mq=p.held?0:q.held?1:q.r*q.r,s=mp+mq,push=(min-d)*.5;
+    // heavier things give way less; a held thing doesn't move at all
+    if(!p.held){const f=q.held?1:mq/s;p.x-=nx*push*f;p.y-=ny*push*f}
+    if(!q.held){const f=p.held?1:mp/s;q.x+=nx*push*f;q.y+=ny*push*f}
+    const rv=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;
+    if(rv<0&&k){const J=-(1+Math.max(p.e,q.e))*rv*.5;
+      if(!p.held){p.vx-=nx*J;p.vy-=ny*J;p.va-=J*.12*(ny>0?1:-1)}
+      if(!q.held){q.vx+=nx*J;q.vy+=ny*J;q.va+=J*.12*(nx>0?1:-1)}}
+  }
+}
+let last=0,tidy=false;
+function tick(t){
+  const dt=Math.min(.032,(t-last)/1000||.016);last=t;let live=false;
+  for(const b of B){
+    if(b.home){const g=1-Math.exp(-dt*9);b.x+=(b.home.x-b.x)*g;b.y+=(b.home.y-b.y)*g;b.a+=(b.home.a-b.a)*g;
+      if(Math.hypot(b.home.x-b.x,b.home.y-b.y)<.5)b.home=null;live=true;continue}
+    if(b.held){live=true;continue}
+    b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;
+    const f=Math.exp(-dt*(b.id==='ball'?.7:2.6));b.vx*=f;b.vy*=f;b.va*=Math.exp(-dt*3);
+    if(Math.hypot(b.vx,b.vy)>6||Math.abs(b.va)>3)live=true;else b.vx=b.vy=b.va=0;
+  }
+  if(!tidy)solve(1);
+  B.forEach(put);
+  raf=live?requestAnimationFrame(tick):0;
+}
+const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+
+for(const b of B){
+  let sx,sy,ox,oy,moved=0,trail=[];
+  b.el.addEventListener('pointerdown',e=>{if(e.button)return;b.el.setPointerCapture(e.pointerId);b.held=true;B.forEach(o=>o.home=null);moved=0;sx=e.clientX;sy=e.clientY;ox=b.x;oy=b.y;trail=[[e.timeStamp,sx,sy]];b.el.style.zIndex=++top_;b.el.classList.add('held');wake()});
+  b.el.addEventListener('pointermove',e=>{if(!b.held)return;const dx=e.clientX-sx,dy=e.clientY-sy;moved=Math.max(moved,Math.hypot(dx,dy));if(moved>6)tidy=false;b.x=Math.max(0,Math.min(BW,ox+dx));b.y=Math.max(0,Math.min(BH,oy+dy));trail.push([e.timeStamp,e.clientX,e.clientY]);if(trail.length>6)trail.shift()});
+  const up=e=>{if(!b.held)return;b.held=false;b.el.classList.remove('held');
+    const a=trail[0],z=trail.at(-1),dt=(z[0]-a[0])/1000;
+    if(moved>6&&dt>.008&&e.timeStamp-z[0]<90&&!calm.matches){const c=v=>Math.max(-2600,Math.min(2600,v));b.vx=c((z[1]-a[1])/dt);b.vy=c((z[2]-a[2])/dt);b.va=b.vx*.16}
+    b.drag=moved>6;wake()};
+  b.el.addEventListener('pointerup',up);b.el.addEventListener('pointercancel',up);
+  b.el.addEventListener('click',()=>{if(b.drag){b.drag=false;return}open_(b.story)});
+}
+const dlg=$('card');
+function open_(s){
+  $('cardB').innerHTML=(s.img?`<img src="../img/${s.img}" alt="${s.alt}">`:'')+`<div class="in"><h2 id="cardT">${s.t}</h2>${s.b}<div class="go">${s.l.map(l=>ext(...l)).join('')}<button type="button" id="back">Put it back</button></div></div>`;
+  $('back').onclick=()=>dlg.close();dlg.showModal();
+}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('shake').onclick=()=>{tidy=false;for(const b of B){b.home=null;const a=Math.random()*6.283,v=calm.matches?0:900+Math.random()*1300;b.vx=Math.cos(a)*v;b.vy=Math.sin(a)*v;b.va=(Math.random()-.5)*700}wake()};
+$('tidy').onclick=()=>{tidy=true; // rows of evenly spaced things, tallest first, with the racket laid flat underneath
+  const n=BW>820?6:BW>560?5:4,L=B.filter(b=>b.id!=='racket').sort((a,b)=>b.h-a.h),rows=[];
+  while(L.length)rows.push(L.splice(0,n));rows.push(B.filter(b=>b.id==='racket'));
+  const dim=b=>b.id==='racket'?[b.h,b.w,90]:[b.w,b.h,0],hs=rows.map(r=>Math.max(...r.map(b=>dim(b)[1]))*u),gy=(BH-hs.reduce((a,h)=>a+h,0))/(rows.length+1);
+  let y=gy;rows.forEach((r,i)=>{const gx=(BW-r.reduce((a,b)=>a+dim(b)[0]*u,0))/(r.length+1);let x=gx;
+    for(const b of r){const[w,,a]=dim(b);b.vx=b.vy=b.va=0;b.a=((b.a+180)%360+360)%360-180;b.home={x:x+w*u/2,y:y+hs[i]/2,a};x+=w*u+gx;if(calm.matches){Object.assign(b,b.home);b.home=null}}y+=hs[i]+gy});
+  wake()};
+let hi=0;if(!calm.matches)setInterval(()=>{const h=$('hello');h.textContent=S.hellos[hi=(hi+1)%S.hellos.length];h.setAttribute('font-size',h.textContent.length>7?20:h.textContent.length>5?25:31)},1500);
+size();new ResizeObserver(size).observe(box);
+}
+</script>
+</body>
+</html>
