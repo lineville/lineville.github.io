@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Four personal site designs</title>
-<meta name="claude:search" content="A chooser for four working personal website designs for a software engineer. Tabs along the top switch between a junk drawer of draggable objects, a playable tennis rally, a paper chart recorder that plots the visitor, and a bio with a length dial. Each design fills the page and works fully.">
+<meta name="claude:search" content="A chooser for four art-led personal website designs. Tabs along the top switch between marbled ink that smears under the pointer, a striped sculpture that morphs as you scroll, a concrete hall lit by a sun where dust forms words, and an endless pencil-drawn corridor of doors. Each fills the page and works fully.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&display=swap">
 <style>
@@ -27,7 +27,7 @@ iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 <iframe id="f" title="Design preview"></iframe>
 <script>
 {
-const D=[['drawer','Junk drawer','#ff8fb6','Rummage through my stuff. Every object has a story.'],['court','Center court','#2b56c4','Rally with a raccoon. Shots that land turn up facts.'],['recorder','Chart recorder','#ff4a1c','The page takes telemetry from whoever is reading it.'],['story','Length dial','#ffdc3d','One bio, from five seconds to all day.']];
+const D=[['corridor','Pencil corridor','#ffd23f','Scroll to walk. Click a door to step through it.'],['ink','Wet ink','#f5411c','Drag your pointer through the ink. Scroll to change the print.'],['form','Op-art form','#c4b2ff','Scroll to morph it. Move to pull at the surface.'],['room','Sun hall','#ff7fb4','Scroll to walk toward the light. Touch the letters.']];
 const n=document.getElementById('n'),f=document.getElementById('f');
 const go=()=>{const d=D.find(d=>'#'+d[0]===location.hash)||D[0];n.innerHTML=D.map(e=>`<a href="#${e[0]}" style="--c:${e[2]}"${e===d?' aria-current="page"':''}><i></i>${e[1]}</a>`).join('')+`<p>${d[3]}</p>`;if(f.dataset.d!==d[0]){f.dataset.d=d[0];f.src=d[0]+'/index.html';f.title=d[1]}};
 addEventListener('hashchange',go);go();
