@@ -47,7 +47,7 @@ window.SITE = {
     {
       id: 'splitski', name: 'Splitski', year: 2025, at: 2025.48, kind: 'iOS app', img: 'splitski.webp', alt: 'Splitski artwork: a raccoon in ski goggles beside a restaurant receipt',
       long: 'Split a tab without ruining a friendship. Scan the receipt, tap who had what, settle up in Venmo. It’s free, and the mascot is a raccoon in ski goggles.',
-      links: [['splitski.dev', 'https://splitski.dev'], ['App Store', 'https://apps.apple.com/us/app/splitski/id6742790159']],
+      links: [['App Store', 'https://apps.apple.com/us/app/splitski/id6742790159']],
     },
     {
       id: 'shadow', name: 'Shadow Swing', year: 2026, at: 2026.77, kind: 'Browser game', img: 'shadow-swing.webp', alt: 'Shadow Swing: a player seen from behind the baseline of a blue tennis court',
