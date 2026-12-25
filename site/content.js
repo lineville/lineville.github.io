@@ -12,7 +12,7 @@ window.SITE = {
   ],
   work: [
     ['Sift', '2026 to now', 'Software that helps hardware teams understand their machines', 'https://www.siftstack.com'],
-    ['GitHub', '2022 to 2026', 'Runner autoscaling, Copilot support, and a new help portal', 'https://github.com'],
+    ['GitHub', '2022 to 2026', 'Runner autoscaling, Copilot for customer support, and a new support portal', 'https://github.com'],
     ['QuantumScape', '2019 to 2022', 'Web apps and services for a battery research lab', 'https://www.quantumscape.com'],
   ],
   // name, year, description, link, image, alt text, label. The first one gets the wide card.
