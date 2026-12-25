@@ -39,6 +39,7 @@ header .soc.open .socl a{opacity:1;translate:var(--x) var(--y);scale:1;transitio
 .socl svg{width:20px;height:20px;fill:currentColor;display:block}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:26px;background:var(--btn);color:var(--btnk);font-weight:600;font-size:16.5px;transition:background .5s,color .5s,scale .2s}.btn:hover{scale:1.04}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(100px,14svh,170px)}
+#i a{color:#fff;font-weight:500;text-decoration:underline;text-decoration-color:#ffffff73;text-decoration-thickness:1.5px;text-underline-offset:.22em;transition:text-decoration-color .2s}#i a:hover{text-decoration-color:var(--s0)}
 .hero p{text-wrap:balance;max-width:40em;margin:20px 0 26px;font-size:19px}
 
 #focus{padding-block:14svh}
@@ -103,7 +104,7 @@ const raw=at=>{const y=scrollY+innerHeight/2;let i=0;while(i<at.length-2&&y>at[i
 // Drops resolution when frames run slow, so weak GPUs stay smooth.
 const pacer=(max,set)=>{let q=max,n=0,t=0;return dt=>{if(document.hidden||dt>.5)return;t+=dt;if(++n<40)return;const f=t/n;n=t=0;if(f>.024&&q>.5)set(q=Math.max(.5,q*.8))}};
 const $=i=>document.getElementById(i),S=SITE,x='target="_blank" rel="noopener"';
-$('n').textContent=S.name;$('t').textContent=S.title;$('i').textContent=S.intro;$('a0').textContent=S.about[0];$('a1').textContent=S.about[1];
+$('n').textContent=S.name;$('t').textContent=S.title;$('i').innerHTML=S.work.reduce((t,[n,,,u])=>t.replace(n,`<a href="${u}" ${x}>${n}</a>`),S.intro);$('a0').textContent=S.about[0];$('a1').textContent=S.about[1];
 $('focus').innerHTML=S.focus.map(([h,p])=>`<section class="w f" data-key><div><h2>${h}</h2><p class="soft">${p}</p></div></section>`).join('');
 const tag=l=>l?`<em${l==='Archived'?' class="old"':''}>${l}</em>`:'',rows=a=>a.map(([n,w,d,u,l])=>`<a href="${u}" ${x}><h3>${n}${tag(l)}</h3><p class="soft">${d}</p><span class="soft">${w}</span></a>`).join('');$('rows').innerHTML=rows(S.work);$('open').innerHTML=rows(S.open);$('more').innerHTML=rows(S.more);
 $('cards').innerHTML=S.projects.map(([n,w,d,u,i,a,l])=>`<${u?`a href="${u}" ${x}`:'div'} class="p"><img src="img/${i}.webp" alt="${a}" loading="lazy"><div class="d"><h3>${n}${tag(l)}<span>${w}</span></h3><p class="soft">${d}</p></div></${u?'a':'div'}>`).join('');

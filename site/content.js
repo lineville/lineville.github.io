@@ -2,6 +2,7 @@
 window.SITE = {
   name: 'Liam Neville',
   title: 'I build for builders.',
+  // Workplaces from the list below turn into links here.
   intro: 'I’m a full-stack software engineer at Sift. Before that I was at GitHub and QuantumScape. On the side, I build games and apps and contribute to open source.',
   // One section each. The order matches the diagrams: a signal, a stack of platforms, a game of snake.
   focus: [
