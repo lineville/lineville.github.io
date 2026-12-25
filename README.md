@@ -12,6 +12,6 @@ python3 -m http.server 8000 --directory site
 
 A project can carry a label such as "Coming soon" or "Archived". One with an empty link isn't clickable. To launch Shadow Swing, add its link and remove its label.
 
-The scene's colors are in `PAL` and `HI` in `site/index.html`. The text color for the sunrise is `--dk` in the CSS. The stripes' thickness and spacing are `THICK` and `GAP`. How far the sun sinks into the dots is `SAG`.
+The scene's colors are in `PAL` in `site/index.html`, and the five stripe colors used all over the page are in `STRIPES` and `LIT`. The text color for the sunrise is `--dk` in the CSS. The stripes' thickness and spacing are `THICK` and `GAP`. How far the sun sinks into the dots is `SAG`.
 
 Pushing to `main` deploys.

@@ -31,7 +31,7 @@ header img{width:40px;height:40px;border-radius:50%;display:block;margin-right:6
 #focus{padding-block:14svh}
 .f{min-height:104svh;display:grid;align-items:center}.f div{width:min(430px,40%)}.f p{margin-top:16px;font-size:19px}
 .sec{padding-block:clamp(72px,10vw,130px)}
-.rows{margin-top:36px}.rows a>span{text-align:right}.rows a{display:grid;grid-template-columns:3fr 6fr 7em;gap:4px 32px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}.rows h3{font-size:25px;transition:translate .25s}.rows a:hover h3{translate:10px 0}
+.rows{margin-top:36px}.rows a>span{text-align:right}.rows a{display:grid;grid-template-columns:3fr 6fr 7em;gap:4px 32px;padding:24px 0;align-items:baseline}.rows h3{font-size:25px;transition:translate .25s}.rows a:hover h3{translate:10px 0}
 .cards{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .cards .p{border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:translate .3s}a.p:hover{translate:0 -6px}
 .cards .p:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
@@ -44,6 +44,8 @@ footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10
 @media(max-width:800px){.w{width:calc(100% - 40px)}.f{align-items:end;padding-bottom:10svh}.f div{width:100%}.f p{font-size:17.5px}.hero p{font-size:18px}.rows a{grid-template-columns:1fr auto}.rows p{grid-column:1/-1;grid-row:2}.cards,.cards .p:first-child{grid-template-columns:1fr}.cards .p{grid-column:1/-1}header a{padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .cards h3 em{font-style:normal;font-weight:500;font-size:14px;line-height:1;padding:7px 12px;border-radius:20px;background:var(--btn);color:var(--btnk);align-self:center}.cards h3 em.old{background:none;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+/* Each list's lines take the stripes' colors, ending on yellow. */
+.rows a{border-top:2px solid var(--s4)}.rows a:nth-last-child(4){border-color:var(--s3)}.rows a:nth-last-child(3){border-color:var(--s2)}.rows a:nth-last-child(2){border-color:var(--s1)}.rows a:last-child{border-top-color:var(--s0)}.cards h3 em:not(.old){background:var(--s0);color:var(--dk)}
 .more{margin-top:64px}.more+.rows{margin-top:18px}.more+.rows a{padding:17px 0}.more+.rows h3{font-size:19px}.more+.rows a:last-child{border-bottom:1px solid var(--line)}
 .me{text-align:left;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;justify-items:start}.me>img{width:100%;height:auto;border-radius:28px}.me p{margin-top:18px}
 @media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
@@ -84,15 +86,18 @@ $('cards').innerHTML=S.projects.map(([n,w,d,u,i,a,l])=>`<${u?`a href="${u}" ${x}
 $('em').textContent=S.email;$('em').href='mailto:'+S.email;$('ft').innerHTML=S.links.map(([n,u])=>`<a href="${u}" ${x}>${n}</a>`).join('');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=()=>innerWidth<=800,V=h=>new T.Vector3(...rgb(h));
 const R=new T.WebGLRenderer({canvas:$('c'),antialias:true});R.outputColorSpace=T.LinearSRGBColorSpace;R.autoClear=false;
-/* Colors for sunset, night, before dawn and sunrise. Each is [top of sky, horizon, sun, dots]. HI is the one accent. */
-const HI='#ff4a36',PAL=[['#08080a','#3c3c42','#ffb638','#b5b5bc'],['#070708','#111114','#ffb638','#dededf'],['#18181b','#4b4b52','#ffb638','#c9c9cf'],['#f3f2ef','#d3d2ce','#ffb638','#6c6c70']];
+/* Colors for sunset, night, before dawn and sunrise. Each is [top of sky, horizon, sun, dots]. STRIPES are the five colors around the sun; LIT is the same five with the dark two brightened, for thin lines and dots on black. */
+const STRIPES=['#f4c75c','#f2963a','#e56545','#b33e4a','#6e2d47'],LIT=['#f4c75c','#f2963a','#e56545','#d14b5a','#a8507a'];
+const glsl=c=>`vec3 ink(float i){return ${c.slice(0,4).map((h,i)=>`i<${i}.5?vec3(${rgb(h).map(v=>v.toFixed(3))}):`).join('')}vec3(${rgb(c[4]).map(v=>v.toFixed(3))});}`;
+LIT.forEach((c,i)=>document.body.style.setProperty('--s'+i,c));
+const PAL=[['#08080a','#3c3c42','#ffb638','#b5b5bc'],['#070708','#111114','#ffb638','#dededf'],['#18181b','#4b4b52','#ffb638','#c9c9cf'],['#f3f2ef','#d3d2ce','#ffb638','#6c6c70']];
 /* One night, one entry per stop: which sky, then sun x, y, radius, glow. The sun goes down, it's dark for the middle of the page, the sun comes up. */
 const SKY=[[0,.5,.235,.185,1],[1,.5,-.3,.18,.35],[1,.5,-.4,.16,.2],[1,.5,-.3,.16,.3],[1,.5,-.28,.2,.5],[1,.5,-.28,.2,.5],[2,.5,.02,.2,.9],[3,.5,.31,.115,1]];
 const K=SKY.map(([k,...a])=>[...PAL[k].map(V),...a]);
-const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},hi:{value:V(HI)},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},mv:{value:new T.Vector3()},st:{value:new T.Vector3()},sag:{value:0},px2:{value:1}};
+const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},mv:{value:new T.Vector3()},st:{value:new T.Vector3()},sag:{value:0},px2:{value:1}};
 const bg=new T.Scene(),bc=new T.Camera();bg.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
 fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform vec4 at;uniform vec2 R;uniform float hz,day,px2,sag;uniform vec3 st;float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
- vec3 ink(float i){return i<.5?vec3(.957,.780,.361):i<1.5?vec3(.949,.588,.227):i<2.5?vec3(.898,.396,.271):i<3.5?vec3(.702,.243,.290):vec3(.431,.176,.278);}
+ ${glsl(STRIPES)}
  // Five stripes stacked outward from d=0, as color and coverage. d is in sun radii.
  vec4 bands(float d,float a){vec4 o=vec4(0);for(int i=0;i<5;i++){float y=float(i)*(st.x+st.y),k=smoothstep(-a,a,d-y)*smoothstep(-a,a,y+st.x-d);o+=vec4(ink(float(i))*k,k);}return o;}
  void main(){float A=R.x/R.y,k=min(1.,A*1.25);vec2 p=vec2((u.x-at.x)*A,u.y-at.y);float r=length(p),e=at.z*k;
@@ -119,16 +124,16 @@ for(let i=0;i<N;i++){const a=i%NX,b=i/NX|0,u=a/(NX-1),v=b/(NZ-1),f=i/N,r=Math.ra
    else{const D={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,1],[-1,1],[1,-1]],5:[[-1,-1],[1,1],[-1,1],[1,-1],[0,0]],6:[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]]}[n],d=D[r()*D.length|0],h=r()*6.283,R=Math.sqrt(r())*.17;a=d[0]*.52+Math.cos(h)*R;b=d[1]*.52+Math.sin(h)*R}
    const q=[0,0,0];q[ax]=sg*c*(k<12?1:1.03);q[(ax+1)%3]=a;q[(ax+2)%3]=b;P[3].set(q,i*3)}}}
 P.forEach((p,i)=>g.setAttribute(i?'p'+i:'position',new T.BufferAttribute(p,3)));g.setAttribute('sd',new T.BufferAttribute(sd,2));
-const pts=new T.Points(g,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,vertexShader:`attribute vec3 p1,p2,p3;attribute vec2 sd;uniform float s,t,px,day,hz,sag;uniform vec3 mv;uniform vec4 at;uniform vec2 R;varying float a,h;
+const pts=new T.Points(g,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,vertexShader:`attribute vec3 p1,p2,p3;attribute vec2 sd;uniform float s,t,px,day,hz,sag;uniform vec3 mv;uniform vec4 at;uniform vec2 R;varying float a,h;varying vec3 tint;${glsl(LIT)}
 float wave(float x,float k){return (sin(x*5.+k*1.7+t*1.1)*.030+sin(x*11.-k*2.3-t*1.6)*.020+sin(x*23.+k*5.+t*2.)*.010)*(.4+.6*smoothstep(2.05,.9,abs(x)));}
 mat2 rot(float a){float c=cos(a),q=sin(a);return mat2(c,-q,q,c);}
 float W(float k,float d){return smoothstep(d*.45,.55+d*.45,1.-clamp(abs(s-k),0.,1.));}
 void main(){vec3 f=position;f.y+=(sin(f.x*.55+t*.8)*.10+sin(f.z*.7-t*.9+f.x*.2)*.12)*smoothstep(60.,6.,-f.z+8.)*1.4;
- vec3 b=p1;float c=t*1.6;float bead=length(b.xy-1.55*vec2(cos(c),sin(c)));b.xy=rot(0.)*b.xy;b.yz=rot(.5)*b.yz;b.xz=rot(.45+sin(t*.3)*.25)*b.xz;
+ vec3 b=p1;float tail=mod(t*1.1-atan(b.y,b.x),6.2832)/.52;b.yz=rot(.5)*b.yz;b.xz=rot(.45+sin(t*.3)*.25)*b.xz;
  // a stack of readings, one of which isn't like the others
  float row=floor(6.5-p2.y/.21),odd=step(abs(row-7.),.1),bump=exp(-pow((p2.x-.5)*5.5,2.));vec3 d=p2;d.y+=wave(p2.x,row)+odd*bump*(.85+.08*sin(t*2.))*cos((p2.x-.5)*9.);d.xz=rot(-.38+sin(t*.25)*.08)*d.xz;d.yz=rot(-.2)*d.yz;
  // a die, turning; only the faces toward you show their pips
- vec3 ab=abs(p3);float mx=max(ab.x,max(ab.y,ab.z));vec3 nm=step(vec3(mx-.0001),ab)*sign(p3);float edge=step(1.5,step(.985,ab.x)+step(.985,ab.y)+step(.985,ab.z));vec3 e=p3;e.xz=rot(t*.35+.6)*e.xz;e.yz=rot(-.5)*e.yz;nm.xz=rot(t*.35+.6)*nm.xz;nm.yz=rot(-.5)*nm.yz;float pip=step(1.03,mx),back=(1.-edge)*step(nm.z,.08);
+ vec3 ab=abs(p3);float mx=max(ab.x,max(ab.y,ab.z));vec3 nm=step(vec3(mx-.0001),ab)*sign(p3);float face=nm.y>.5?0.:nm.x<-.5?2.:nm.x>.5?4.:nm.z>.5?3.:1.;float edge=step(1.5,step(.985,ab.x)+step(.985,ab.y)+step(.985,ab.z));vec3 e=p3;e.xz=rot(t*.35+.6)*e.xz;e.yz=rot(-.5)*e.yz;nm.xz=rot(t*.35+.6)*nm.xz;nm.yz=rot(-.5)*nm.yz;float pip=step(1.03,mx),back=(1.-edge)*step(nm.z,.08);
  float w1=W(2.,sd.x),w2=W(1.,sd.x),w3=W(3.,sd.x);float w=min(1.,w1+w2+w3);vec3 m=(b*w1+d*w2+e*w3)/max(w1+w2+w3,.001);
  m+=mv;float sw=w*(1.-w);vec3 p=mix(f,m,w);p.y+=sw*2.2*sd.y;p.x+=sw*sin(sd.y*40.)*1.2;
  vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;
@@ -136,25 +141,27 @@ void main(){vec3 f=position;f.y+=(sin(f.x*.55+t*.8)*.10+sin(f.z*.7-t*.9+f.x*.2)*
  vec2 n=gl_Position.xy/gl_Position.w*.5+.5;float A=R.x/R.y,e0=at.z*min(1.,A*1.25),dx=(n.x-at.x)*A/e0,dn=max(hz-n.y,0.)/e0,pull=sag/pow(1.+dx*dx*.5,1.5)*(1.-w);
  // sideways first, then down by the dip at the new spot, so no dot ends up above the edge of the floor
  n.x-=(n.x-at.x)*pull*.5*exp(-dn*.6);dx=(n.x-at.x)*A/e0;pull=sag/pow(1.+dx*dx*.5,1.5)*(1.-w);n.y=mix(min(n.y,hz-.0015),n.y,w)-pull*e0*exp(-dn*.85);gl_Position.xy=(n*2.-1.)*gl_Position.w;float near=pull*(A>1.?2.:-.6)*exp(-dn*.75);
- h=w1*smoothstep(.75,.0,bead)+w2*odd*smoothstep(.12,.45,bump)+w3*pip;
+ // The stripes' colors: five parts chasing round the loop, five readings with the odd one in the middle, and one color a face on the die.
+ h=w1*step(tail,5.)+w2*step(abs(row-7.),2.1)+w3*pip;tint=(ink(min(floor(tail),4.))*w1+ink(clamp(9.-row,0.,4.))*w2+ink(face)*w3)/max(w1+w2+w3,.001);
  float fl=smoothstep(95.,18.,-v.z)*.75;a=mix(fl,mix(.92,mix(mix(.35,.95,max(edge,pip)),0.,back),w3),w);a*=mix(1.,.6,step(3.5,s)*(1.-w)*(1.-day));a=min(1.,a*(1.+near*(1.1+.8*sin(length(vec2(dx,dn))*5.+t*1.4))));
- gl_PointSize=px*mix(clamp(22./-v.z,1.15,3.4),2.1+h*.9,w);}`,
-fragmentShader:`varying float a,h;uniform vec3 dt,hi;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(dt,hi,clamp(h,0.,1.)),smoothstep(.5,.32,r)*a);}`}));
+ gl_PointSize=px*mix(clamp(22./-v.z,1.15,3.4),2.1+(w3*pip+w2*odd)*.9,w);}`,
+fragmentShader:`varying float a,h;varying vec3 tint;uniform vec3 dt;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(dt,tint,clamp(h,0.,1.)),smoothstep(.5,.32,r)*a);}`}));
 U.dt=U.dot;pts.frustumCulled=false;sc.add(pts);
 let q=Math.min(devicePixelRatio||1,2);const fit=()=>{const w=innerWidth,h=$('c').clientHeight;R.setPixelRatio(q);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
 const M=[0,0],m=[0,0];addEventListener('pointermove',e=>{if(tall()||e.pointerType==='touch')return;M[0]=e.clientX/innerWidth*2-1;M[1]=1-e.clientY/innerHeight*2},{passive:true});
 /* The sun and its stripes at the top of the page. Thickness and gap are in sun radii; OUT is how far the outer stripe reaches, SAG how deep the sun sinks into the floor. */
 const THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38;
-const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left;hz0=low?.54:n?.435:.38;
- const e=n&&!low?Math.min(w*.25,h*.16):Math.min(h*(low?.19:.235),w*.17),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));K[0].splice(4,4,cx/w,hz0,e/h/k,.8);const ez=low?.075:.115;K[7].splice(5,2,.256+ez*k*.32,ez);
+const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left;
+ const e=n&&!low?Math.min(w*.25,h*.16):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.174,92),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
+ hz0=low?.54:n?1-Math.max(e*OUT+fsn+104,Math.min(h*.565,h-400))/h:.38;K[0].splice(4,4,cx/w,hz0,e/h/k,.8);const ez=low?.075:.115;K[7].splice(5,2,.256+ez*k*.32,ez);
  // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits on top of them
- const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-28)/4.75):Math.min(w*.174,92),b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*OUT+12;
+ const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-28)/4.75):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*OUT+12;
  for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px','--tw':under?cx-e-x0-20+'px':'none'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);
 let lift=0,s=along(stops()),last=performance.now();const hv=new T.Vector3();
 function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=n;if(!calm)U.t.value+=dt;const z=along(stops());s+=(z-s)*(calm?1:1-Math.exp(-dt*6));if(Math.abs(z-s)<.0004)s=z;for(const i of[0,1])m[i]+=(M[i]-m[i])*(1-Math.exp(-dt*3));
  const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));U.at.value.set(...[4,5,6,7].map(j=>a[j]+(b[j]-a[j])*f));{const o=T.MathUtils.smoothstep(1-s,0,1),z=T.MathUtils.smoothstep(s,6.3,7);U.st.value.set(THICK,GAP,Math.max(o,z));U.sag.value=SAG*Math.max(o,z);U.px2.value=q;lift=o}U.s.value=s;U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
  document.body.classList.toggle('day',s>6.49);
- cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();if(lift){hv.set(0,0,-80).project(cam);cam.projectionMatrix.elements[9]=-2*(hz0-(hv.y*.5+.5))*lift}U.mv.value.set(tall()?0:2.15,tall()?3.95:2.4,tall()?-5.6:1.2);
+ cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();if(lift){hv.set(0,0,-80).project(cam);cam.projectionMatrix.elements[9]=-2*(hz0-(hv.y*.5+.5))*lift}U.mv.value.set(tall()?0:2.15,tall()?5:2.4,tall()?-5.6:1.2);
  hv.set(0,0,-80).project(cam);U.hz.value=hv.y*.5+.5;R.clear();R.render(bg,bc);R.render(sc,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 </script>
