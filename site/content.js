@@ -2,7 +2,7 @@
 window.SITE = {
   name: 'Liam Neville',
   title: 'I build for builders.',
-  intro: 'I’m a software engineer at Sift. Before that I was at GitHub and QuantumScape. On the side, I contribute to open source and tinker with projects of my own.',
+  intro: 'I’m a fullstack software engineer at Sift. Before that I was at GitHub and QuantumScape. On the side, I contribute to open source and tinker with projects of my own.',
   // One section each. The order matches the diagrams: a signal, a loop, a die.
   focus: [
     ['AI harness for hardware engineers', 'Rockets, robots, and satellites produce too much data for humans to understand. At Sift, I build agentic user experiences that power engineers to build hardware at the pace of software.'],
