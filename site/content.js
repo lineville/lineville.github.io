@@ -8,7 +8,7 @@ window.SITE = {
   focus: [
     ['AI harness for hardware engineers', 'Rockets, robots, and satellites produce more data than anyone can read. At Sift, I build AI agents that help engineers make sense of it, so they can build hardware at the pace of software.'],
     ['Building the foundations for other engineers', 'At GitHub, I built the tool that scales teams’ self-hosted runners, and the Copilot features in the new support portal. At QuantumScape, I built lab management software to speed up battery development. Now, at Sift, I build software to accelerate hardware engineering.'],
-    ['Games, apps, and open source', 'Outside of work, I’ve built a tennis game you play by swinging at your webcam, an iPhone app that splits a bill from a photo of the receipt, and an online version of Guess Who. I also contribute to open source, from Raycast to GitHub’s own C# library.'],
+    ['Games, apps, and open source', 'Outside of work, I’ve built a tennis game you play by swinging at your webcam, an iPhone app that splits a bill from a photo of the receipt, and an online version of Guess Who. I also contribute to open source, from Raycast to GitHub tools.'],
   ],
   work: [
     ['Sift', '2026 to now', 'Software that helps hardware teams understand their machines', 'https://www.siftstack.com'],
