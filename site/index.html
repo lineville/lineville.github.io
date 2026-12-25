@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liam Neville</title>
 <meta name="description" content="Liam Neville is a software engineer at Sift who builds tools for other engineers, contributes to open source and tinkers on side projects.">
-<meta name="claude:search" content="Liam Neville’s personal website. It goes from sunset through night to sunrise as you scroll, with a retro striped sun that sinks into a field of dots, which fold into diagrams. It lists work, projects and contact links.">
+<meta name="claude:search" content="Liam Neville’s personal website. It goes from sunset through night to sunrise as you scroll, with a retro striped sun that rolls off to the left and back in at the end, over a field of dots that fold into diagrams. A temporary switch at the bottom compares six fonts. It lists work, projects and contact links.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317171a'/%3E%3Cpath d='M6 21a10 10 0 0 1 20 0z' fill='%23f4f2ee'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Gabarito:wght@400..700&family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Sans:wght@400..700&family=Outfit:wght@400..700&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#fff;--dk:#17171a;--soft:#ffffffc7;--line:#ffffff24;--card:#ffffff12;--btn:#fff;--btnk:var(--dk)}
 body.day{--ink:var(--dk);--soft:color-mix(in srgb,var(--dk) 85%,transparent);--line:color-mix(in srgb,var(--dk) 20%,transparent);--card:#ffffff66;--btn:var(--dk);--btnk:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;background:#08080a}
-body{margin:0;color:var(--ink);font:400 18px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:color .25s}
+body{margin:0;color:var(--ink);font:400 18px/1.6 var(--font,"Hanken Grotesk"),system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:color .25s}
 canvas{position:fixed;inset:0;width:100%;height:100lvh}
 .w{width:min(1120px,100% - 48px);margin-inline:auto;position:relative}
 a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:8px}
-h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:var(--ls,-.035em);font-stretch:var(--wide,100%);word-spacing:var(--ws,0);line-height:1.05;text-wrap:balance}
 h1{font-size:clamp(42px,6.6vw,86px)}h2{font-size:clamp(32px,4vw,52px)}h3{font-weight:600;font-size:21px;letter-spacing:-.015em}
 .soft{color:var(--soft);text-wrap:pretty;transition:color .25s}
 header{position:fixed;top:14px;left:0;right:0;z-index:5;display:flex;justify-content:center;pointer-events:none}
@@ -56,9 +56,13 @@ footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10
 @media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
 /* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones), --tw (how wide the intro can be before it reaches the sun) and --in (fades the intro as it scrolls up past the sun) and --fs. */
 .hero{height:100lvh;text-align:left}.hero h1 span{display:block}.hero .name,.hero .line,.hero .more-info{position:absolute;left:0;margin:0}.hero p{margin:0 0 22px;max-width:39em;text-wrap:balance}.hero .more-info{max-width:var(--tw)}.line,.more-info{opacity:var(--in,1)}
-.name{bottom:calc(100% - var(--z) + var(--b));font-size:var(--fs);font-weight:700;letter-spacing:-.05em;line-height:.9;white-space:nowrap;margin-left:-.05em!important}
+.name{bottom:calc(100% - var(--z) + var(--b));font-size:var(--fs);font-weight:700;letter-spacing:calc(var(--ls,-.035em) - .015em);line-height:.9;white-space:nowrap;margin-left:-.05em!important}
 .line{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 26px);font-size:var(--l)}.more-info{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 40px + var(--l)*1.05)}
 @media(max-height:520px){.line{top:calc(var(--z) + 12px);--l:28px}.more-info{--l:28px;top:calc(var(--z) + 18px + 28px)}.hero p{font-size:16px;margin-bottom:12px}}
+/* Temporary: the switch for comparing fonts. */
+#fonts{position:fixed;z-index:6;bottom:14px;left:50%;translate:-50%;max-width:calc(100% - 20px);display:flex;gap:2px;padding:5px;border-radius:28px;background:#17171af2;box-shadow:0 0 0 1px #ffffff26;overflow-x:auto;scrollbar-width:none}
+#fonts button{all:unset;flex:none;cursor:pointer;padding:10px 15px;border-radius:22px;color:#fff;font-size:15px;line-height:1.3;font-weight:500}#fonts button:hover{background:#ffffff1f}#fonts [aria-pressed=true]{background:#fff!important;color:#17171a}#fonts button:focus-visible{outline:2px solid #ffb638;outline-offset:-2px}
+footer{padding-bottom:60px}
 </style>
 </head>
 <body>
@@ -72,6 +76,7 @@ footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10
 <div class="w me" id="about" data-key><img src="img/liam.webp" width="460" height="460" alt="Liam sitting on a wooden bridge over a narrow canal"><div><h2>Hi, I’m Liam</h2><p class="soft" id="a0"></p><p class="soft" id="a1"></p></div></div>
 <div class="w end" id="contact" data-key><h2>Let’s chat</h2><p class="soft">Email is the best way to reach me.</p><a class="btn" id="em"></a><footer id="ft"></footer></div>
 </main>
+<div id="fonts" role="group" aria-label="Compare fonts"></div>
 <script src="content.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
@@ -157,12 +162,16 @@ let q=Math.min(devicePixelRatio||1,2);const fit=()=>{const w=innerWidth,h=$('c')
 const M=[0,0],m=[0,0];addEventListener('pointermove',e=>{if(tall()||e.pointerType==='touch')return;M[0]=e.clientX/innerWidth*2-1;M[1]=1-e.clientY/innerHeight*2},{passive:true});
 /* The sun and its stripes at the top of the page. Thickness and gap are in sun radii; OUT is how far the outer stripe reaches, SAG how deep the sun sinks into the floor. */
 const THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38,HOME;
-const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left;
- const e=n&&!low?Math.min(w*.25,h*.16):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.174,92),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
+const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left,wide=$('n').offsetWidth/parseFloat(getComputedStyle($('n')).fontSize)||4.7;// how wide the name is, in ems
+ const e=n&&!low?Math.min(w*.25,h*.16):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.82/wide,92),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
  hz0=low?.54:n?1-Math.max(e*OUT+fsn+104,Math.min(h*.565,h-400))/h:.38;HOME=[[cx/w,e/h/k],[.5,low?.075:.115]];
  // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits on top of them
- const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-28)/4.75):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*OUT+12;
- for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px','--tw':under?cx-e-x0-20+'px':'none'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);
+ const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-24)/wide):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*OUT+12;
+ for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px','--tw':under?cx-e-x0-20+'px':'none'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);document.fonts.ready.then(place);
+/* Temporary: name, letter spacing for headings, heading width. */
+const FONTS=[['Hanken Grotesk','-.035em'],['Outfit','-.03em'],['Bricolage Grotesque','-.035em'],['Archivo','-.035em','125%'],['Instrument Sans','-.03em'],['Gabarito','-.02em']];
+const use=async i=>{const[f,ls,w='100%']=FONTS[i],b=document.body.style;await Promise.all([400,600,700].map(k=>document.fonts.load(`${k} 20px "${f}"`)));b.setProperty('--font',`"${f}"`);b.setProperty('--ls',ls);b.setProperty('--ws',i===2||i===4?'.06em':'0em');b.setProperty('--wide',w);[...$('fonts').children].forEach((e,j)=>e.setAttribute('aria-pressed',i===j));place();requestAnimationFrame(place)};
+$('fonts').innerHTML=FONTS.map(([f],i)=>`<button type="button" aria-pressed="${!i}" style="font-family:'${f}'">${f.split(' ')[0]}</button>`).join('');$('fonts').onclick=e=>{const i=[...$('fonts').children].indexOf(e.target.closest('button'));if(i>=0){use(i);e.target.scrollIntoView({block:'nearest',inline:'center'})}};
 let lift=0,s=along(stops()),w=raw(stops()),last=performance.now();const hv=new T.Vector3();
 function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=n;if(!calm)U.t.value+=dt;const at=stops(),z=along(at),y=raw(at),ease=calm?1:1-Math.exp(-dt*6);s+=(z-s)*ease;w+=(y-w)*ease;if(Math.abs(z-s)<.0004)s=z;if(Math.abs(y-w)<.0004)w=y;for(const i of[0,1])m[i]+=(M[i]-m[i])*(1-Math.exp(-dt*3));
  const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));
