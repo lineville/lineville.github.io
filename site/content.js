@@ -15,12 +15,12 @@ window.SITE = {
     ['QuantumScape', '2019 to 2022', 'Web apps and services for a battery research lab', 'https://www.quantumscape.com'],
   ],
   // name, year, description, link, image, alt text, label. The first one gets the wide card.
-  // A label shows in place of the year. A card with an empty link isn't clickable.
+  // A label shows next to the name. A card with an empty link isn't clickable.
   projects: [
     ['Shadow Swing', '2026', 'Tennis in your browser. You swing for real, and your webcam picks it up.', '', 'shadow-swing', 'Shadow Swing: a player mid-forehand on a blue court in a packed stadium', 'Coming soon'],
     ['Splitski', '2025', 'An iPhone app for splitting bills. Scan the receipt, then tap who had what. No longer in the App Store.', '', 'splitski', 'Splitski artwork with a raccoon in ski goggles', 'Archived'],
     ['Guess Who', '2024', 'The board game, played online with a friend and a cast of generated characters.', 'https://guess-who-ai.vercel.app', 'guess-who', 'A Guess Who board of cartoon characters'],
-    ['Break Even', '2017', 'Blackjack with a card counter and strategy hints, inspired by my late grandfather Don.', 'https://break-even.vercel.app', 'break-even', 'A blackjack hand with a hint underneath'],
+    ['Break Even', '2017', 'Blackjack with a card counter and strategy hints, inspired by my late grandfather Don.', 'https://break-even.vercel.app', 'break-even', 'A blackjack hand of 16 against a dealer’s five'],
   ],
   // The two lists without pictures: name, year, description, link, label.
   // Open source is other people's projects that Liam has contributed to.

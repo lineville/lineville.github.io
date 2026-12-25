@@ -49,22 +49,23 @@ header .soc.open .socl a{opacity:1;translate:var(--x) var(--y);scale:1;transitio
 .cards .p{border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:translate .3s}a.p:hover{translate:0 -6px}
 .cards .p:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
 .cards img{width:100%;height:auto;aspect-ratio:1.9;object-fit:cover;object-position:top;display:block}.cards .d{padding:22px 26px 26px;display:grid;gap:6px}.cards p{font-size:17px;line-height:1.5}
-.cards h3{display:flex;justify-content:space-between}.cards h3 span{font-weight:400;color:var(--soft)}
+.cards h3{display:flex}.cards h3 span{margin-left:auto;font-weight:400;color:var(--soft)}
 .me{text-align:center;display:grid;justify-items:center;gap:18px;padding-block:18svh}.me img{width:112px;height:112px;border-radius:50%}.me p{max-width:35em;font-size:20px}
 .end{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:20svh;padding-bottom:24px}
 .end p{margin:16px 0 26px;font-size:20px}
 footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10px 0}footer a:hover{text-decoration:underline;text-underline-offset:.25em}
 @media(max-width:800px){.w{width:calc(100% - 40px)}.f{align-items:end;padding-bottom:10svh}.f div{width:100%}.f p{font-size:17.5px}.hero p{font-size:18px}.rows a{grid-template-columns:1fr auto}.rows p{grid-column:1/-1;grid-row:2}.cards,.cards .p:first-child{grid-template-columns:1fr}.cards .p{grid-column:1/-1}header a{padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.cards h3 em{font-style:normal;font-weight:500;font-size:14px;line-height:1;padding:7px 12px;border-radius:20px;background:var(--btn);color:var(--btnk);align-self:center}.cards h3 em.old{background:none;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-/* The Work list's lines take the stripes' colors, ending on yellow. The lists under Projects are plain, with a timeline beside the years. */
-.rows a{border-top:2px solid var(--s4)}.rows a:nth-last-child(4){border-color:var(--s3)}.rows a:nth-last-child(3){border-color:var(--s2)}.rows a:nth-last-child(2){border-color:var(--s1)}.rows a:last-child{border-top-color:var(--s0)}.cards h3 em:not(.old){background:var(--s0);color:var(--dk)}
+h3 em{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:20px;background:var(--s0);color:var(--dk);font-style:normal;font-weight:500;font-size:13px;line-height:1;letter-spacing:0;white-space:nowrap;align-self:center;vertical-align:.15em}h3 em.old{background:color-mix(in srgb,var(--s0),var(--s1))}
+@media(max-width:380px),(min-width:801px) and (max-width:1000px){.cards .d{padding-inline:16px}.cards h3 em{margin-left:7px;padding:5px 7px;font-size:12px}}
+/* The Work list's lines take the stripes' colors, ending on yellow. The lists under Projects have plain lines, and a timeline beside the years with dots in those colors. */
+.rows a{border-top:2px solid var(--s4)}.rows a:nth-last-child(4){border-color:var(--s3)}.rows a:nth-last-child(3){border-color:var(--s2)}.rows a:nth-last-child(2){border-color:var(--s1)}.rows a:last-child{border-top-color:var(--s0)}
 .more{margin-top:64px}.more+.rows{margin-top:18px}.more+.rows a{padding:17px 0}.more+.rows h3{font-size:19px}.more+.rows a:last-child{border-bottom:1px solid var(--line)}
 #projects .rows{padding-right:36px}#projects .rows a{position:relative;border-top:1px solid var(--line)}
 #projects .rows a::before,#projects .rows a::after{content:"";position:absolute;pointer-events:none}
 #projects .rows a::before{right:-32px;top:-1px;bottom:0;width:1px;background:color-mix(in srgb,var(--ink) 38%,transparent)}
 #projects .rows a:first-child::before{top:32px}#projects .rows a:last-child::before{bottom:auto;height:33px}
-#projects .rows a::after{right:-36px;top:28px;width:9px;height:9px;border-radius:50%;background:var(--ink);transition:scale .25s}#projects .rows a:hover::after{scale:1.4}
+#projects .rows a::after{right:-36px;top:28px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--s0));transition:scale .25s}#projects .rows a:hover::after{scale:1.4}#projects .rows a:nth-child(5n+2){--c:var(--s1)}#projects .rows a:nth-child(5n+3){--c:var(--s2)}#projects .rows a:nth-child(5n+4){--c:var(--s3)}#projects .rows a:nth-child(5n+5){--c:var(--s4)}
 .me{text-align:left;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;justify-items:start}.me>img{width:100%;height:auto;border-radius:28px}.me p{margin-top:18px}
 @media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
 /* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones), --tw (how wide the intro can be before it reaches the sun) and --in (fades the intro as it scrolls up past the sun) and --fs. */
@@ -104,8 +105,8 @@ const pacer=(max,set)=>{let q=max,n=0,t=0;return dt=>{if(document.hidden||dt>.5)
 const $=i=>document.getElementById(i),S=SITE,x='target="_blank" rel="noopener"';
 $('n').textContent=S.name;$('t').textContent=S.title;$('i').textContent=S.intro;$('a0').textContent=S.about[0];$('a1').textContent=S.about[1];
 $('focus').innerHTML=S.focus.map(([h,p])=>`<section class="w f" data-key><div><h2>${h}</h2><p class="soft">${p}</p></div></section>`).join('');
-const rows=a=>a.map(([n,w,d,u,l])=>`<a href="${u}" ${x}><h3>${n}</h3><p class="soft">${d}</p><span class="soft">${l||w}</span></a>`).join('');$('rows').innerHTML=rows(S.work);$('open').innerHTML=rows(S.open);$('more').innerHTML=rows(S.more);
-$('cards').innerHTML=S.projects.map(([n,w,d,u,i,a,l])=>`<${u?`a href="${u}" ${x}`:'div'} class="p"><img src="img/${i}.webp" alt="${a}" loading="lazy"><div class="d"><h3>${n}${l?`<em${l==='Archived'?' class="old"':''}>${l}</em>`:`<span>${w}</span>`}</h3><p class="soft">${d}</p></div></${u?'a':'div'}>`).join('');
+const tag=l=>l?`<em${l==='Archived'?' class="old"':''}>${l}</em>`:'',rows=a=>a.map(([n,w,d,u,l])=>`<a href="${u}" ${x}><h3>${n}${tag(l)}</h3><p class="soft">${d}</p><span class="soft">${w}</span></a>`).join('');$('rows').innerHTML=rows(S.work);$('open').innerHTML=rows(S.open);$('more').innerHTML=rows(S.more);
+$('cards').innerHTML=S.projects.map(([n,w,d,u,i,a,l])=>`<${u?`a href="${u}" ${x}`:'div'} class="p"><img src="img/${i}.webp" alt="${a}" loading="lazy"><div class="d"><h3>${n}${tag(l)}<span>${w}</span></h3><p class="soft">${d}</p></div></${u?'a':'div'}>`).join('');
 $('em').textContent=S.email;$('em').href='mailto:'+S.email;$('ft').innerHTML=S.links.map(([n,u])=>`<a href="${u}" ${x}>${n}</a>`).join('');
 /* The links that come out of Contact: the ones in content.js that have an icon here, then email. */
 const ICONS={Email:'M2.6 5h18.8L12 12.3zM1.2 6.6 12 15l10.8-8.4V17a2 2 0 0 1-2 2H3.2a2 2 0 0 1-2-2z',GitHub:'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',LinkedIn:'M5.3 8.6H1.1V22h4.2zM3.2 2a2.45 2.45 0 1 0 0 4.9 2.45 2.45 0 0 0 0-4.9zM22.9 14.3c0-3.7-.8-6.1-4.9-6.1-2 0-3.3 1.1-3.8 2.1h-.1V8.6h-4V22h4.2v-6.6c0-1.8.3-3.4 2.5-3.4s2.2 2 2.2 3.5V22h3.9z'};
