@@ -35,7 +35,7 @@ window.SITE = {
     ['USTA CLI', '2022', 'Look up USTA tennis rankings from your terminal, by player or by section.', 'https://github.com/lineville/usta-cli'],
     ['Spotify Retro', '2022', 'Builds a Spotify playlist around your team’s sprint theme. For sprint 22, that’s Taylor Swift.', 'https://github.com/lineville/spotify-retro', 'Archived'],
   ],
-  about: ['I started studying computer science and math at Vassar in 2015, and coached other students through their coursework while I was there. I’ve been building things that live on the internet ever since.', 'I’ve worked at QuantumScape, at GitHub, and now at Sift.'],
+  about: ['I started studying computer science and math at Vassar in 2015, and coached other students through their coursework while I was there. I’ve been building things that live on the internet ever since.', 'After college I worked in person at QuantumScape in the Bay Area. I stayed there when I joined GitHub and went remote, then lived in Boston for two years. Now I’m in Los Angeles, working in person at Sift.'],
   email: 'liamgneville@gmail.com',
   links: [['GitHub', 'https://github.com/lineville'], ['LinkedIn', 'https://www.linkedin.com/in/liam-neville/']],
 };
