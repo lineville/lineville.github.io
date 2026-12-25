@@ -47,8 +47,8 @@ footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10
 .more{margin-top:64px}.more+.rows{margin-top:18px}.more+.rows a{padding:17px 0}.more+.rows h3{font-size:19px}.more+.rows a:last-child{border-bottom:1px solid var(--line)}
 .me{text-align:left;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;justify-items:start}.me>img{width:100%;height:auto;border-radius:28px}.me p{margin-top:18px}
 @media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
-/* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones) and --fs. */
-.hero{height:100lvh;text-align:left}.hero h1 span{display:block}.hero .name,.hero .line,.hero .more-info{position:absolute;left:0;margin:0}.hero p{margin:0 0 22px;max-width:39em;text-wrap:balance}
+/* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones), --tw (how wide the intro can be before it reaches the sun) and --fs. */
+.hero{height:100lvh;text-align:left}.hero h1 span{display:block}.hero .name,.hero .line,.hero .more-info{position:absolute;left:0;margin:0}.hero p{margin:0 0 22px;max-width:39em;text-wrap:balance}.hero .more-info{max-width:var(--tw)}
 .name{bottom:calc(100% - var(--z) + var(--b));font-size:var(--fs);font-weight:700;letter-spacing:-.05em;line-height:.9;white-space:nowrap;margin-left:-.05em!important}
 .line{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 26px);font-size:var(--l)}.more-info{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 40px + var(--l)*1.05)}
 @media(max-height:520px){.line{top:calc(var(--z) + 12px);--l:28px}.more-info{--l:28px;top:calc(var(--z) + 18px + 28px)}.hero p{font-size:16px;margin-bottom:12px}}
@@ -134,7 +134,8 @@ void main(){vec3 f=position;f.y+=(sin(f.x*.55+t*.8)*.10+sin(f.z*.7-t*.9+f.x*.2)*
  vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;
  // Dots near the sun are dragged down and in with the floor, and light up a little as slow pulses run toward it. On a phone they dim instead, because the intro sits on them.
  vec2 n=gl_Position.xy/gl_Position.w*.5+.5;float A=R.x/R.y,e0=at.z*min(1.,A*1.25),dx=(n.x-at.x)*A/e0,dn=max(hz-n.y,0.)/e0,pull=sag/pow(1.+dx*dx*.5,1.5)*(1.-w);
- n.y-=pull*e0*exp(-dn*.85);n.x-=(n.x-at.x)*pull*.5*exp(-dn*.6);gl_Position.xy=(n*2.-1.)*gl_Position.w;float near=pull*(A>1.?2.:-.6)*exp(-dn*.75);
+ // sideways first, then down by the dip at the new spot, so no dot ends up above the edge of the floor
+ n.x-=(n.x-at.x)*pull*.5*exp(-dn*.6);dx=(n.x-at.x)*A/e0;pull=sag/pow(1.+dx*dx*.5,1.5)*(1.-w);n.y=mix(min(n.y,hz-.0015),n.y,w)-pull*e0*exp(-dn*.85);gl_Position.xy=(n*2.-1.)*gl_Position.w;float near=pull*(A>1.?2.:-.6)*exp(-dn*.75);
  h=w1*smoothstep(.75,.0,bead)+w2*odd*smoothstep(.12,.45,bump)+w3*pip;
  float fl=smoothstep(95.,18.,-v.z)*.75;a=mix(fl,mix(.92,mix(mix(.35,.95,max(edge,pip)),0.,back),w3),w);a*=mix(1.,.6,step(3.5,s)*(1.-w)*(1.-day));a=min(1.,a*(1.+near*(1.1+.8*sin(length(vec2(dx,dn))*5.+t*1.4))));
  gl_PointSize=px*mix(clamp(22./-v.z,1.15,3.4),2.1+h*.9,w);}`,
@@ -143,12 +144,12 @@ U.dt=U.dot;pts.frustumCulled=false;sc.add(pts);
 let q=Math.min(devicePixelRatio||1,2);const fit=()=>{const w=innerWidth,h=$('c').clientHeight;R.setPixelRatio(q);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
 const M=[0,0],m=[0,0];addEventListener('pointermove',e=>{if(tall()||e.pointerType==='touch')return;M[0]=e.clientX/innerWidth*2-1;M[1]=1-e.clientY/innerHeight*2},{passive:true});
 /* The sun and its stripes at the top of the page. Thickness and gap are in sun radii; OUT is how far the outer stripe reaches, SAG how deep the sun sinks into the floor. */
-const THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.5;let hz0=.38;
+const THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38;
 const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left;hz0=low?.54:n?.435:.38;
- const e=n&&!low?w*.25:h*(low?.19:.235),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));K[0].splice(4,4,cx/w,hz0,e/h/k,.8);const ez=low?.075:.115;K[7].splice(5,2,.256+ez*k*.32,ez);
+ const e=n&&!low?Math.min(w*.25,h*.16):Math.min(h*(low?.19:.235),w*.17),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));K[0].splice(4,4,cx/w,hz0,e/h/k,.8);const ez=low?.075:.115;K[7].splice(5,2,.256+ez*k*.32,ez);
  // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits on top of them
  const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-28)/4.75):Math.min(w*.174,92),b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*OUT+12;
- for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);
+ for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px','--tw':under?cx-e-x0-20+'px':'none'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);
 let lift=0,s=along(stops()),last=performance.now();const hv=new T.Vector3();
 function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=n;if(!calm)U.t.value+=dt;const z=along(stops());s+=(z-s)*(calm?1:1-Math.exp(-dt*6));if(Math.abs(z-s)<.0004)s=z;for(const i of[0,1])m[i]+=(M[i]-m[i])*(1-Math.exp(-dt*3));
  const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));U.at.value.set(...[4,5,6,7].map(j=>a[j]+(b[j]-a[j])*f));{const o=T.MathUtils.smoothstep(1-s,0,1),z=T.MathUtils.smoothstep(s,6.3,7);U.st.value.set(THICK,GAP,Math.max(o,z));U.sag.value=SAG*Math.max(o,z);U.px2.value=q;lift=o}U.s.value=s;U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
