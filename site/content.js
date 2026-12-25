@@ -1,7 +1,7 @@
 // The words. Edit this file, not the page.
 window.SITE = {
-  title: 'I make useful software, and the odd game.',
-  intro: 'I’m Liam, a software engineer at Sift. I’ve spent the last seven years building tools for other engineers, and I make apps and games in my own time.',
+  title: 'I build for builders.',
+  intro: 'I’m Liam, a software engineer at Sift. Before that I was at GitHub and a battery startup. After hours I make games and small apps.',
   // One section each. The order matches the diagrams: a loop, a signal, a die.
   focus: [
     ['Tools engineers lean on', 'Most of my work is the software other people build with. At GitHub that was migrations, runners and onboarding. Before that, it was lab software for people inventing a better battery.'],
