@@ -7,12 +7,12 @@ window.SITE = {
   // One section each. The order matches the diagrams: a signal, a stack of platforms, a game of snake.
   focus: [
     ['AI harness for hardware engineers', 'Rockets, robots, and satellites produce more data than anyone can read. At Sift, I build AI agents that help engineers make sense of it, so they can build hardware at the pace of software.'],
-    ['Building the foundations for other engineers', 'At GitHub, I helped teams scale their self-hosted Actions runners and get the most out of GitHub Copilot. At QuantumScape, I built lab management software to speed up battery development. Now, at Sift, I build software to accelerate hardware engineering.'],
+    ['Building the foundations for other engineers', 'At GitHub, I built the tool that scales teams’ self-hosted runners, and the Copilot features in the new support portal. At QuantumScape, I built lab management software to speed up battery development. Now, at Sift, I build software to accelerate hardware engineering.'],
     ['Games, apps, and open source', 'Outside of work, I’ve built a tennis game you play by swinging at your webcam, an iPhone app that splits a bill from a photo of the receipt, and an online version of Guess Who. I also contribute to open source, from Raycast to GitHub’s own C# library.'],
   ],
   work: [
     ['Sift', '2026 to now', 'Software that helps hardware teams understand their machines', 'https://www.siftstack.com'],
-    ['GitHub', '2022 to 2026', 'Moving teams to GitHub Actions, self-hosted runners and Copilot in GitHub support', 'https://github.com'],
+    ['GitHub', '2022 to 2026', 'Runner autoscaling, Copilot support, and a new help portal', 'https://github.com'],
     ['QuantumScape', '2019 to 2022', 'Web apps and services for a battery research lab', 'https://www.quantumscape.com'],
   ],
   // name, year, description, link, image, alt text, label. The first one gets the wide card.
