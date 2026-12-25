@@ -143,7 +143,7 @@ fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform float roll;unifo
  // The stripes run in level from the left, bend over the sun and drop straight down to the horizon, so they follow it anywhere. st: thickness, gap.
  float over=u.x<at.x?p.y:u.y<at.y?p.x:r;vec4 b=bands((over-e)/e-.1,aa/e,5)*up;float fine=.96-(hs(floor(p*gs))-.5)*.2;c=mix(c,b.rgb/max(b.a,.001),clamp(b.a,0.,1.)*fine);
  // Me, sitting on the outer stripe: legs over the first three, then tucked behind the last two. fig: shown, lean. Sizes are in sun radii, measured from the seat.
- vec2 z=p/e-vec2(-.3,1.1+st.x*5.+st.y*4.);z=vec2(cos(fig.y)*z.x-sin(fig.y)*z.y,sin(fig.y)*z.x+cos(fig.y)*z.y);z=vec2(z.x/(${ME}*.4515)+.5,z.y/${ME}+.383);vec4 me=texture2D(who,z,-.6)*fig.x*step(abs(z.x-.5),.5)*step(abs(z.y-.5),.5);
+ vec2 z=p/e-vec2(-.1,1.1+st.x*5.+st.y*4.);z=vec2(cos(fig.y)*z.x-sin(fig.y)*z.y,sin(fig.y)*z.x+cos(fig.y)*z.y);z=vec2(z.x/(${ME}*0.5034)+.5,z.y/${ME}+.383);vec4 me=texture2D(who,z,-.6)*fig.x*step(abs(z.x-.5),.5)*step(abs(z.y-.5),.5);
  c=c*(1.-me.a)+me.rgb*(1.-(hs(floor(p*gs))-.5)*.07);b=bands((over-e)/e-.1,aa/e,2)*up;c=mix(c,b.rgb/max(b.a,.001),clamp(b.a,0.,1.)*fine*step(.001,me.a));
  // The sun's shading and grain turn with it as it rolls.
  float cr=cos(roll),sr=sin(roll);vec2 j=vec2(cr*p.x+sr*p.y,cr*p.y-sr*p.x);float d=smoothstep(.0016,-.0016,r-e)*up;c=mix(c,mix(sun,vec3(.945,.49,.22),smoothstep(e*.6,-e,j.y)*.8),d*(.968-(hs(floor(j*gs))-.5)*.16));
