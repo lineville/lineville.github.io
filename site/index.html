@@ -44,9 +44,14 @@ footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10
 @media(max-width:800px){.w{width:calc(100% - 40px)}.f{align-items:end;padding-bottom:10svh}.f div{width:100%}.f p{font-size:17.5px}.hero p{font-size:18px}.rows a{grid-template-columns:1fr auto}.rows p{grid-column:1/-1;grid-row:2}.cards,.cards .p:first-child{grid-template-columns:1fr}.cards .p{grid-column:1/-1}header a{padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .cards h3 em{font-style:normal;font-weight:500;font-size:14px;line-height:1;padding:7px 12px;border-radius:20px;background:var(--btn);color:var(--btnk);align-self:center}.cards h3 em.old{background:none;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-/* Each list's lines take the stripes' colors, ending on yellow. */
+/* The Work list's lines take the stripes' colors, ending on yellow. The lists under Projects are plain, with a timeline beside the years. */
 .rows a{border-top:2px solid var(--s4)}.rows a:nth-last-child(4){border-color:var(--s3)}.rows a:nth-last-child(3){border-color:var(--s2)}.rows a:nth-last-child(2){border-color:var(--s1)}.rows a:last-child{border-top-color:var(--s0)}.cards h3 em:not(.old){background:var(--s0);color:var(--dk)}
 .more{margin-top:64px}.more+.rows{margin-top:18px}.more+.rows a{padding:17px 0}.more+.rows h3{font-size:19px}.more+.rows a:last-child{border-bottom:1px solid var(--line)}
+#projects .rows{padding-right:36px}#projects .rows a{position:relative;border-top:1px solid var(--line)}
+#projects .rows a::before,#projects .rows a::after{content:"";position:absolute;pointer-events:none}
+#projects .rows a::before{right:-32px;top:-1px;bottom:0;width:1px;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+#projects .rows a:first-child::before{top:32px}#projects .rows a:last-child::before{bottom:auto;height:33px}
+#projects .rows a::after{right:-36px;top:28px;width:9px;height:9px;border-radius:50%;background:var(--ink);transition:scale .25s}#projects .rows a:hover::after{scale:1.4}
 .me{text-align:left;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;justify-items:start}.me>img{width:100%;height:auto;border-radius:28px}.me p{margin-top:18px}
 @media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
 /* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones), --tw (how wide the intro can be before it reaches the sun) and --in (fades the intro as it scrolls up past the sun) and --fs. */
