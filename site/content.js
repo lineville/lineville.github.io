@@ -5,14 +5,14 @@ window.SITE = {
   intro: 'I’m a software engineer at Sift. Before that I was at GitHub and QuantumScape. On the side, I contribute to open source and tinker with projects of my own.',
   // One section each. The order matches the diagrams: a signal, a loop, a die.
   focus: [
-    ['Finding the odd reading', 'Rockets, robots, and satellites. At Sift, I build AI agents that empower engineers to build hardware at the pace of software.'],
-    ['Tools engineers lean on', 'Most of my work is software other engineers build with. At GitHub, I helped teams scale their self-hosted Actions runners and get the most out of GitHub Copilot. At QuantumScape, I built lab management software to speed up battery development.'],
-    ['Things made for fun', 'I also like building things nobody asked for. So far that’s a few games, an app with a raccoon for a mascot, and some very specific command-line tools.'],
+    ['AI harness for hardware engineers', 'Rockets, robots, and satellites produce too much data for humans to understand. At Sift, I build agentic user experiences that power engineers to build hardware at the pace of software.'],
+    ['Building the foundations for other engineers', 'Most of my work is software other engineers build with. At GitHub, I helped teams scale their self-hosted Actions runners and get the most out of GitHub Copilot. At QuantumScape, I built lab management software to speed up battery development. Now, at Sift, the engineers I build for make hardware instead of code.'],
+    ['Games, apps, and open source', 'Outside of work, I design and build my own software: a tennis game that reads your swing through a webcam, an iPhone app that splits a bill from a photo of the receipt, and an online Guess Who with generated characters. I also contribute to open source, including GitHub’s own C# library.'],
   ],
   work: [
     ['Sift', '2026 to now', 'Software that helps hardware teams understand their machines', 'https://www.siftstack.com'],
-    ['GitHub', '2022 to 2026', 'Moving teams to GitHub Actions, self-hosted runners and Copilot onboarding', 'https://github.com'],
-    ['QuantumScape', '2019 to 2021', 'Web apps and services for a battery research lab', 'https://www.quantumscape.com'],
+    ['GitHub', '2022 to 2026', 'Moving teams to GitHub Actions, self-hosted runners and Copilot in GitHub support', 'https://github.com'],
+    ['QuantumScape', '2019 to 2022', 'Web apps and services for a battery research lab', 'https://www.quantumscape.com'],
   ],
   // name, year, description, link, image, alt text, label. The first one gets the wide card.
   // A label shows in place of the year. A card with an empty link isn't clickable.

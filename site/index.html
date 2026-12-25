@@ -15,7 +15,7 @@ body.day{--ink:var(--dk);--soft:color-mix(in srgb,var(--dk) 85%,transparent);--l
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;background:#08080a}
 body{margin:0;color:var(--ink);font:400 18px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:color .25s}
-canvas{position:fixed;inset:0;width:100%;height:100lvh}
+canvas{position:fixed;inset:0;width:100%;height:100lvh}canvas[hidden]{display:block;visibility:hidden}
 .w{width:min(1120px,100% - 48px);margin-inline:auto;position:relative}
 a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:8px}
 h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
@@ -72,10 +72,12 @@ footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10
 .name{bottom:calc(100% - var(--z) + var(--b));font-size:var(--fs);font-weight:700;letter-spacing:-.045em;line-height:.9;white-space:nowrap;margin-left:-.05em!important}
 .line{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 26px);font-size:var(--l)}.more-info{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 40px + var(--l)*1.05)}
 @media(max-height:520px){.line{top:calc(var(--z) + 12px);--l:28px}.more-info{--l:28px;top:calc(var(--z) + 18px + 28px)}.hero p{font-size:16px;margin-bottom:12px}}
+/* small phones: keep the words clear of the diagram above them */
+@media(max-width:380px),(max-width:800px) and (max-height:700px){.f h2{font-size:27px}.f p{font-size:16px;line-height:1.5}}
 </style>
 </head>
 <body>
-<canvas id="c" aria-hidden="true"></canvas>
+<canvas id="c" aria-hidden="true"></canvas><canvas id="flat" aria-hidden="true" hidden></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8.5" result="g"/><feMorphology in="g" operator="dilate" radius="1"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .2 0" result="e"/><feMerge><feMergeNode in="e"/><feMergeNode in="g"/></feMerge></filter></svg>
 <header><div><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><span class="soc" id="soc"><a href="#contact">Contact</a><span class="goo" id="blobs" aria-hidden="true"></span><span class="socl" id="socl"></span></span></div></header>
 <main id="top">
@@ -116,7 +118,9 @@ const ICONS={Email:'M2.6 5h18.8L12 12.3zM1.2 6.6 12 15l10.8-8.4V17a2 2 0 0 1-2 2
  box.addEventListener('focusout',e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))open(false)});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open')){if($('socl').contains(document.activeElement))go.focus();open(false)}})}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=()=>innerWidth<=800,V=h=>new T.Vector3(...rgb(h));
-const R=new T.WebGLRenderer({canvas:$('c'),antialias:true});R.outputColorSpace=T.LinearSRGBColorSpace;R.autoClear=false;
+// The browser can refuse 3D graphics, or take them away later. Then plain() draws the scene without the dots, until they come back.
+let R=null,down=true;try{R=new T.WebGLRenderer({canvas:$('c'),antialias:true});R.outputColorSpace=T.LinearSRGBColorSpace;R.autoClear=false;down=false}catch{}
+$('c').addEventListener('webglcontextlost',()=>{down=true});$('c').addEventListener('webglcontextrestored',()=>{down=false});
 /* Colors for sunset, night, before dawn and sunrise. Each is [top of sky, horizon, sun, dots]. STRIPES are the five colors around the sun; LIT is the same five with the dark two brightened, for thin lines and dots on black. */
 const STRIPES=['#f4c75c','#f2963a','#e56545','#b33e4a','#6e2d47'],LIT=['#f4c75c','#f2963a','#e56545','#d14b5a','#a8507a'];
 const glsl=c=>`vec3 ink(float i){return ${c.slice(0,4).map((h,i)=>`i<${i}.5?vec3(${rgb(h).map(v=>v.toFixed(3))}):`).join('')}vec3(${rgb(c[4]).map(v=>v.toFixed(3))});}`;
@@ -182,7 +186,7 @@ void main(){vec3 f=position;f.y+=(sin(f.x*.55+t*.8)*.10+sin(f.z*.7-t*.9+f.x*.2)*
  gl_PointSize=px*mix(clamp(22./-v.z,1.15,3.4),2.1+(w3*pip+w2*odd)*.9,w);}`,
 fragmentShader:`varying float a,h;varying vec3 tint;uniform vec3 dt;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(dt,tint,clamp(h,0.,1.)),smoothstep(.5,.32,r)*a);}`}));
 U.dt=U.dot;pts.frustumCulled=false;sc.add(pts);
-let q=Math.min(devicePixelRatio||1,2);const fit=()=>{const w=innerWidth,h=$('c').clientHeight;R.setPixelRatio(q);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
+let q=Math.min(devicePixelRatio||1,2);const fit=()=>{const w=innerWidth,h=$('c').clientHeight;if(R){R.setPixelRatio(q);R.setSize(w,h,false)}cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
 const M=[0,0],m=[0,0];addEventListener('pointermove',e=>{if(tall()||e.pointerType==='touch')return;M[0]=e.clientX/innerWidth*2-1;M[1]=1-e.clientY/innerHeight*2},{passive:true});
 /* The sun and its stripes at the top of the page. Thickness and gap are in sun radii; OUT is how far the outer stripe reaches, SAG how deep the sun sinks into the floor. */
 const THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38,HOME;
@@ -207,7 +211,17 @@ function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=
  U.s.value=w<1?T.MathUtils.smoothstep(w,.42,.92):Math.max(1,s);U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
  document.body.classList.toggle('day',s>6.49);
  cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();if(lift){hv.set(0,0,-80).project(cam);cam.projectionMatrix.elements[9]=-2*(hz0-(hv.y*.5+.5))*lift}U.mv.value.set(tall()?0:2.15,tall()?5:2.4,tall()?-5.6:1.2);
- hv.set(0,0,-80).project(cam);U.hz.value=hv.y*.5+.5;U.at.value.y=U.hz.value+(end?e*.32:0);R.clear();R.render(bg,bc);R.render(sc,cam);requestAnimationFrame(frame)}
+ hv.set(0,0,-80).project(cam);U.hz.value=hv.y*.5+.5;U.at.value.y=U.hz.value+(end?e*.32:0);if($('flat').hidden===down){$('flat').hidden=!down;$('c').hidden=down}
+ if(down)plain();else{R.clear();R.render(bg,bc);R.render(sc,cam)}requestAnimationFrame(frame)}
+/* The same sky, floor, stripes, sun and cutout as the shader above, drawn flat. */
+function plain(){const c=$('flat'),d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=c.clientHeight,x=c.getContext('2d'),u=U,day=u.day.value,a=u.at.value,e=a.z*Math.min(1,W/H*1.25)*H,X=a.x*W,Y=(1-a.y)*H,hy=(1-u.hz.value)*H,far=X<-e*3;
+ if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}x.setTransform(d,0,0,d,0,0);
+ const mix=(p,q,t,k=1)=>`rgb(${['x','y','z'].map(i=>Math.min(255,(p[i]+(q[i]-p[i])*t)*k*255)).join()})`,lo=u.low.value,hi=u.top.value,sky=x.createLinearGradient(0,0,0,hy);for(let i=0;i<=6;i++)sky.addColorStop(i/6,mix(lo,hi,(1-i/6)**.62));x.fillStyle=sky;x.fillRect(0,0,W,H);
+ const glow=o=>{if(far)return;const g=x.createRadialGradient(X,Y,e*.9,X,Y,e+H*.6);for(let i=0;i<=6;i++)g.addColorStop(i/6,`rgba(210,120,45,${(Math.exp(-i/6*2.76)-.063*i/6)*a.w*o})`);x.fillStyle=g;x.fillRect(0,0,W,H)};glow(.5);
+ if(!far){x.lineWidth=THICK*e;STRIPES.forEach((k,i)=>{const r=(1.1+i*(THICK+GAP)+THICK/2)*e;x.strokeStyle=k;x.beginPath();x.moveTo(Math.min(0,X)-9,Y-r);x.lineTo(X,Y-r);x.arc(X,Y,r,-Math.PI/2,0);x.lineTo(X+r,H);x.stroke();});
+  const g=x.createLinearGradient(0,Y-e,0,Y+e);g.addColorStop(.2,mix(u.sun.value,u.sun.value,0));g.addColorStop(1,'#f28a3c');x.fillStyle=g;x.beginPath();x.arc(X,Y,e,0,7);x.fill();
+  if(who.ready){const h=ME*e,f=u.fig.value;x.save();x.beginPath();x.rect(0,0,W,Y-(1.1+THICK*2+GAP)*e);x.clip();x.translate(X+f.z*e,Y-OUT*e);x.rotate(f.y);x.drawImage(who.image,-h*.2517,-h*.655,h*.5034,h);x.restore()}}
+ x.fillStyle=mix(lo,hi,.75,.55+.49*day);x.beginPath();x.moveTo(0,H);for(let i=0;i<=W+12;i+=12)x.lineTo(i,hy+u.sag.value*e/(1+((i-X)/e)**2*.5)**1.5);x.lineTo(W+12,H);x.fill();x.save();x.clip();glow(.16);x.restore()}
 requestAnimationFrame(frame);
 </script>
 </body>
