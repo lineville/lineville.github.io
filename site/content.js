@@ -40,5 +40,5 @@ window.SITE = {
     'When I joined GitHub I went remote, first from the Bay Area and then from Boston for two years. Now I live in Los Angeles and work in person at Sift.',
   ],
   email: 'liamgneville@gmail.com',
-  links: [['GitHub', 'https://github.com/lineville'], ['LinkedIn', 'https://www.linkedin.com/in/liam-neville/'], ['Medium', 'https://medium.com/@lineville']],
+  links: [['GitHub', 'https://github.com/lineville'], ['LinkedIn', 'https://www.linkedin.com/in/liam-neville/']],
 };
