@@ -21,9 +21,16 @@ window.SITE = {
     ['Guess Who', '2024', 'The board game, played online with a friend and a cast of generated characters.', 'https://guess-who-ai.vercel.app', 'guess-who', 'A Guess Who board of cartoon characters'],
     ['Break Even', '2017', 'Blackjack with a card counter and strategy hints, inspired by my late grandfather Don.', 'https://break-even.vercel.app', 'break-even', 'A blackjack hand with a hint underneath'],
   ],
-  // Smaller things, listed without pictures: name, year, description, link, label.
-  more: [
+  // The two lists without pictures: name, year, description, link, label.
+  // Open source is other people's projects that Liam has contributed to.
+  open: [
+    ['Elastic Machines', '2026', 'Starts and stops build machines for GitHub Actions as teams need them, on AWS or Azure. I’m one of its four maintainers.', 'https://github.com/github-community-projects/elastic-machines'],
+    ['Raycast', '2025', 'I added commands to the Spotify extension that skip forward or back 15 seconds.', 'https://github.com/raycast/extensions/pull/16980'],
     ['Octokit.net', '2023', 'GitHub’s own library for C# developers. I wrote the part that lets teams manage their build machines from code.', 'https://github.com/octokit/octokit.net'],
+    ['Octocrab', '2022', 'A GitHub library for Rust. I added ways to list who starred a project and who belongs to an organization.', 'https://github.com/XAMPPRocky/octocrab'],
+    ['Paginated Builds', '2022', 'A Jenkins plugin I helped write, for reading a long build history one page at a time.', 'https://github.com/jenkinsci/paginated-builds-plugin'],
+  ],
+  more: [
     ['USTA CLI', '2022', 'Look up USTA tennis rankings from your terminal, by player or by section.', 'https://github.com/lineville/usta-cli'],
     ['Spotify Retro', '2022', 'Builds a Spotify playlist around your team’s sprint theme. For sprint 22, that’s Taylor Swift.', 'https://github.com/lineville/spotify-retro', 'Archived'],
   ],
