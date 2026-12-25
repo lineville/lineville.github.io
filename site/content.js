@@ -2,7 +2,7 @@
 window.SITE = {
   name: 'Liam Neville',
   title: 'I build for builders.',
-  intro: 'I’m a software engineer at Sift. Before that I was at GitHub and a battery startup. After hours I make games and small apps.',
+  intro: 'I’m a software engineer at Sift. Before that I was at GitHub and QuantumScape. On the side, I contribute to open source and tinker on various projects.',
   // One section each. The order matches the diagrams: a loop, a signal, a die.
   focus: [
     ['Tools engineers lean on', 'Most of my work is the software other people build with. At GitHub that was migrations, runners and onboarding. Before that, it was lab software for people inventing a better battery.'],
@@ -35,7 +35,7 @@ window.SITE = {
     ['USTA CLI', '2022', 'Look up USTA tennis rankings from your terminal, by player or by section.', 'https://github.com/lineville/usta-cli'],
     ['Spotify Retro', '2022', 'Builds a Spotify playlist around your team’s sprint theme. For sprint 22, that’s Taylor Swift.', 'https://github.com/lineville/spotify-retro', 'Archived'],
   ],
-  about: ['I started studying computer science and math at Vassar in 2015, and coached other students through their coursework while I was there. I’ve been building things that live on the internet ever since.', 'I’ve worked at a battery startup, at GitHub, and now at Sift.'],
+  about: ['I started studying computer science and math at Vassar in 2015, and coached other students through their coursework while I was there. I’ve been building things that live on the internet ever since.', 'I’ve worked at QuantumScape, at GitHub, and now at Sift.'],
   email: 'liamgneville@gmail.com',
   links: [['GitHub', 'https://github.com/lineville'], ['LinkedIn', 'https://www.linkedin.com/in/liam-neville/']],
 };

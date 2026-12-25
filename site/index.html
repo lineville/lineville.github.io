@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liam Neville</title>
-<meta name="description" content="Liam Neville is a software engineer at Sift who builds tools for other engineers, and makes games and small apps after hours.">
-<meta name="claude:search" content="Liam Neville’s personal website. It goes from sunset through night to sunrise as you scroll, with dots that fold into diagrams, and lists work, projects and contact links.">
+<meta name="description" content="Liam Neville is a software engineer at Sift who builds tools for other engineers, contributes to open source and tinkers on side projects.">
+<meta name="claude:search" content="Liam Neville’s personal website. It goes from sunset through night to sunrise as you scroll, with a retro striped sun and dots that fold into diagrams. A small switch offers three looks for the top of the page: Stripe, Club tee and Postcard. It lists work, projects and contact links.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317171a'/%3E%3Cpath d='M6 21a10 10 0 0 1 20 0z' fill='%23f4f2ee'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Graduate&family=Hanken+Grotesk:wght@400;500;600;700&family=Yellowtail&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#fff;--dk:#17171a;--soft:#ffffffc7;--line:#ffffff24;--card:#ffffff12;--btn:#fff;--btnk:var(--dk)}
 body.day{--ink:var(--dk);--soft:color-mix(in srgb,var(--dk) 85%,transparent);--line:color-mix(in srgb,var(--dk) 20%,transparent);--card:#ffffff66;--btn:var(--dk);--btnk:#fff}
@@ -27,7 +27,7 @@ header img{width:40px;height:40px;border-radius:50%;display:block;margin-right:6
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:26px;background:var(--btn);color:var(--btnk);font-weight:600;font-size:16.5px;transition:background .5s,color .5s,scale .2s}.btn:hover{scale:1.04}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(100px,14svh,170px)}
 .hero p{text-wrap:balance;max-width:40em;margin:20px 0 26px;font-size:19px}
-.hero h1{max-width:12em}.hero .name{font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-.025em;line-height:1.1;margin:0 0 14px}
+
 #focus{padding-block:14svh}
 .f{min-height:104svh;display:grid;align-items:center}.f div{width:min(430px,40%)}.f p{margin-top:16px;font-size:19px}
 .sec{padding-block:clamp(72px,10vw,130px)}
@@ -47,19 +47,37 @@ footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10
 .more{margin-top:64px}.more+.rows{margin-top:18px}.more+.rows a{padding:17px 0}.more+.rows h3{font-size:19px}.more+.rows a:last-child{border-bottom:1px solid var(--line)}
 .me{text-align:left;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;justify-items:start}.me>img{width:100%;height:auto;border-radius:28px}.me p{margin-top:18px}
 @media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
+/* Looks for the top of the page. --z is where the horizon sits, from the top. */
+#arc{display:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hero h1 span{display:block}.hero{height:100lvh;min-height:0;padding:0;display:block;text-align:left}.hero .name,.hero .line,.hero .more-info{position:absolute;margin:0}.hero p{margin:0 0 22px;max-width:39em}
+[data-look=stripe] .name{left:0;bottom:calc(100% - var(--z) + var(--b) + 10px);font-size:clamp(54px,11.2vw,150px);font-weight:700;letter-spacing:-.05em;line-height:.9;white-space:nowrap;margin-left:-.05em}
+[data-look=stripe] .line{left:0;top:calc(var(--z) + 26px);font-size:clamp(28px,3.5vw,46px)}
+[data-look=stripe] .more-info{left:0;top:calc(var(--z) + 26px + clamp(28px,3.5vw,46px)*1.05 + 14px)}
+[data-look=club] #arc{display:block}[data-look=club] #arc text{font:400 var(--fs) Graduate,serif;fill:#f8ecd2;stroke:#f8ecd2;stroke-width:.045em;stroke-linejoin:round;letter-spacing:.05em}
+[data-look=club] .name{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+[data-look=club] .hero{text-align:center}[data-look=club] .line,[data-look=club] .more-info{left:0;right:0}
+[data-look=club] .line{top:calc(var(--z) + 28px);font:400 clamp(23px,3.3vw,42px)/1.1 Graduate,serif;letter-spacing:.03em;text-transform:uppercase;color:#f8ecd2;-webkit-text-stroke:.02em}
+[data-look=club] .more-info{top:calc(var(--z) + 28px + clamp(23px,3.3vw,42px)*1.1 + 16px)}[data-look=club] .hero p{margin-inline:auto}
+[data-look=postcard] .name{left:0;bottom:calc(100% - var(--z) + var(--b)*.62);font:400 clamp(76px,min(12.4vw,22lvh),186px)/.8 Yellowtail,cursive;letter-spacing:-.02em;color:#fbf0d9;rotate:-6deg;transform-origin:0 100%;white-space:nowrap;padding-top:.1em}
+[data-look=postcard] .line{right:0;top:calc(var(--z) + 22px);font:400 clamp(38px,5.2vw,72px)/1 Yellowtail,cursive;letter-spacing:0;color:#ffb638;rotate:-6deg;white-space:nowrap}
+[data-look=postcard] .more-info{left:0;top:calc(var(--z) + 48px);width:min(27em,46%)}
+@media(max-width:800px){[data-look=stripe] .name{font-size:min(17.4vw,92px)}[data-look=stripe] .hero{--b2:0}
+[data-look=postcard] .name{font-size:min(20vw,120px);bottom:calc(100% - var(--z) + var(--b) + 8px)}[data-look=postcard] .line{right:auto;left:0;font-size:min(11vw,60px);top:calc(var(--z) + 26px)}[data-look=postcard] .more-info{top:calc(var(--z) + 26px + 62px);width:auto}}
+#pick{position:fixed;z-index:6;bottom:14px;right:14px;display:flex;gap:2px;padding:4px;border-radius:26px;background:#17171ae6;box-shadow:0 0 0 1px #ffffff26}#pick button{all:unset;cursor:pointer;color:#fff;font:500 14px/1 "Hanken Grotesk",sans-serif;padding:13px 16px;border-radius:22px;white-space:nowrap}#pick [aria-pressed=true]{background:#fff;color:#17171a}@media(max-width:800px){#pick{bottom:auto;top:76px;right:auto;left:50%;translate:-50%}#pick button{padding:11px 14px}}#pick button:focus-visible{outline:2px solid #ffb638}
 </style>
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
 <header><div><a href="#top" aria-label="Liam Neville, back to top"><img src="img/liam-small.webp" width="40" height="40" alt=""></a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></header>
 <main id="top">
-<div class="w hero" data-key><p class="name" id="n"></p><h1 id="t"></h1><p class="soft" id="i"></p><a class="btn" href="#projects">See what I’ve made</a></div>
+<div class="w hero" data-key><svg id="arc" aria-hidden="true"><path id="ap" fill="none"/><text text-anchor="middle"><textPath href="#ap" startOffset="50%" id="at"></textPath></text></svg><h1><span class="name" id="n"></span> <span class="line" id="t"></span></h1><div class="more-info"><p class="soft" id="i"></p><a class="btn" href="#projects">See what I’ve made</a></div></div>
 <div id="focus"></div>
 <div class="w sec" id="work" data-key><h2>Work</h2><div class="rows" id="rows"></div></div>
 <div class="w sec" id="projects" data-key style="padding-top:0"><h2>Projects</h2><div class="cards" id="cards"></div><h3 class="more">Open source</h3><div class="rows" id="open"></div><h3 class="more">Smaller things</h3><div class="rows" id="more"></div></div>
 <div class="w me" id="about" data-key><img src="img/liam.webp" width="460" height="460" alt="Liam sitting on a wooden bridge over a narrow canal"><div><h2>Hi, I’m Liam</h2><p class="soft" id="a0"></p><p class="soft" id="a1"></p></div></div>
 <div class="w end" id="contact" data-key><h2>Let’s chat</h2><p class="soft">Email is the best way to reach me.</p><a class="btn" id="em"></a><footer id="ft"></footer></div>
 </main>
+<div id="pick" role="group" aria-label="Look"><button data-l="stripe">Stripe</button><button data-l="club">Club tee</button><button data-l="postcard">Postcard</button></div>
 <script src="content.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
@@ -72,7 +90,7 @@ const along=(at,hold=.28)=>{const y=scrollY+innerHeight/2;let i=0;while(i<at.len
 // Drops resolution when frames run slow, so weak GPUs stay smooth.
 const pacer=(max,set)=>{let q=max,n=0,t=0;return dt=>{if(document.hidden||dt>.5)return;t+=dt;if(++n<40)return;const f=t/n;n=t=0;if(f>.024&&q>.5)set(q=Math.max(.5,q*.8))}};
 const $=i=>document.getElementById(i),S=SITE,x='target="_blank" rel="noopener"';
-$('n').textContent=S.name;$('t').textContent=S.title;$('i').textContent=S.intro;$('a0').textContent=S.about[0];$('a1').textContent=S.about[1];
+$('n').textContent=S.name;$('at').textContent=S.name.toUpperCase();$('t').textContent=S.title;$('i').textContent=S.intro;$('a0').textContent=S.about[0];$('a1').textContent=S.about[1];
 $('focus').innerHTML=S.focus.map(([h,p])=>`<section class="w f" data-key><div><h2>${h}</h2><p class="soft">${p}</p></div></section>`).join('');
 const rows=a=>a.map(([n,w,d,u,l])=>`<a href="${u}" ${x}><h3>${n}</h3><p class="soft">${d}</p><span class="soft">${l||w}</span></a>`).join('');$('rows').innerHTML=rows(S.work);$('open').innerHTML=rows(S.open);$('more').innerHTML=rows(S.more);
 $('cards').innerHTML=S.projects.map(([n,w,d,u,i,a,l])=>`<${u?`a href="${u}" ${x}`:'div'} class="p"><img src="img/${i}.webp" alt="${a}" loading="lazy"><div class="d"><h3>${n}${l?`<em${l==='Archived'?' class="old"':''}>${l}</em>`:`<span>${w}</span>`}</h3><p class="soft">${d}</p></div></${u?'a':'div'}>`).join('');
@@ -84,12 +102,19 @@ const HI='#ff4a36',PAL=[['#08080a','#3c3c42','#ffb638','#b5b5bc'],['#070708','#1
 /* One night, one entry per stop: which sky, then sun x, y, radius, glow. The sun goes down, it's dark for the middle of the page, the sun comes up. */
 const SKY=[[0,.5,.235,.185,1],[1,.5,-.3,.18,.35],[1,.5,-.4,.16,.2],[1,.5,-.3,.16,.3],[1,.5,-.28,.2,.5],[1,.5,-.28,.2,.5],[2,.5,.02,.2,.9],[3,.5,.37,.155,1]];
 const K=SKY.map(([k,...a])=>[...PAL[k].map(V),...a]);
-const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},hi:{value:V(HI)},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},mv:{value:new T.Vector3()}};
+const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},hi:{value:V(HI)},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},mv:{value:new T.Vector3()},fx:{value:new T.Vector3()},px2:{value:1}};
 const bg=new T.Scene(),bc=new T.Camera();bg.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
-fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform vec4 at;uniform vec2 R;uniform float hz,day;void main(){float A=R.x/R.y,k=min(1.,A*1.25);vec2 p=vec2((u.x-at.x)*A,u.y-at.y);float r=length(p),e=at.z*k;
+fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform vec4 at;uniform vec2 R;uniform float hz,day,px2;uniform vec3 fx;float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}
+ vec3 ink(float i){return i<.5?vec3(.957,.780,.361):i<1.5?vec3(.949,.588,.227):i<2.5?vec3(.898,.396,.271):i<3.5?vec3(.702,.243,.290):vec3(.431,.176,.278);}
+ void main(){float A=R.x/R.y,k=min(1.,A*1.25);vec2 p=vec2((u.x-at.x)*A,u.y-at.y);float r=length(p),e=at.z*k;
  float y=clamp((u.y-hz)/(1.-hz),0.,1.);vec3 c=mix(low,top,pow(y,.62));c=mix(c,mix(low,top,.75)*mix(.55,1.04,day),smoothstep(.0015,-.0015,u.y-hz));
  float g=exp(-max(r-e,0.)*4.6)*at.w;c=mix(c,mix(low,sun*vec3(1.,.72,.5),.75),g*.7*step(hz,u.y)+g*.22*step(u.y,hz));
- float up=smoothstep(-.001,.001,u.y-hz);float d=smoothstep(.0016,-.0016,r-e)*up;c=mix(c,mix(sun,low,smoothstep(at.y+e,at.y-e*.8,u.y)*.35),d);
+ float up=smoothstep(-.001,.001,u.y-hz);vec3 bare=c;float aa=1.2/R.y,worn=1.-.34*smoothstep(.62,.80,ns(gl_FragCoord.xy/px2*.8)*.35+ns(gl_FragCoord.xy/px2*.33+7.)*.35+ns(gl_FragCoord.xy/px2*.035)*.3);
+ // fx.x: stripes that run into the sun. fx.y: bands around it. fx.z: slats across it.
+ float sy=(u.y-hz)/(e*.86)*5.,si=floor(sy),sf=fract(sy),sw=aa/(e*.86)*5.;float str=step(0.,sy)*step(sy,5.)*smoothstep(0.,sw,sf)*smoothstep(.74+sw,.74,sf)*smoothstep(aa,-aa,(u.x-at.x*fx.x)*A)*smoothstep(e+.014,e+.014+aa*2.,r)*step(.001,fx.x);c=mix(c,ink(si),str*worn);
+ float bw=e*.2,bt=(r-e-e*.075)/bw,bi=floor(bt),bf=fract(bt),ba=aa/bw;float band=step(0.,bt)*step(bt,4.*fx.y)*smoothstep(0.,ba,bf)*smoothstep(.8+ba,.8,bf)*up;c=mix(c,ink(bi+1.),band*worn);
+ float d=smoothstep(.0016,-.0016,r-e)*up;float ly=(at.y+e*.28-u.y)/(e*.2),lf=fract(ly),cut=step(0.,ly)*smoothstep(1.-.12-.07*floor(ly)-aa/(e*.2),1.-.12-.07*floor(ly),lf)*fx.z;d*=1.-cut;
+ c=mix(c,mix(sun,vec3(.945,.49,.22),smoothstep(at.y+e*.6,at.y-e,u.y)*.8),d*mix(1.,worn,.8));
  float q=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(c+(q-.5)/170.,1.);}`})));
 /* The dots. A calm floor to the horizon, which folds itself into a small diagram for each thing I work on. */
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,200),NX=150,NZ=96,N=NX*NZ,g=new T.BufferGeometry(),A=()=>new Float32Array(N*3),P=[A(),A(),A(),A()],sd=new Float32Array(N*2);
@@ -122,11 +147,18 @@ fragmentShader:`varying float a,h;uniform vec3 dt,hi;void main(){float r=length(
 U.dt=U.dot;pts.frustumCulled=false;sc.add(pts);
 let q=Math.min(devicePixelRatio||1,2);const fit=()=>{const w=innerWidth,h=$('c').clientHeight;R.setPixelRatio(q);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
 const M=[0,0],m=[0,0];addEventListener('pointermove',e=>{if(tall()||e.pointerType==='touch')return;M[0]=e.clientX/innerWidth*2-1;M[1]=1-e.clientY/innerHeight*2},{passive:true});
-let s=along(stops()),last=performance.now();const hv=new T.Vector3();
+/* Each look: horizon height, then sun x, y, radius, glow, then stripes, bands, slats. */
+const LOOK={stripe:[.38,.79,.38,.27,.8,1,0,0],club:[.41,.5,.5,.185,.9,0,0,1],postcard:[.38,.6,.38,.19,.75,0,1,0]};let look,hz0=.3;
+const place=()=>{const w=innerWidth,h=$('c').clientHeight,L=LOOK[look],n=tall();const up=n?.055:0;hz0=L[0]+up;document.body.style.setProperty('--z',(1-hz0)*100+'lvh');K[7].splice(4,3,...look==='postcard'?[.5,n?.35:.3,n?.13:.11]:[.5,.37,.155]);K[0].splice(4,4,n&&look==='postcard'?.56:L[1],(n&&look==='club'?.52:L[2])+up,n?L[3]*(look==='stripe'?1.15:look==='postcard'?1:1.3):L[3],L[4]);
+ const e=K[0][6]*Math.min(1,w/h*1.25)*h;document.body.style.setProperty('--b',e*(look==='postcard'?1.88:n?1.02:.86)+'px');
+ const box=$('arc').getBoundingClientRect(),cx=K[0][4]*w-box.left,cy=(1-K[0][5])*h,fs=Math.min(e*.46,w*.115),q=e+fs*.42;$('ap').setAttribute('d',`M${cx-q} ${cy+q*.25}A${q} ${q} 0 1 1 ${cx+q} ${cy+q*.25}`.replace(/^M.*?A/,()=>{const t=.32;return`M${cx-q*Math.cos(t)} ${cy+q*Math.sin(t)}A`}).replace(/ 0 1 1 .*/,()=>{const t=.32;return` 0 1 1 ${cx+q*Math.cos(t)} ${cy+q*Math.sin(t)}`}));document.body.style.setProperty('--fs',fs+'px')};
+const wear=l=>{look=l;document.body.dataset.look=l;for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.l===l);place()};
+$('pick').onclick=e=>{const l=e.target.dataset.l;if(l){wear(l);scrollTo({top:0})}};wear(LOOK[location.hash.slice(1)]?location.hash.slice(1):'stripe');addEventListener('resize',place);
+let lift=0,s=along(stops()),last=performance.now();const hv=new T.Vector3();
 function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=n;if(!calm)U.t.value+=dt;const z=along(stops());s+=(z-s)*(calm?1:1-Math.exp(-dt*6));if(Math.abs(z-s)<.0004)s=z;for(const i of[0,1])m[i]+=(M[i]-m[i])*(1-Math.exp(-dt*3));
- const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));U.at.value.set(...[4,5,6,7].map(j=>a[j]+(b[j]-a[j])*f));if(innerHeight<520)U.at.value.y-=.22;/* keeps the sun off the text on a sideways phone */U.s.value=s;U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
+ const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));U.at.value.set(...[4,5,6,7].map(j=>a[j]+(b[j]-a[j])*f));{const o=T.MathUtils.smoothstep(1-s,0,1),z=T.MathUtils.smoothstep(s,6.3,7),L=LOOK[look];U.fx.value.set(L[5]*Math.max(o,z),L[6]*Math.max(o,z),L[7]);U.px2.value=q;lift=o}U.s.value=s;U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
  document.body.classList.toggle('day',s>6.49);
- cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();U.mv.value.set(tall()?0:2.15,tall()?3.95:2.4,tall()?-5.6:1.2);
+ cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();if(lift){hv.set(0,0,-80).project(cam);cam.projectionMatrix.elements[9]=-2*(hz0-(hv.y*.5+.5))*lift}U.mv.value.set(tall()?0:2.15,tall()?3.95:2.4,tall()?-5.6:1.2);
  hv.set(0,0,-80).project(cam);U.hz.value=hv.y*.5+.5;R.clear();R.render(bg,bc);R.render(sc,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 </script>
