@@ -5,7 +5,7 @@ window.SITE = {
   intro: 'I’m a software engineer at Sift. Before that I was at GitHub and QuantumScape. On the side, I contribute to open source and tinker with projects of my own.',
   // One section each. The order matches the diagrams: a signal, a loop, a die.
   focus: [
-    ['Finding the odd reading', 'Rockets, robots, and satellites. At Sift, I build AI agents that accelerate and empower hardware engineers to build hardware at the pace of software.'],
+    ['Finding the odd reading', 'Rockets, robots, and satellites. At Sift, I build AI agents that empower engineers to build hardware at the pace of software.'],
     ['Tools engineers lean on', 'Most of my work is software other engineers build with. At GitHub, I helped teams scale their self-hosted Actions runners and get the most out of GitHub Copilot. At QuantumScape, I built lab management software to speed up battery development.'],
     ['Things made for fun', 'I also like building things nobody asked for. So far that’s a few games, an app with a raccoon for a mascot, and some very specific command-line tools.'],
   ],
@@ -40,5 +40,5 @@ window.SITE = {
     'When I joined GitHub I went remote, first from the Bay Area and then from Boston for two years. Now I live in Los Angeles and work in person at Sift.',
   ],
   email: 'liamgneville@gmail.com',
-  links: [['GitHub', 'https://github.com/lineville'], ['LinkedIn', 'https://www.linkedin.com/in/liam-neville/']],
+  links: [['GitHub', 'https://github.com/lineville'], ['LinkedIn', 'https://www.linkedin.com/in/liam-neville/'], ['Medium', 'https://medium.com/@lineville']],
 };

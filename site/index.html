@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liam Neville</title>
 <meta name="description" content="Liam Neville is a software engineer at Sift who builds tools for other engineers, contributes to open source and tinkers on side projects.">
-<meta name="claude:search" content="Liam Neville’s personal website. It goes from sunset through night to sunrise as you scroll, with a retro striped sun that rolls off to the left and back in at the end, over a field of dots that fold into diagrams. It lists work, projects and contact links.">
+<meta name="claude:search" content="Liam Neville’s personal website. It goes from sunset through night to sunrise as you scroll, with a retro striped sun that rolls off to the left and back in at the end, over a field of dots that fold into diagrams. A cutout of Liam sits on the stripes. It lists work, projects and contact links.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317171a'/%3E%3Cpath d='M6 21a10 10 0 0 1 20 0z' fill='%23f4f2ee'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap">
@@ -24,14 +24,18 @@ h1{font-size:clamp(42px,6.6vw,86px)}h2{font-size:clamp(32px,4vw,52px)}h3{font-we
 header{position:fixed;top:14px;left:0;right:0;z-index:5;display:flex;justify-content:center;pointer-events:none}
 header div{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:5px;border-radius:30px;background:color-mix(in srgb,var(--dk) 80%,transparent);backdrop-filter:blur(16px);color:#fff;font-size:15px;font-weight:500}
 header img{width:40px;height:40px;border-radius:50%;display:block}header a{padding:9px 15px;border-radius:22px}header a:hover{background:#ffffff1f}
-/* The photo in the menu stretches into a pill with the social links. --n is how many there are. */
-.soc{position:relative;flex:none;width:40px;height:40px;margin-right:6px;--sp:cubic-bezier(.3,1.45,.5,1)}
-.soc::before{content:"";position:absolute;inset:0;border-radius:25px;background:var(--dk);box-shadow:0 0 0 1px #ffffff24;opacity:0;transition:inset .28s cubic-bezier(.4,0,.2,1),opacity .12s .18s}
-.soc.open::before{inset:-5px -5px calc(var(--n)*-44px - 7px);opacity:1;transition:inset .45s var(--sp),opacity .08s}
-.soc button{all:unset;position:relative;z-index:1;display:block;border-radius:50%;cursor:default;-webkit-tap-highlight-color:transparent}.soc button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.socl{position:absolute;top:40px;left:-5px;width:50px;padding:4px 3px 5px;display:grid;visibility:hidden;transition:visibility 0s .2s}.soc.open .socl{visibility:visible;transition-delay:0s}
-header .socl a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;opacity:0;translate:0 -26px;scale:.4;filter:blur(4px);transition:opacity .14s,translate .22s,scale .22s,filter .14s,background .2s}
-header .soc.open .socl a{opacity:1;translate:0;scale:1;filter:none;transition:opacity .2s var(--d),translate .45s var(--d) var(--sp),scale .45s var(--d) var(--sp),filter .2s var(--d),background .2s}
+/* The photo in the menu splays out into a blob of social links. Each link --i sits --r from the photo, fanned out by --as; on small phones the fan leans right to stay on screen. #goo melts the circles together and draws the edge. */
+.soc{position:relative;flex:none;width:40px;height:40px;margin-right:6px;--sp:cubic-bezier(.3,1.5,.5,1);--r:63px;--as:46deg;--a0:calc((var(--n) - 1)*-.5*var(--as))}
+@media(max-width:440px){.soc{--r:90px;--as:30deg;--a0:0deg}}
+.soc button{all:unset;position:relative;z-index:2;display:block;border-radius:50%;cursor:default;-webkit-tap-highlight-color:transparent}.soc button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.goo{position:absolute;inset:-40px -140px -140px;pointer-events:none;filter:url(#goo);opacity:0;transition:opacity .1s .2s}.soc.open .goo{opacity:1;transition-delay:0s}
+.goo i,.socl a{--a:calc(var(--a0) + var(--i)*var(--as));--x:calc(sin(var(--a))*var(--r));--y:calc(cos(var(--a))*var(--r));position:absolute;border-radius:50%}
+.goo i{left:160px;top:60px;width:50px;height:50px;margin:-25px;background:var(--dk);scale:.76;transition:translate .26s cubic-bezier(.4,0,.2,1),scale .26s}.soc.open .goo i{pointer-events:auto;scale:1;transition:translate .55s var(--d,0s) var(--sp),scale .45s var(--d,0s) var(--sp)}
+.goo .b{width:34px;height:34px;margin:-17px}.soc.open .goo .a{translate:var(--x) var(--y)}.soc.open .goo .b{translate:calc(var(--x)*.5) calc(var(--y)*.5)}
+@media(max-width:440px){.goo .b{width:46px;height:46px;margin:-23px}.goo .b:last-child{width:26px;height:26px;margin:-13px}}
+.socl{position:absolute;inset:0;z-index:1;visibility:hidden;transition:visibility 0s .2s}.soc.open .socl{visibility:visible;transition-delay:0s}
+header .socl a{display:grid;place-items:center;left:20px;top:20px;width:44px;height:44px;margin:-22px;padding:0;opacity:0;scale:.3;transition:opacity .12s,translate .26s cubic-bezier(.4,0,.2,1),scale .26s,background .2s}
+header .soc.open .socl a{opacity:1;translate:var(--x) var(--y);scale:1;transition:opacity .2s var(--d),translate .55s var(--d) var(--sp),scale .45s var(--d) var(--sp),background .2s}
 .socl svg{width:20px;height:20px;fill:currentColor;display:block}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:26px;background:var(--btn);color:var(--btnk);font-weight:600;font-size:16.5px;transition:background .5s,color .5s,scale .2s}.btn:hover{scale:1.04}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(100px,14svh,170px)}
@@ -72,7 +76,8 @@ footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
-<header><div><span class="soc" id="soc"><button type="button" aria-label="Liam’s social links" aria-expanded="false" aria-controls="socl"><img src="img/liam-small.webp" width="40" height="40" alt=""></button><span class="socl" id="socl"></span></span><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feMorphology in="g" operator="dilate" radius="1"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .2 0" result="e"/><feMerge><feMergeNode in="e"/><feMergeNode in="g"/></feMerge></filter></svg>
+<header><div><span class="soc" id="soc"><button type="button" aria-label="Liam’s social links" aria-expanded="false" aria-controls="socl"><img src="img/liam-small.webp" width="40" height="40" alt=""></button><span class="goo" id="blobs" aria-hidden="true"></span><span class="socl" id="socl"></span></span><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></header>
 <main id="top">
 <div class="w hero" data-key><h1><span class="name" id="n"></span> <span class="line" id="t"></span></h1><div class="more-info"><p class="soft" id="i"></p><a class="btn" href="#projects">See what I’ve made</a></div></div>
 <div id="focus"></div>
@@ -101,9 +106,9 @@ const rows=a=>a.map(([n,w,d,u,l])=>`<a href="${u}" ${x}><h3>${n}</h3><p class="s
 $('cards').innerHTML=S.projects.map(([n,w,d,u,i,a,l])=>`<${u?`a href="${u}" ${x}`:'div'} class="p"><img src="img/${i}.webp" alt="${a}" loading="lazy"><div class="d"><h3>${n}${l?`<em${l==='Archived'?' class="old"':''}>${l}</em>`:`<span>${w}</span>`}</h3><p class="soft">${d}</p></div></${u?'a':'div'}>`).join('');
 $('em').textContent=S.email;$('em').href='mailto:'+S.email;$('ft').innerHTML=S.links.map(([n,u])=>`<a href="${u}" ${x}>${n}</a>`).join('');
 /* Social links under the photo in the menu. They come from the links in content.js; one shows here once it has an icon. */
-const ICONS={GitHub:'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',LinkedIn:'M5.3 8.6H1.1V22h4.2zM3.2 2a2.45 2.45 0 1 0 0 4.9 2.45 2.45 0 0 0 0-4.9zM22.9 14.3c0-3.7-.8-6.1-4.9-6.1-2 0-3.3 1.1-3.8 2.1h-.1V8.6h-4V22h4.2v-6.6c0-1.8.3-3.4 2.5-3.4s2.2 2 2.2 3.5V22h3.9z'};
+const ICONS={Medium:'M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42s-3.39-2.88-3.39-6.42 1.52-6.42 3.39-6.42S20.96 8.46 20.96 12M24 12c0 3.17-.53 5.75-1.19 5.75s-1.19-2.58-1.19-5.75.53-5.75 1.19-5.75S24 8.83 24 12z',GitHub:'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',LinkedIn:'M5.3 8.6H1.1V22h4.2zM3.2 2a2.45 2.45 0 1 0 0 4.9 2.45 2.45 0 0 0 0-4.9zM22.9 14.3c0-3.7-.8-6.1-4.9-6.1-2 0-3.3 1.1-3.8 2.1h-.1V8.6h-4V22h4.2v-6.6c0-1.8.3-3.4 2.5-3.4s2.2 2 2.2 3.5V22h3.9z'};
 {const box=$('soc'),btn=box.firstElementChild,has=S.links.filter(([n])=>ICONS[n]);let shut,kind='';
- $('socl').innerHTML=has.map(([n,u],i)=>`<a href="${u}" ${x} aria-label="${n}" title="${n}" style="--d:${60+i*55}ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg></a>`).join('');box.style.setProperty('--n',has.length);
+ $('socl').innerHTML=has.map(([n,u],i)=>`<a href="${u}" ${x} aria-label="${n}" title="${n}" style="--i:${i};--d:${i*45}ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg></a>`).join('');box.style.setProperty('--n',has.length);$('blobs').innerHTML='<i></i>'+has.map((_,i)=>['a','b'].map(k=>`<i class="${k}" style="--i:${i};--d:${i*45}ms"></i>`).join('')).join('');
  const open=v=>{clearTimeout(shut);box.classList.toggle('open',v);btn.setAttribute('aria-expanded',v)};
  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open(true)});box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){clearTimeout(shut);shut=setTimeout(()=>open(false),160)}});
  // a mouse opens it by hovering, so a click only toggles it for touch and the keyboard
@@ -120,12 +125,14 @@ const PAL=[['#08080a','#3c3c42','#ffb638','#b5b5bc'],['#070708','#111114','#ffb6
 /* One night, one entry per stop: which sky, and how much the sun glows. The sun rolls off to the left, it's dark for the middle of the page, and it rolls back in for the sunrise. */
 const SKY=[[0,.8],[1,.35],[1,.2],[1,.3],[1,.5],[1,.5],[2,.9],[3,1]];
 const K=SKY.map(([k,...a])=>[...PAL[k].map(V),...a]);
-const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},mv:{value:new T.Vector3()},st:{value:new T.Vector2()},roll:{value:0},sag:{value:0},px2:{value:1}};
+/* The cutout of me on the stripes, and its height in sun radii. */
+const ME='.94',who=new T.TextureLoader().load('img/sitting.webp',()=>{who.ready=1});who.premultiplyAlpha=true;
+const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},mv:{value:new T.Vector3()},st:{value:new T.Vector2()},roll:{value:0},who:{value:who},fig:{value:new T.Vector2()},sag:{value:0},px2:{value:1}};
 const bg=new T.Scene(),bc=new T.Camera();bg.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
-fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform float roll;uniform vec4 at;uniform vec2 R;uniform float hz,day,px2,sag;uniform vec2 st;float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
+fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform float roll;uniform sampler2D who;uniform vec2 fig;uniform vec4 at;uniform vec2 R;uniform float hz,day,px2,sag;uniform vec2 st;float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
  ${glsl(STRIPES)}
  // Five stripes stacked outward from d=0, as color and coverage. d is in sun radii.
- vec4 bands(float d,float a){vec4 o=vec4(0);for(int i=0;i<5;i++){float y=float(i)*(st.x+st.y),k=smoothstep(-a,a,d-y)*smoothstep(-a,a,y+st.x-d);o+=vec4(ink(float(i))*k,k);}return o;}
+ vec4 bands(float d,float a,int n){vec4 o=vec4(0);for(int i=0;i<n;i++){float y=float(i)*(st.x+st.y),k=smoothstep(-a,a,d-y)*smoothstep(-a,a,y+st.x-d);o+=vec4(ink(float(i))*k,k);}return o;}
  void main(){float A=R.x/R.y,k=min(1.,A*1.25);vec2 p=vec2((u.x-at.x)*A,u.y-at.y);float r=length(p),e=at.z*k;
  // The sun is heavy, so the edge of the floor dips under it. The dots use the same curve.
  float dx=p.x/e,fl=hz-sag*e/pow(1.+dx*dx*.5,1.5);
@@ -133,7 +140,10 @@ fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform float roll;unifo
  float g=exp(-max(r-e,0.)*4.6)*at.w;c=mix(c,mix(low,sun*vec3(1.,.72,.5),.75),g*.7*step(fl,u.y)+g*.22*step(u.y,fl));
  float up=smoothstep(-.001,.001,u.y-fl);float aa=.75/R.y,gs=R.y/px2*1.1;
  // The stripes run in level from the left, bend over the sun and drop straight down to the horizon, so they follow it anywhere. st: thickness, gap.
- float over=u.x<at.x?p.y:u.y<at.y?p.x:r;vec4 b=bands((over-e)/e-.1,aa/e)*up;c=mix(c,b.rgb/max(b.a,.001),clamp(b.a,0.,1.)*(.96-(hs(floor(p*gs))-.5)*.2));
+ float over=u.x<at.x?p.y:u.y<at.y?p.x:r;vec4 b=bands((over-e)/e-.1,aa/e,5)*up;float fine=.96-(hs(floor(p*gs))-.5)*.2;c=mix(c,b.rgb/max(b.a,.001),clamp(b.a,0.,1.)*fine);
+ // Me, sitting on the outer stripe: legs over the first three, then tucked behind the last two. fig: shown, lean. Sizes are in sun radii, measured from the seat.
+ vec2 z=p/e-vec2(-.3,1.1+st.x*5.+st.y*4.);z=vec2(cos(fig.y)*z.x-sin(fig.y)*z.y,sin(fig.y)*z.x+cos(fig.y)*z.y);z=vec2(z.x/(${ME}*.4515)+.5,z.y/${ME}+.383);vec4 me=texture2D(who,z,-.6)*fig.x*step(abs(z.x-.5),.5)*step(abs(z.y-.5),.5);
+ c=c*(1.-me.a)+me.rgb*(1.-(hs(floor(p*gs))-.5)*.07);b=bands((over-e)/e-.1,aa/e,2)*up;c=mix(c,b.rgb/max(b.a,.001),clamp(b.a,0.,1.)*fine*step(.001,me.a));
  // The sun's shading and grain turn with it as it rolls.
  float cr=cos(roll),sr=sin(roll);vec2 j=vec2(cr*p.x+sr*p.y,cr*p.y-sr*p.x);float d=smoothstep(.0016,-.0016,r-e)*up;c=mix(c,mix(sun,vec3(.945,.49,.22),smoothstep(e*.6,-e,j.y)*.8),d*(.968-(hs(floor(j*gs))-.5)*.16));
  float q=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(c+(q-.5)/170.,1.);}`})));
@@ -177,17 +187,20 @@ const M=[0,0],m=[0,0];addEventListener('pointermove',e=>{if(tall()||e.pointerTyp
 /* The sun and its stripes at the top of the page. Thickness and gap are in sun radii; OUT is how far the outer stripe reaches, SAG how deep the sun sinks into the floor. */
 const THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38,HOME;
 const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left,wide=$('n').offsetWidth/parseFloat(getComputedStyle($('n')).fontSize)||4.7;// how wide the name is, in ems
- const e=n&&!low?Math.min(w*.25,h*.16):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.82/wide,92),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
- hz0=low?.54:n?1-Math.max(e*OUT+fsn+104,Math.min(h*.565,h-400))/h:.38;HOME=[[cx/w,e/h/k],[.5,low?.075:.115]];
- // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits on top of them
- const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-24)/wide):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*OUT+12;
+ const e=n&&!low?Math.min(w*.25,h*.13):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.82/wide,92),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
+ hz0=low?.54:n?1-Math.max(e*(OUT+ME*.617)+fsn*.9+92,Math.min(h*.565,h-400))/h:.38;HOME=[[cx/w,e/h/k],[.5,low?.075:.115]];
+ // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits above my head
+ const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-24)/wide):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*(OUT+ME*.617)+8;
  for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px','--tw':under?cx-e-x0-20+'px':'none'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);document.fonts.ready.then(place);
-let lift=0,s=along(stops()),w=raw(stops()),last=performance.now();const hv=new T.Vector3();
+let lift=0,atx=0,lean=0,s=along(stops()),w=raw(stops()),last=performance.now();const hv=new T.Vector3();
 function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=n;if(!calm)U.t.value+=dt;const at=stops(),z=along(at),y=raw(at),ease=calm?1:1-Math.exp(-dt*6);s+=(z-s)*ease;w+=(y-w)*ease;if(Math.abs(z-s)<.0004)s=z;if(Math.abs(y-w)<.0004)w=y;for(const i of[0,1])m[i]+=(M[i]-m[i])*(1-Math.exp(-dt*3));
  const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));
  // gone: how far off to the left the sun has rolled, 0 at home and 1 out of sight. The timing keeps it out from behind the words as they pass.
- const end=w>3.5,[hx,ez]=HOME[+end],gone=end?1-Math.max(0,(w-6.1)/.9)**1.7:Math.min(1,w/.8)**2,A=innerWidth/$('c').clientHeight,e=ez*Math.min(1,A*1.25),trip=hx*A+e*3.2;
- U.at.value.set(hx-gone*trip/A,0,ez,a[4]+(b[4]-a[4])*f);U.roll.value=gone*trip/e;U.st.value.set(THICK,GAP);U.sag.value=SAG*(1-T.MathUtils.smoothstep(gone,.85,1));U.px2.value=q;lift=T.MathUtils.smoothstep(1-s,0,1);
+ const end=w>3.5,[hx,ez]=HOME[+end],gone=end?1-Math.max(0,(w-6.1)/.9)**1.7:Math.min(1,w/.8)**2.8,A=innerWidth/$('c').clientHeight,e=ez*Math.min(1,A*1.25),trip=hx*A+e*3.2;
+ U.at.value.set(hx-gone*trip/A,0,ez,a[4]+(b[4]-a[4])*f);U.roll.value=gone*trip/e;
+ // I lean back a little when the sun moves fast
+ const v=(U.at.value.x-atx)*A/e/Math.max(dt,.008);atx=U.at.value.x;lean+=((calm||end?0:Math.max(-.13,Math.min(.13,-v*.05)))-lean)*(1-Math.exp(-dt*7));U.fig.value.set(end||!who.ready?0:1,lean);
+ U.st.value.set(THICK,GAP);U.sag.value=SAG*(1-T.MathUtils.smoothstep(gone,.85,1));U.px2.value=q;lift=T.MathUtils.smoothstep(1-s,0,1);
  document.body.style.setProperty('--in',1-(tall()?T.MathUtils.smoothstep(w,.05,.17):T.MathUtils.smoothstep(w,.12,.3)));
  // the floor stays down until the sun has mostly passed over it, then folds into the first diagram
  U.s.value=w<1?T.MathUtils.smoothstep(w,.42,.92):Math.max(1,s);U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
