@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liam Neville</title>
 <meta name="description" content="Liam Neville is a software engineer at Sift who builds tools for other engineers, contributes to open source and tinkers on side projects.">
-<meta name="claude:search" content="Liam Neville’s personal website. It goes from sunset through night to sunrise as you scroll, with a retro striped sun and dots that fold into diagrams. A small panel tries out different stripes around the sun. It lists work, projects and contact links.">
+<meta name="claude:search" content="Liam Neville’s personal website. It goes from sunset through night to sunrise as you scroll, with a retro striped sun that sinks into a field of dots, which fold into diagrams. It lists work, projects and contact links.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317171a'/%3E%3Cpath d='M6 21a10 10 0 0 1 20 0z' fill='%23f4f2ee'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
@@ -47,19 +47,11 @@ footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10
 .more{margin-top:64px}.more+.rows{margin-top:18px}.more+.rows a{padding:17px 0}.more+.rows h3{font-size:19px}.more+.rows a:last-child{border-bottom:1px solid var(--line)}
 .me{text-align:left;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;justify-items:start}.me>img{width:100%;height:auto;border-radius:28px}.me p{margin-top:18px}
 @media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
-/* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it) and --fs. */
+/* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones) and --fs. */
 .hero{height:100lvh;text-align:left}.hero h1 span{display:block}.hero .name,.hero .line,.hero .more-info{position:absolute;left:0;margin:0}.hero p{margin:0 0 22px;max-width:39em;text-wrap:balance}
 .name{bottom:calc(100% - var(--z) + var(--b));font-size:var(--fs);font-weight:700;letter-spacing:-.05em;line-height:.9;white-space:nowrap;margin-left:-.05em!important}
-.line{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + 26px);font-size:var(--l)}.more-info{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + 40px + var(--l)*1.05)}
+.line{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 26px);font-size:var(--l)}.more-info{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 40px + var(--l)*1.05)}
 @media(max-height:520px){.line{top:calc(var(--z) + 12px);--l:28px}.more-info{--l:28px;top:calc(var(--z) + 18px + 28px)}.hero p{font-size:16px;margin-bottom:12px}}
-/* Temporary: the panel for trying out stripes. */
-#try{position:fixed;z-index:6;bottom:14px;right:14px;width:304px;max-height:calc(100svh - 28px);overflow:auto;border-radius:22px;background:#17171af2;box-shadow:0 0 0 1px #ffffff26;color:#fff;font:500 14px/1.3 "Hanken Grotesk",sans-serif}
-#try summary{cursor:pointer;padding:14px 18px;list-style:none;display:flex;justify-content:space-between}#try summary::after{content:"Show"}#try[open] summary::after{content:"Hide"}#try summary::after{color:#ffffffa6}#try summary::-webkit-details-marker{display:none}
-#try form{padding:0 18px 16px;display:grid;gap:9px}#try fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}#try legend,#try label.s{color:#ffffffb8;padding:0 0 6px}
-#try button,#try fieldset label{all:unset;box-sizing:border-box;cursor:pointer;padding:7px 12px;border-radius:18px;background:#ffffff1a}#try [aria-pressed=true],#try label:has(:checked){background:#fff;color:#17171a}#try input[type=radio]{position:absolute;opacity:0;pointer-events:none}#try fieldset:disabled{opacity:.35}#try button:focus-visible,#try label:has(:focus-visible){outline:2px solid #ffb638;outline-offset:2px}
-#try input[type=range]{width:100%;accent-color:#ffb638;margin:2px 0 0;height:22px}#try label.s{display:block;padding:0}#try output{font-size:13px;color:#ffffffb8;user-select:all}
-@media(min-width:801px){#try[open]{left:14px;width:auto}#try summary{padding:10px 18px 8px}#try form{display:flex;flex-wrap:wrap;gap:10px 26px;padding-bottom:12px;align-items:flex-end}#try #pre{flex-basis:100%}#try label.s{width:120px}#try fieldset{flex-wrap:nowrap}#try legend{padding-bottom:4px}#try fieldset label,#try button{padding:6px 11px}}
-@media(max-width:800px){footer{padding-bottom:64px}#try{left:14px;width:auto;max-height:56svh}#try:not([open]){left:auto;width:190px}#try button,#try fieldset label{padding:11px 13px}}
 </style>
 </head>
 <body>
@@ -73,16 +65,6 @@ footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10
 <div class="w me" id="about" data-key><img src="img/liam.webp" width="460" height="460" alt="Liam sitting on a wooden bridge over a narrow canal"><div><h2>Hi, I’m Liam</h2><p class="soft" id="a0"></p><p class="soft" id="a1"></p></div></div>
 <div class="w end" id="contact" data-key><h2>Let’s chat</h2><p class="soft">Email is the best way to reach me.</p><a class="btn" id="em"></a><footer id="ft"></footer></div>
 </main>
-<details id="try"><summary>Try stripes</summary><form>
-<fieldset id="pre"><legend>Start from</legend></fieldset>
-<fieldset><legend>Shape</legend><label><input type="radio" name="shape" value="straight">Straight</label><label><input type="radio" name="shape" value="wrap">Wrap</label><label><input type="radio" name="shape" value="rings">Rings</label></fieldset>
-<fieldset id="sides"><legend>Sides</legend><label><input type="radio" name="sides" value="left">Left</label><label><input type="radio" name="sides" value="both">Both</label></fieldset>
-<label class="s">Thickness<input type="range" name="thick" min="3" max="18" step="1"></label>
-<label class="s">Spacing<input type="range" name="gap" min="0" max="12" step="1"></label>
-<fieldset><legend>Widths</legend><label><input type="radio" name="widths" value="even">Even</label><label><input type="radio" name="widths" value="taper">Thick to thin</label></fieldset>
-<fieldset><legend>Finish</legend><label><input type="radio" name="finish" value="clean">Clean</label><label><input type="radio" name="finish" value="grain">Fine grain</label><label><input type="radio" name="finish" value="worn">Splotchy</label></fieldset>
-<fieldset><legend>Dots</legend><label><input type="radio" name="dots" value="plain">Plain</label><label><input type="radio" name="dots" value="color">Colored</label></fieldset>
-<output id="now"></output></form></details>
 <script src="content.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
@@ -105,23 +87,25 @@ const R=new T.WebGLRenderer({canvas:$('c'),antialias:true});R.outputColorSpace=T
 /* Colors for sunset, night, before dawn and sunrise. Each is [top of sky, horizon, sun, dots]. HI is the one accent. */
 const HI='#ff4a36',PAL=[['#08080a','#3c3c42','#ffb638','#b5b5bc'],['#070708','#111114','#ffb638','#dededf'],['#18181b','#4b4b52','#ffb638','#c9c9cf'],['#f3f2ef','#d3d2ce','#ffb638','#6c6c70']];
 /* One night, one entry per stop: which sky, then sun x, y, radius, glow. The sun goes down, it's dark for the middle of the page, the sun comes up. */
-const SKY=[[0,.5,.235,.185,1],[1,.5,-.3,.18,.35],[1,.5,-.4,.16,.2],[1,.5,-.3,.16,.3],[1,.5,-.28,.2,.5],[1,.5,-.28,.2,.5],[2,.5,.02,.2,.9],[3,.5,.37,.155,1]];
+const SKY=[[0,.5,.235,.185,1],[1,.5,-.3,.18,.35],[1,.5,-.4,.16,.2],[1,.5,-.3,.16,.3],[1,.5,-.28,.2,.5],[1,.5,-.28,.2,.5],[2,.5,.02,.2,.9],[3,.5,.31,.115,1]];
 const K=SKY.map(([k,...a])=>[...PAL[k].map(V),...a]);
-const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},hi:{value:V(HI)},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},mv:{value:new T.Vector3()},v1:{value:new T.Vector4()},v2:{value:new T.Vector4()},px2:{value:1}};
+const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},hi:{value:V(HI)},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},mv:{value:new T.Vector3()},st:{value:new T.Vector3()},sag:{value:0},px2:{value:1}};
 const bg=new T.Scene(),bc=new T.Camera();bg.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
-fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform vec4 at;uniform vec2 R;uniform float hz,day,px2;uniform vec4 v1,v2;float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}
+fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform vec4 at;uniform vec2 R;uniform float hz,day,px2,sag;uniform vec3 st;float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
  vec3 ink(float i){return i<.5?vec3(.957,.780,.361):i<1.5?vec3(.949,.588,.227):i<2.5?vec3(.898,.396,.271):i<3.5?vec3(.702,.243,.290):vec3(.431,.176,.278);}
- // Five bands stacked outward from d=0, as color and coverage. v1: thickness, gap, taper, both sides. v2: shape, finish, how much to show.
- vec4 bands(float d,float a,float grow){vec4 o=vec4(0);float y=0.;for(int i=0;i<5;i++){float f=float(i),h=v1.x*(1.+v1.z*(2.-f)*.42),k=smoothstep(-a,a,d-y)*smoothstep(-a,a,y+h-d);float w=k*(1.-grow*f*.13);o+=vec4(ink(f)*w,w);y+=h+v1.y*(1.+grow*f*1.4);}return o;}
+ // Five stripes stacked outward from d=0, as color and coverage. d is in sun radii.
+ vec4 bands(float d,float a){vec4 o=vec4(0);for(int i=0;i<5;i++){float y=float(i)*(st.x+st.y),k=smoothstep(-a,a,d-y)*smoothstep(-a,a,y+st.x-d);o+=vec4(ink(float(i))*k,k);}return o;}
  void main(){float A=R.x/R.y,k=min(1.,A*1.25);vec2 p=vec2((u.x-at.x)*A,u.y-at.y);float r=length(p),e=at.z*k;
- float y=clamp((u.y-hz)/(1.-hz),0.,1.);vec3 c=mix(low,top,pow(y,.62));c=mix(c,mix(low,top,.75)*mix(.55,1.04,day),smoothstep(.0015,-.0015,u.y-hz));
- float g=exp(-max(r-e,0.)*4.6)*at.w;c=mix(c,mix(low,sun*vec3(1.,.72,.5),.75),g*.7*step(hz,u.y)+g*.22*step(u.y,hz));
- float up=smoothstep(-.001,.001,u.y-hz);float aa=.75/R.y,big=smoothstep(.62,.80,ns(gl_FragCoord.xy/px2*.8)*.35+ns(gl_FragCoord.xy/px2*.33+7.)*.35+ns(gl_FragCoord.xy/px2*.035)*.3)*.4,fine=(hs(floor(gl_FragCoord.xy/px2*1.1))-.5)*.2+.04,worn=1.-(v2.y<.5?0.:v2.y<1.5?fine:big);
- vec4 b;if(v2.x<.5){b=bands((u.y-hz)/e,aa/e,0.);float sd=(at.x-u.x)*A,full=max(at.x,1.-at.x)*A;b*=smoothstep(e+.013,e+.013+aa*2.,r)*max(step(0.,sd),v1.w)*smoothstep(-aa,aa,abs(sd)-full*(1.-v2.z)*step(v2.z,.999));}
- else if(v2.x<1.5)b=bands(((u.x<at.x?u.y-at.y:r)-e)/e-.07,aa/e,0.)*smoothstep(0.,.5,v2.z);
- else b=bands((r-e)/e-.1,aa/e,1.)*smoothstep(0.,.5,v2.z);
- b*=up;c=mix(c,b.rgb/max(b.a,.001)*step(.001,b.a),clamp(b.a,0.,1.)*worn);
- float d=smoothstep(.0016,-.0016,r-e)*up;c=mix(c,mix(sun,vec3(.945,.49,.22),smoothstep(at.y+e*.6,at.y-e,u.y)*.8),d*mix(1.,worn,.8));
+ // The sun is heavy, so the edge of the floor dips under it. The dots use the same curve.
+ float dx=p.x/e,fl=hz-sag*e/pow(1.+dx*dx*.5,1.5);
+ float y=clamp((u.y-hz)/(1.-hz),0.,1.);vec3 c=mix(low,top,pow(y,.62));c=mix(c,mix(low,top,.75)*mix(.55,1.04,day),smoothstep(.0015,-.0015,u.y-fl));
+ float g=exp(-max(r-e,0.)*4.6)*at.w;c=mix(c,mix(low,sun*vec3(1.,.72,.5),.75),g*.7*step(fl,u.y)+g*.22*step(u.y,fl));
+ float up=smoothstep(-.001,.001,u.y-fl);float aa=.75/R.y,grain=.96-(hs(floor(gl_FragCoord.xy/px2*1.1))-.5)*.2;
+ // The stripes run in level from the left, bend over the sun and drop straight down to the horizon. st: thickness, gap, how far along that path they've come.
+ float over=u.x<at.x?p.y:u.y<at.y?p.x:r,path=u.x<at.x?u.x*A:at.x*A+(u.y<at.y?1.571*e*1.35+at.y-u.y:atan(p.x,p.y)*e*1.35),end=at.x*A+1.571*e*1.35+max(at.y-hz,0.)+sag*e+.01;
+ vec4 b=bands((over-e)/e-.1,aa/e)*smoothstep(aa,-aa,path-end*st.z)*step(.001,st.z)*up;
+ c=mix(c,b.rgb/max(b.a,.001),clamp(b.a,0.,1.)*grain);
+ float d=smoothstep(.0016,-.0016,r-e)*up;c=mix(c,mix(sun,vec3(.945,.49,.22),smoothstep(at.y+e*.6,at.y-e,u.y)*.8),d*mix(1.,grain,.8));
  float q=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(c+(q-.5)/170.,1.);}`})));
 /* The dots. A calm floor to the horizon, which folds itself into a small diagram for each thing I work on. */
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,200),NX=150,NZ=96,N=NX*NZ,g=new T.BufferGeometry(),A=()=>new Float32Array(N*3),P=[A(),A(),A(),A()],sd=new Float32Array(N*2);
@@ -135,7 +119,7 @@ for(let i=0;i<N;i++){const a=i%NX,b=i/NX|0,u=a/(NX-1),v=b/(NZ-1),f=i/N,r=Math.ra
    else{const D={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,1],[-1,1],[1,-1]],5:[[-1,-1],[1,1],[-1,1],[1,-1],[0,0]],6:[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]]}[n],d=D[r()*D.length|0],h=r()*6.283,R=Math.sqrt(r())*.17;a=d[0]*.52+Math.cos(h)*R;b=d[1]*.52+Math.sin(h)*R}
    const q=[0,0,0];q[ax]=sg*c*(k<12?1:1.03);q[(ax+1)%3]=a;q[(ax+2)%3]=b;P[3].set(q,i*3)}}}
 P.forEach((p,i)=>g.setAttribute(i?'p'+i:'position',new T.BufferAttribute(p,3)));g.setAttribute('sd',new T.BufferAttribute(sd,2));
-const pts=new T.Points(g,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,vertexShader:`attribute vec3 p1,p2,p3;attribute vec2 sd;uniform float s,t,px,day,hz;uniform vec3 mv;uniform vec4 at,v2;uniform vec2 R;varying float a,h,lit;varying vec3 tint;vec3 ink(float i){return i<.5?vec3(.957,.780,.361):i<1.5?vec3(.949,.588,.227):i<2.5?vec3(.898,.396,.271):i<3.5?vec3(.702,.243,.290):vec3(.431,.176,.278);}
+const pts=new T.Points(g,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,vertexShader:`attribute vec3 p1,p2,p3;attribute vec2 sd;uniform float s,t,px,day,hz,sag;uniform vec3 mv;uniform vec4 at;uniform vec2 R;varying float a,h;
 float wave(float x,float k){return (sin(x*5.+k*1.7+t*1.1)*.030+sin(x*11.-k*2.3-t*1.6)*.020+sin(x*23.+k*5.+t*2.)*.010)*(.4+.6*smoothstep(2.05,.9,abs(x)));}
 mat2 rot(float a){float c=cos(a),q=sin(a);return mat2(c,-q,q,c);}
 float W(float k,float d){return smoothstep(d*.45,.55+d*.45,1.-clamp(abs(s-k),0.,1.));}
@@ -148,34 +132,26 @@ void main(){vec3 f=position;f.y+=(sin(f.x*.55+t*.8)*.10+sin(f.z*.7-t*.9+f.x*.2)*
  float w1=W(1.,sd.x),w2=W(2.,sd.x),w3=W(3.,sd.x);float w=min(1.,w1+w2+w3);vec3 m=(b*w1+d*w2+e*w3)/max(w1+w2+w3,.001);
  m+=mv;float sw=w*(1.-w);vec3 p=mix(f,m,w);p.y+=sw*2.2*sd.y;p.x+=sw*sin(sd.y*40.)*1.2;
  vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;
+ // Dots near the sun are dragged down and in with the floor, and light up a little as slow pulses run toward it. On a phone they dim instead, because the intro sits on them.
+ vec2 n=gl_Position.xy/gl_Position.w*.5+.5;float A=R.x/R.y,e0=at.z*min(1.,A*1.25),dx=(n.x-at.x)*A/e0,dn=max(hz-n.y,0.)/e0,pull=sag/pow(1.+dx*dx*.5,1.5)*(1.-w);
+ n.y-=pull*e0*exp(-dn*.85);n.x-=(n.x-at.x)*pull*.5*exp(-dn*.6);gl_Position.xy=(n*2.-1.)*gl_Position.w;float near=pull*(A>1.?2.:-.6)*exp(-dn*.75);
  h=w1*smoothstep(.75,.0,bead)+w2*odd*smoothstep(.12,.45,bump)+w3*pip;
- float fl=smoothstep(95.,18.,-v.z)*.75;a=mix(fl,mix(.92,mix(mix(.35,.95,max(edge,pip)),0.,back),w3),w);a*=mix(1.,.6,step(3.5,s)*(1.-w)*(1.-day));
- // The stripes' colors run out from under the sun, along a bend in the floor.
- vec2 q=gl_Position.xy/gl_Position.w*.5+.5;float A=R.x/R.y,dn=clamp((hz-q.y)/hz,0.,1.),wd=mix(.045,.135,dn)*min(1.,A*.85),mid=at.x+(sin(dn*4.6)*(A>1.?-.045:.05)-dn*(A>1.?.03:0.))*(1.-day)+sin(dn*7.-t*.35)*.006,ln=(q.x-mid)*A/wd+2.5;
- lit=v2.w*(1.-w)*step(0.,ln)*step(ln,5.);tint=ink(clamp(floor(ln),0.,4.));a=mix(a,1.,lit);gl_PointSize=px*mix(clamp(22./-v.z,1.15,3.4),2.1+h*.9,w)*(1.+lit*1.1);}`,
-fragmentShader:`varying float a,h,lit;varying vec3 tint;uniform vec3 dt,hi;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(mix(dt,hi,clamp(h,0.,1.)),tint,lit),smoothstep(.5,.32,r)*a);}`}));
+ float fl=smoothstep(95.,18.,-v.z)*.75;a=mix(fl,mix(.92,mix(mix(.35,.95,max(edge,pip)),0.,back),w3),w);a*=mix(1.,.6,step(3.5,s)*(1.-w)*(1.-day));a=min(1.,a*(1.+near*(1.1+.8*sin(length(vec2(dx,dn))*5.+t*1.4))));
+ gl_PointSize=px*mix(clamp(22./-v.z,1.15,3.4),2.1+h*.9,w);}`,
+fragmentShader:`varying float a,h;uniform vec3 dt,hi;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(dt,hi,clamp(h,0.,1.)),smoothstep(.5,.32,r)*a);}`}));
 U.dt=U.dot;pts.frustumCulled=false;sc.add(pts);
 let q=Math.min(devicePixelRatio||1,2);const fit=()=>{const w=innerWidth,h=$('c').clientHeight;R.setPixelRatio(q);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
 const M=[0,0],m=[0,0];addEventListener('pointermove',e=>{if(tall()||e.pointerType==='touch')return;M[0]=e.clientX/innerWidth*2-1;M[1]=1-e.clientY/innerHeight*2},{passive:true});
-/* The stripes. Thickness and gap are in hundredths of the sun's radius. */
-let C={shape:'straight',sides:'left',thick:12,gap:5,widths:'even',finish:'clean',dots:'plain'},hz0=.38;
-const PRE={Clean:{},'Fine lines':{thick:4,gap:9},'Thick to thin':{thick:12,gap:4,widths:'taper'},'Both sides':{sides:'both',thick:9,gap:6},Wrap:{shape:'wrap',thick:9,gap:4},Rings:{shape:'rings',thick:7,gap:7},'Colored dots':{dots:'color'}},CLEAN={...C};
-const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,wrap=C.shape==='wrap';hz0=low?.54:n?.435:.38;
- const rings=C.shape==='rings';K[0].splice(4,4,rings?.81:n?.78:C.shape==='straight'&&C.sides==='both'?.72:.79,hz0,low?.17:n?(wrap?.235:rings?.22:.31):wrap?.25:rings?.2:.27,.8);
- const small=C.shape!=='straight';K[7].splice(4,3,.5,small?.3:.37,small?.1:.155);
- const e=K[0][6]*Math.min(1,w/h*1.25)*h,stack=(C.thick*5+C.gap*4)/100*e,x0=$('n').parentNode.parentNode.getBoundingClientRect().left,sunL=w*K[0][4]-e;
- let fs=n?Math.min(w*.174,92):Math.min(w*.112,150,h*(low?.13:.2)),b=stack+10;
- if(rings)b=n?e*1.62:22;else if(wrap){if(n)b=e*1.07+stack+12;else{fs=Math.min(fs,(sunL-x0-28)/4.75);b=Math.max(12,(e-fs*.72)/2-fs*.12)}}
- if(!wrap&&!rings&&x0+fs*4.8>w*K[0][4]-Math.sqrt(Math.max(0,e*e-b*b))-10)b=Math.max(b,e+8);
- for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px'}))document.body.style.setProperty(k,v);
- U.v1.value.set(C.thick/100,C.gap/100,C.widths==='taper'?1:0,C.sides==='both'?1:0);U.v2.value.x={straight:0,wrap:1,rings:2}[C.shape];U.v2.value.y={clean:0,grain:1,worn:2}[C.finish]};
-const F=$('try').querySelector('form'),same=(a,b)=>Object.keys(a).every(k=>String(a[k])===String(b[k])),show=()=>{for(const k in C){const f=F.elements[k];f.value=C[k]}$('sides').disabled=C.shape!=='straight';for(const b of $('pre').querySelectorAll('button'))b.setAttribute('aria-pressed',same(C,{...CLEAN,...PRE[b.textContent]}));$('now').textContent=`Settings: ${Object.values(C).join(', ')}`;place()};
-$('pre').insertAdjacentHTML('beforeend',Object.keys(PRE).map(k=>`<button type="button">${k}</button>`).join(''));
-$('pre').onclick=e=>{const k=e.target.closest('button')?.textContent;if(k){C={...CLEAN,...PRE[k]};show()}};F.oninput=()=>{for(const k in C)C[k]=typeof C[k]==='number'?+F.elements[k].value:F.elements[k].value;show()};F.onsubmit=e=>e.preventDefault();
-{const k=decodeURIComponent(location.hash.slice(1));if(PRE[k])C={...CLEAN,...PRE[k]}}$('try').open=innerWidth>800;show();addEventListener('resize',place);
+/* The sun and its stripes at the top of the page. Thickness and gap are in sun radii; OUT is how far the outer stripe reaches, SAG how deep the sun sinks into the floor. */
+const THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.5;let hz0=.38;
+const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left;hz0=low?.54:n?.435:.38;
+ const e=n&&!low?w*.25:h*(low?.19:.235),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));K[0].splice(4,4,cx/w,hz0,e/h/k,.8);const ez=low?.075:.115;K[7].splice(5,2,.256+ez*k*.32,ez);
+ // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits on top of them
+ const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-28)/4.75):Math.min(w*.174,92),b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*OUT+12;
+ for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);
 let lift=0,s=along(stops()),last=performance.now();const hv=new T.Vector3();
 function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=n;if(!calm)U.t.value+=dt;const z=along(stops());s+=(z-s)*(calm?1:1-Math.exp(-dt*6));if(Math.abs(z-s)<.0004)s=z;for(const i of[0,1])m[i]+=(M[i]-m[i])*(1-Math.exp(-dt*3));
- const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));U.at.value.set(...[4,5,6,7].map(j=>a[j]+(b[j]-a[j])*f));{const o=T.MathUtils.smoothstep(1-s,0,1),z=T.MathUtils.smoothstep(s,6.3,7);U.v2.value.z=Math.max(o,z);$('try').style.visibility=o||z?'':'hidden';U.v2.value.w=C.dots==='color'?Math.max(o,z):0;U.v1.value.w=C.sides==='both'||s>3?1:0;U.px2.value=q;lift=o}U.s.value=s;U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
+ const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));U.at.value.set(...[4,5,6,7].map(j=>a[j]+(b[j]-a[j])*f));{const o=T.MathUtils.smoothstep(1-s,0,1),z=T.MathUtils.smoothstep(s,6.3,7);U.st.value.set(THICK,GAP,Math.max(o,z));U.sag.value=SAG*Math.max(o,z);U.px2.value=q;lift=o}U.s.value=s;U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
  document.body.classList.toggle('day',s>6.49);
  cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();if(lift){hv.set(0,0,-80).project(cam);cam.projectionMatrix.elements[9]=-2*(hz0-(hv.y*.5+.5))*lift}U.mv.value.set(tall()?0:2.15,tall()?3.95:2.4,tall()?-5.6:1.2);
  hv.set(0,0,-80).project(cam);U.hz.value=hv.y*.5+.5;R.clear();R.render(bg,bc);R.render(sc,cam);requestAnimationFrame(frame)}
