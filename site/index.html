@@ -49,8 +49,8 @@ footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10
 .more{margin-top:64px}.more+.rows{margin-top:18px}.more+.rows a{padding:17px 0}.more+.rows h3{font-size:19px}.more+.rows a:last-child{border-bottom:1px solid var(--line)}
 .me{text-align:left;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;justify-items:start}.me>img{width:100%;height:auto;border-radius:28px}.me p{margin-top:18px}
 @media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
-/* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones), --tw (how wide the intro can be before it reaches the sun) and --fs. */
-.hero{height:100lvh;text-align:left}.hero h1 span{display:block}.hero .name,.hero .line,.hero .more-info{position:absolute;left:0;margin:0}.hero p{margin:0 0 22px;max-width:39em;text-wrap:balance}.hero .more-info{max-width:var(--tw)}
+/* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones), --tw (how wide the intro can be before it reaches the sun) and --in (fades the intro as it scrolls up past the sun) and --fs. */
+.hero{height:100lvh;text-align:left}.hero h1 span{display:block}.hero .name,.hero .line,.hero .more-info{position:absolute;left:0;margin:0}.hero p{margin:0 0 22px;max-width:39em;text-wrap:balance}.hero .more-info{max-width:var(--tw)}.line,.more-info{opacity:var(--in,1)}
 .name{bottom:calc(100% - var(--z) + var(--b));font-size:var(--fs);font-weight:700;letter-spacing:-.05em;line-height:.9;white-space:nowrap;margin-left:-.05em!important}
 .line{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 26px);font-size:var(--l)}.more-info{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 40px + var(--l)*1.05)}
 @media(max-height:520px){.line{top:calc(var(--z) + 12px);--l:28px}.more-info{--l:28px;top:calc(var(--z) + 18px + 28px)}.hero p{font-size:16px;margin-bottom:12px}}
@@ -76,6 +76,8 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 // Each stop holds for a while, so transitions happen between sections and not while you're reading.
 const stops=()=>[...document.querySelectorAll('[data-key]')].map(e=>{const r=e.getBoundingClientRect();return r.top+scrollY+r.height/2});
 const along=(at,hold=.28)=>{const y=scrollY+innerHeight/2;let i=0;while(i<at.length-1&&y>at[i+1])i++;if(i>=at.length-1||y<=at[0])return i;const t=Math.max(0,Math.min(1,((y-at[i])/(at[i+1]-at[i])-hold)/(1-2*hold)));return i+t*t*(3-2*t)};
+/* The same, but straight from the scroll position with no pauses. The sun rolls on this. */
+const raw=at=>{const y=scrollY+innerHeight/2;let i=0;while(i<at.length-2&&y>at[i+1])i++;return i+Math.max(0,Math.min(1,(y-at[i])/(at[i+1]-at[i])))};
 // Drops resolution when frames run slow, so weak GPUs stay smooth.
 const pacer=(max,set)=>{let q=max,n=0,t=0;return dt=>{if(document.hidden||dt>.5)return;t+=dt;if(++n<40)return;const f=t/n;n=t=0;if(f>.024&&q>.5)set(q=Math.max(.5,q*.8))}};
 const $=i=>document.getElementById(i),S=SITE,x='target="_blank" rel="noopener"';
@@ -91,12 +93,12 @@ const STRIPES=['#f4c75c','#f2963a','#e56545','#b33e4a','#6e2d47'],LIT=['#f4c75c'
 const glsl=c=>`vec3 ink(float i){return ${c.slice(0,4).map((h,i)=>`i<${i}.5?vec3(${rgb(h).map(v=>v.toFixed(3))}):`).join('')}vec3(${rgb(c[4]).map(v=>v.toFixed(3))});}`;
 LIT.forEach((c,i)=>document.body.style.setProperty('--s'+i,c));
 const PAL=[['#08080a','#3c3c42','#ffb638','#b5b5bc'],['#070708','#111114','#ffb638','#dededf'],['#18181b','#4b4b52','#ffb638','#c9c9cf'],['#f3f2ef','#d3d2ce','#ffb638','#6c6c70']];
-/* One night, one entry per stop: which sky, then sun x, y, radius, glow. The sun goes down, it's dark for the middle of the page, the sun comes up. */
-const SKY=[[0,.5,.235,.185,1],[1,.5,-.3,.18,.35],[1,.5,-.4,.16,.2],[1,.5,-.3,.16,.3],[1,.5,-.28,.2,.5],[1,.5,-.28,.2,.5],[2,.5,.02,.2,.9],[3,.5,.31,.115,1]];
+/* One night, one entry per stop: which sky, and how much the sun glows. The sun rolls off to the left, it's dark for the middle of the page, and it rolls back in for the sunrise. */
+const SKY=[[0,.8],[1,.35],[1,.2],[1,.3],[1,.5],[1,.5],[2,.9],[3,1]];
 const K=SKY.map(([k,...a])=>[...PAL[k].map(V),...a]);
-const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},mv:{value:new T.Vector3()},st:{value:new T.Vector3()},sag:{value:0},px2:{value:1}};
+const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},mv:{value:new T.Vector3()},st:{value:new T.Vector2()},roll:{value:0},sag:{value:0},px2:{value:1}};
 const bg=new T.Scene(),bc=new T.Camera();bg.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
-fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform vec4 at;uniform vec2 R;uniform float hz,day,px2,sag;uniform vec3 st;float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
+fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform float roll;uniform vec4 at;uniform vec2 R;uniform float hz,day,px2,sag;uniform vec2 st;float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
  ${glsl(STRIPES)}
  // Five stripes stacked outward from d=0, as color and coverage. d is in sun radii.
  vec4 bands(float d,float a){vec4 o=vec4(0);for(int i=0;i<5;i++){float y=float(i)*(st.x+st.y),k=smoothstep(-a,a,d-y)*smoothstep(-a,a,y+st.x-d);o+=vec4(ink(float(i))*k,k);}return o;}
@@ -105,12 +107,11 @@ fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform vec4 at;uniform 
  float dx=p.x/e,fl=hz-sag*e/pow(1.+dx*dx*.5,1.5);
  float y=clamp((u.y-hz)/(1.-hz),0.,1.);vec3 c=mix(low,top,pow(y,.62));c=mix(c,mix(low,top,.75)*mix(.55,1.04,day),smoothstep(.0015,-.0015,u.y-fl));
  float g=exp(-max(r-e,0.)*4.6)*at.w;c=mix(c,mix(low,sun*vec3(1.,.72,.5),.75),g*.7*step(fl,u.y)+g*.22*step(u.y,fl));
- float up=smoothstep(-.001,.001,u.y-fl);float aa=.75/R.y,grain=.96-(hs(floor(gl_FragCoord.xy/px2*1.1))-.5)*.2;
- // The stripes run in level from the left, bend over the sun and drop straight down to the horizon. st: thickness, gap, how far along that path they've come.
- float over=u.x<at.x?p.y:u.y<at.y?p.x:r,path=u.x<at.x?u.x*A:at.x*A+(u.y<at.y?1.571*e*1.35+at.y-u.y:atan(p.x,p.y)*e*1.35),end=at.x*A+1.571*e*1.35+max(at.y-hz,0.)+sag*e+.01;
- vec4 b=bands((over-e)/e-.1,aa/e)*smoothstep(aa,-aa,path-end*st.z)*step(.001,st.z)*up;
- c=mix(c,b.rgb/max(b.a,.001),clamp(b.a,0.,1.)*grain);
- float d=smoothstep(.0016,-.0016,r-e)*up;c=mix(c,mix(sun,vec3(.945,.49,.22),smoothstep(at.y+e*.6,at.y-e,u.y)*.8),d*mix(1.,grain,.8));
+ float up=smoothstep(-.001,.001,u.y-fl);float aa=.75/R.y,gs=R.y/px2*1.1;
+ // The stripes run in level from the left, bend over the sun and drop straight down to the horizon, so they follow it anywhere. st: thickness, gap.
+ float over=u.x<at.x?p.y:u.y<at.y?p.x:r;vec4 b=bands((over-e)/e-.1,aa/e)*up;c=mix(c,b.rgb/max(b.a,.001),clamp(b.a,0.,1.)*(.96-(hs(floor(p*gs))-.5)*.2));
+ // The sun's shading and grain turn with it as it rolls.
+ float cr=cos(roll),sr=sin(roll);vec2 j=vec2(cr*p.x+sr*p.y,cr*p.y-sr*p.x);float d=smoothstep(.0016,-.0016,r-e)*up;c=mix(c,mix(sun,vec3(.945,.49,.22),smoothstep(e*.6,-e,j.y)*.8),d*(.968-(hs(floor(j*gs))-.5)*.16));
  float q=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(c+(q-.5)/170.,1.);}`})));
 /* The dots. A calm floor to the horizon, which folds itself into a small diagram for each thing I work on. */
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,200),NX=150,NZ=96,N=NX*NZ,g=new T.BufferGeometry(),A=()=>new Float32Array(N*3),P=[A(),A(),A(),A()],sd=new Float32Array(N*2);
@@ -150,19 +151,25 @@ U.dt=U.dot;pts.frustumCulled=false;sc.add(pts);
 let q=Math.min(devicePixelRatio||1,2);const fit=()=>{const w=innerWidth,h=$('c').clientHeight;R.setPixelRatio(q);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
 const M=[0,0],m=[0,0];addEventListener('pointermove',e=>{if(tall()||e.pointerType==='touch')return;M[0]=e.clientX/innerWidth*2-1;M[1]=1-e.clientY/innerHeight*2},{passive:true});
 /* The sun and its stripes at the top of the page. Thickness and gap are in sun radii; OUT is how far the outer stripe reaches, SAG how deep the sun sinks into the floor. */
-const THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38;
+const THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38,HOME;
 const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left;
  const e=n&&!low?Math.min(w*.25,h*.16):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.174,92),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
- hz0=low?.54:n?1-Math.max(e*OUT+fsn+104,Math.min(h*.565,h-400))/h:.38;K[0].splice(4,4,cx/w,hz0,e/h/k,.8);const ez=low?.075:.115;K[7].splice(5,2,.256+ez*k*.32,ez);
+ hz0=low?.54:n?1-Math.max(e*OUT+fsn+104,Math.min(h*.565,h-400))/h:.38;HOME=[[cx/w,e/h/k],[.5,low?.075:.115]];
  // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits on top of them
  const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-28)/4.75):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*OUT+12;
  for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px','--tw':under?cx-e-x0-20+'px':'none'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);
-let lift=0,s=along(stops()),last=performance.now();const hv=new T.Vector3();
-function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=n;if(!calm)U.t.value+=dt;const z=along(stops());s+=(z-s)*(calm?1:1-Math.exp(-dt*6));if(Math.abs(z-s)<.0004)s=z;for(const i of[0,1])m[i]+=(M[i]-m[i])*(1-Math.exp(-dt*3));
- const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));U.at.value.set(...[4,5,6,7].map(j=>a[j]+(b[j]-a[j])*f));{const o=T.MathUtils.smoothstep(1-s,0,1),z=T.MathUtils.smoothstep(s,6.3,7);U.st.value.set(THICK,GAP,Math.max(o,z));U.sag.value=SAG*Math.max(o,z);U.px2.value=q;lift=o}U.s.value=s;U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
+let lift=0,s=along(stops()),w=raw(stops()),last=performance.now();const hv=new T.Vector3();
+function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=n;if(!calm)U.t.value+=dt;const at=stops(),z=along(at),y=raw(at),ease=calm?1:1-Math.exp(-dt*6);s+=(z-s)*ease;w+=(y-w)*ease;if(Math.abs(z-s)<.0004)s=z;if(Math.abs(y-w)<.0004)w=y;for(const i of[0,1])m[i]+=(M[i]-m[i])*(1-Math.exp(-dt*3));
+ const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));
+ // gone: how far off to the left the sun has rolled, 0 at home and 1 out of sight. The timing keeps it out from behind the words as they pass.
+ const end=w>3.5,[hx,ez]=HOME[+end],gone=end?1-Math.max(0,(w-6.1)/.9)**1.7:Math.min(1,w/.8)**2,A=innerWidth/$('c').clientHeight,e=ez*Math.min(1,A*1.25),trip=hx*A+e*3.2;
+ U.at.value.set(hx-gone*trip/A,0,ez,a[4]+(b[4]-a[4])*f);U.roll.value=gone*trip/e;U.st.value.set(THICK,GAP);U.sag.value=SAG*(1-T.MathUtils.smoothstep(gone,.85,1));U.px2.value=q;lift=T.MathUtils.smoothstep(1-s,0,1);
+ document.body.style.setProperty('--in',1-(tall()?T.MathUtils.smoothstep(w,.05,.17):T.MathUtils.smoothstep(w,.12,.3)));
+ // the floor stays down until the sun has mostly passed over it, then folds into the first diagram
+ U.s.value=w<1?T.MathUtils.smoothstep(w,.42,.92):Math.max(1,s);U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
  document.body.classList.toggle('day',s>6.49);
  cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();if(lift){hv.set(0,0,-80).project(cam);cam.projectionMatrix.elements[9]=-2*(hz0-(hv.y*.5+.5))*lift}U.mv.value.set(tall()?0:2.15,tall()?5:2.4,tall()?-5.6:1.2);
- hv.set(0,0,-80).project(cam);U.hz.value=hv.y*.5+.5;R.clear();R.render(bg,bc);R.render(sc,cam);requestAnimationFrame(frame)}
+ hv.set(0,0,-80).project(cam);U.hz.value=hv.y*.5+.5;U.at.value.y=U.hz.value+(end?e*.32:0);R.clear();R.render(bg,bc);R.render(sc,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 </script>
 </body>
