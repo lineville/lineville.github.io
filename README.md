@@ -12,6 +12,6 @@ python3 -m http.server 8000 --directory site
 
 A project with an empty link shows as "Coming soon" and isn't clickable. Add the link to switch it on.
 
-The palette picker at the bottom of the page is temporary. Once a palette is chosen, delete the picker and the others.
+The scene's colors are in `PAL` and `HI` in `site/index.html`. The text color for the sunrise is `--dk` in the CSS.
 
 Pushing to `main` deploys.
