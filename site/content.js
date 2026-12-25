@@ -23,10 +23,9 @@ window.SITE = {
   ],
   // Smaller things, listed without pictures.
   more: [
-    ['Octokit.net', '2023', 'I wrote the self-hosted runner APIs in GitHub’s .NET library', 'https://github.com/octokit/octokit.net'],
-    ['USTA CLI', '2022', 'Tennis rankings in your terminal', 'https://github.com/lineville/usta-cli'],
-    ['Spotify Retro', '2022', 'Makes a themed playlist for your sprint retro. Sprint 22 gets Taylor Swift', 'https://github.com/lineville/spotify-retro'],
-    ['Star Scraper', '2022', 'Finds out how many of a repo’s stars came from its own company', 'https://github.com/lineville/star-scraper'],
+    ['Octokit.net', '2023', 'GitHub’s own library for C# developers. I wrote the part that lets teams manage their build machines from code.', 'https://github.com/octokit/octokit.net'],
+    ['USTA CLI', '2022', 'Look up a USTA tennis ranking from your terminal, or have it emailed to you every week.', 'https://github.com/lineville/usta-cli'],
+    ['Spotify Retro', '2022', 'Builds a Spotify playlist around your team’s sprint theme. For sprint 22, that’s Taylor Swift.', 'https://github.com/lineville/spotify-retro'],
   ],
   about: ['I started studying computer science and math at Vassar in 2015, and coached other students through their coursework while I was there. I’ve been building things that live on the internet ever since.', 'I’ve worked at a battery startup, at GitHub, and now at Sift.'],
   email: 'liamgneville@gmail.com',
