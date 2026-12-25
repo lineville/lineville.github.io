@@ -5,7 +5,7 @@ window.SITE = {
   intro: 'I’m a fullstack software engineer at Sift. Before that I was at GitHub and QuantumScape. On the side, I contribute to open source and tinker with projects of my own.',
   // One section each. The order matches the diagrams: a signal, a loop, a die.
   focus: [
-    ['AI harness for hardware engineers', 'Rockets, robots, and satellites produce too much data for humans to understand. At Sift, I build agentic user experiences that power engineers to build hardware at the pace of software.'],
+    ['AI harness for hardware engineers', 'Rockets, robots, and satellites produce too much data for humans to understand. At Sift, I build agentic user experiences that empower engineers to build hardware at the pace of software.'],
     ['Building the foundations for other engineers', 'Most of my work is software other engineers build with. At GitHub, I helped teams scale their self-hosted Actions runners and get the most out of GitHub Copilot. At QuantumScape, I built lab management software to speed up battery development. Now, at Sift, the engineers I build for make hardware instead of code.'],
     ['Games, apps, and open source', 'Outside of work, I design and build my own software: a tennis game that reads your swing through a webcam, an iPhone app that splits a bill from a photo of the receipt, and an online Guess Who with generated characters. I also contribute to open source, including GitHub’s own C# library.'],
   ],
