@@ -31,7 +31,7 @@ header img{width:40px;height:40px;border-radius:50%;display:block;margin-right:6
 #focus{padding-block:14svh}
 .f{min-height:104svh;display:grid;align-items:center}.f div{width:min(430px,40%)}.f p{margin-top:16px;font-size:19px}
 .sec{padding-block:clamp(72px,10vw,130px)}
-.rows{margin-top:36px}.rows a{display:grid;grid-template-columns:3fr 6fr auto;gap:4px 32px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}.rows h3{font-size:25px;transition:translate .25s}.rows a:hover h3{translate:10px 0}
+.rows{margin-top:36px}.rows a>span{text-align:right}.rows a{display:grid;grid-template-columns:3fr 6fr 7em;gap:4px 32px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}.rows h3{font-size:25px;transition:translate .25s}.rows a:hover h3{translate:10px 0}
 .cards{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .cards .p{border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:translate .3s}a.p:hover{translate:0 -6px}
 .cards .p:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
@@ -43,7 +43,7 @@ header img{width:40px;height:40px;border-radius:50%;display:block;margin-right:6
 footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10px 0}footer a:hover{text-decoration:underline;text-underline-offset:.25em}
 @media(max-width:800px){.w{width:calc(100% - 40px)}.f{align-items:end;padding-bottom:10svh}.f div{width:100%}.f p{font-size:17.5px}.hero p{font-size:18px}.rows a{grid-template-columns:1fr auto}.rows p{grid-column:1/-1;grid-row:2}.cards,.cards .p:first-child{grid-template-columns:1fr}.cards .p{grid-column:1/-1}header a{padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.cards h3 em{font-style:normal;font-weight:500;font-size:14px;line-height:1;padding:7px 12px;border-radius:20px;background:var(--btn);color:var(--btnk);align-self:center}
+.cards h3 em{font-style:normal;font-weight:500;font-size:14px;line-height:1;padding:7px 12px;border-radius:20px;background:var(--btn);color:var(--btnk);align-self:center}.cards h3 em.old{background:none;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .more{margin-top:64px}.more+.rows{margin-top:18px}.more+.rows a{padding:17px 0}.more+.rows h3{font-size:19px}.more+.rows a:last-child{border-bottom:1px solid var(--line)}
 .me{text-align:left;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;justify-items:start}.me>img{width:100%;height:auto;border-radius:28px}.me p{margin-top:18px}
 @media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
@@ -74,8 +74,8 @@ const pacer=(max,set)=>{let q=max,n=0,t=0;return dt=>{if(document.hidden||dt>.5)
 const $=i=>document.getElementById(i),S=SITE,x='target="_blank" rel="noopener"';
 $('t').textContent=S.title;$('i').textContent=S.intro;$('a0').textContent=S.about[0];$('a1').textContent=S.about[1];
 $('focus').innerHTML=S.focus.map(([h,p])=>`<section class="w f" data-key><div><h2>${h}</h2><p class="soft">${p}</p></div></section>`).join('');
-const rows=a=>a.map(([n,w,d,u])=>`<a href="${u}" ${x}><h3>${n}</h3><p class="soft">${d}</p><span class="soft">${w}</span></a>`).join('');$('rows').innerHTML=rows(S.work);$('more').innerHTML=rows(S.more);
-$('cards').innerHTML=S.projects.map(([n,w,d,u,i,a])=>`<${u?`a href="${u}" ${x}`:'div'} class="p"><img src="img/${i}.webp" alt="${a}" loading="lazy"><div class="d"><h3>${n}${u?`<span>${w}</span>`:'<em>Coming soon</em>'}</h3><p class="soft">${d}</p></div></${u?'a':'div'}>`).join('');
+const rows=a=>a.map(([n,w,d,u,l])=>`<a href="${u}" ${x}><h3>${n}</h3><p class="soft">${d}</p><span class="soft">${l||w}</span></a>`).join('');$('rows').innerHTML=rows(S.work);$('more').innerHTML=rows(S.more);
+$('cards').innerHTML=S.projects.map(([n,w,d,u,i,a,l])=>`<${u?`a href="${u}" ${x}`:'div'} class="p"><img src="img/${i}.webp" alt="${a}" loading="lazy"><div class="d"><h3>${n}${l?`<em${l==='Archived'?' class="old"':''}>${l}</em>`:`<span>${w}</span>`}</h3><p class="soft">${d}</p></div></${u?'a':'div'}>`).join('');
 $('em').textContent=S.email;$('em').href='mailto:'+S.email;$('ft').innerHTML=S.links.map(([n,u])=>`<a href="${u}" ${x}>${n}</a>`).join('');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=()=>innerWidth<=800,V=h=>new T.Vector3(...rgb(h));
 const R=new T.WebGLRenderer({canvas:$('c'),antialias:true});R.outputColorSpace=T.LinearSRGBColorSpace;R.autoClear=false;

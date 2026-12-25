@@ -10,7 +10,7 @@ python3 -m http.server 8000 --directory site
 - `site/index.html` is the page: styles, layout and the scene behind it (sunset, night, sunrise, and dots that fold into diagrams).
 - `site/vendor` has Three.js, under its MIT licence.
 
-A project with an empty link shows as "Coming soon" and isn't clickable. Add the link to switch it on.
+A project can carry a label such as "Coming soon" or "Archived". One with an empty link isn't clickable. To launch Shadow Swing, add its link and remove its label.
 
 The scene's colors are in `PAL` and `HI` in `site/index.html`. The text color for the sunrise is `--dk` in the CSS.
 

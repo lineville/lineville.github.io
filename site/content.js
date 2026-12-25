@@ -13,19 +13,19 @@ window.SITE = {
     ['GitHub', '2022 to 2026', 'Actions Importer, self-hosted runners, and Copilot for new customers', 'https://github.com'],
     ['QuantumScape', '2019 to 2021', 'Web apps and services for a battery research lab', 'https://www.quantumscape.com'],
   ],
-  // name, year, description, link, image, alt text. The first one gets the wide card.
-  // With an empty link a card says "Coming soon" and isn't clickable.
+  // name, year, description, link, image, alt text, label. The first one gets the wide card.
+  // A label shows in place of the year. A card with an empty link isn't clickable.
   projects: [
-    ['Shadow Swing', '2026', 'Tennis in your browser, played by actually swinging at your webcam. There are no keyboard controls.', '', 'shadow-swing', 'Shadow Swing: a player mid-forehand on a blue court in a packed stadium'],
-    ['Splitski', '2025', 'An iPhone app for splitting bills. Scan the receipt, tap who had what, done.', 'https://apps.apple.com/us/app/splitski/id6742790159', 'splitski', 'Splitski artwork with a raccoon in ski goggles'],
+    ['Shadow Swing', '2026', 'Tennis in your browser, played by actually swinging at your webcam. There are no keyboard controls.', '', 'shadow-swing', 'Shadow Swing: a player mid-forehand on a blue court in a packed stadium', 'Coming soon'],
+    ['Splitski', '2025', 'An iPhone app for splitting bills. Scan the receipt, tap who had what, done. It’s no longer in the App Store.', '', 'splitski', 'Splitski artwork with a raccoon in ski goggles', 'Archived'],
     ['Guess Who', '2024', 'The board game, played online with a friend and a cast of generated characters.', 'https://guess-who-ai.vercel.app', 'guess-who', 'A Guess Who board of cartoon characters'],
     ['Break Even', '2017', 'Blackjack with a card counter and strategy hints, inspired by my late grandfather Don.', 'https://break-even.vercel.app', 'break-even', 'A blackjack hand with a hint underneath'],
   ],
-  // Smaller things, listed without pictures.
+  // Smaller things, listed without pictures: name, year, description, link, label.
   more: [
     ['Octokit.net', '2023', 'GitHub’s own library for C# developers. I wrote the part that lets teams manage their build machines from code.', 'https://github.com/octokit/octokit.net'],
-    ['USTA CLI', '2022', 'Look up a USTA tennis ranking from your terminal, or have it emailed to you every week.', 'https://github.com/lineville/usta-cli'],
-    ['Spotify Retro', '2022', 'Builds a Spotify playlist around your team’s sprint theme. For sprint 22, that’s Taylor Swift.', 'https://github.com/lineville/spotify-retro'],
+    ['USTA CLI', '2022', 'Look up USTA tennis rankings from your terminal, by player or by section.', 'https://github.com/lineville/usta-cli'],
+    ['Spotify Retro', '2022', 'Builds a Spotify playlist around your team’s sprint theme. For sprint 22, that’s Taylor Swift.', 'https://github.com/lineville/spotify-retro', 'Archived'],
   ],
   about: ['I started studying computer science and math at Vassar in 2015, and coached other students through their coursework while I was there. I’ve been building things that live on the internet ever since.', 'I’ve worked at a battery startup, at GitHub, and now at Sift.'],
   email: 'liamgneville@gmail.com',
