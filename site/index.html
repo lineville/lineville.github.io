@@ -154,26 +154,43 @@ fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform float roll;unifo
  float q=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(c+(q-.5)/170.,1.);}`})));
 /* The dots. A calm floor to the horizon, which folds itself into a small diagram for each thing I work on. */
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,200),NX=150,NZ=96,N=NX*NZ,g=new T.BufferGeometry(),A=()=>new Float32Array(N*3),P=[A(),A(),A(),A()],sd=new Float32Array(N*2);
+// The stack: four platforms with things built on top. Each box is its center, then half its size.
+const BOX=[...[0,1,2,3].map(i=>[0,i*.4-1.12,0,1.2,.09,1.2]),[-.62,.51,-.58,.38,.34,.42],[.52,.68,-.62,.42,.51,.36],[-.52,.34,.54,.46,.17,.44],[.62,.42,.5,.34,.25,.46]];
+// The game: a contribution graph, W by H squares, with a snake loose in it. ROUTE is the loop it follows, which visits every square: a walk around the outside of a random maze.
+const NTH=[],GW=12,GH=8,LEVEL=Array.from({length:GW*GH},()=>[0,0,1,1,2,3][Math.random()*6|0]),ROUTE=(()=>{const w=GW/2,h=GH/2,D=[[1,0],[0,1],[-1,0],[0,-1]],open=new Set,seen=new Set(['0,0']),go=[[0,0]];
+ while(go.length){const [x,y]=go[go.length-1],to=D.filter(([a,b])=>x+a>=0&&y+b>=0&&x+a<w&&y+b<h&&!seen.has([x+a,y+b].join()));if(!to.length){go.pop();continue}const [a,b]=to[Math.random()*to.length|0],n=[x+a,y+b];open.add([x,y,...n].join()).add([...n,x,y].join());seen.add(n.join());go.push(n)}
+ // keep a hand on the wall: turn toward it when it opens, and away when it's blocked
+ const free=(x,y,a,b)=>{const X=x+a,Y=y+b;if(X<0||Y<0||X>=GW||Y>=GH)return false;const p=[x>>1,y>>1],q=[X>>1,Y>>1];if(p.join()===q.join()){// inside one room, a wall runs out toward each open door
+   const [i,j]=p,n=a?[i,y&1?j+1:j-1]:[x&1?i+1:i-1,j];return !open.has([...p,...n].join())}return open.has([...p,...q].join())};
+ const at=new Map;let x=0,y=0,px=-1,py=-1;for(let k=0;k<GW*GH;k++){at.set(x+y*GW,k);const n=D.find(([a,b])=>free(x,y,a,b)&&!(x+a===px&&y+b===py)&&!at.has(x+a+(y+b)*GW));if(!n)break;px=x;py=y;x+=n[0];y+=n[1]}return at})();
 for(let i=0;i<N;i++){const a=i%NX,b=i/NX|0,u=a/(NX-1),v=b/(NZ-1),f=i/N,r=Math.random;sd[i*2]=r();sd[i*2+1]=r();
  P[0].set([(u-.5)*(14+v*110),0,8-Math.pow(v,1.9)*88],i*3);
- {const n=7;if(i%5===0){const k=i%n,th=Math.acos(1-2*r()),ph=r()*6.283,q=.17,c=k/n*6.283;P[1].set([Math.cos(c)*1.55+q*Math.sin(th)*Math.cos(ph),Math.sin(c)*1.55+q*Math.cos(th),q*Math.sin(th)*Math.sin(ph)],i*3)}else{const c=r()*6.283,q=.035*r();P[1].set([Math.cos(c)*1.55+q,Math.sin(c)*1.55-q,(r()-.5)*.05],i*3)}}
+ {const edge=r()<.62,k=r()<(edge?.72:.8)?r()*4|0:4+(r()*4|0),[x,y,z,...H]=BOX[k],q=[0,0,0];
+  // along the edges, evenly spaced; or on a grid across the faces
+  if(edge){const v=(NTH[k]=(NTH[k]||0)+1)*.618034%1*4,e=v|0;let l=(v-e)*(H[0]+H[1]+H[2]),m=0,n=0;while(m<2&&l>H[m])l-=H[m++];for(const j of[0,1,2])q[j]=j===m?(l/H[j]*2-1)*H[j]:(e>>n++&1?1:-1)*H[j]}
+  else{const m=k<4||r()<.35?1:r()<.5?0:2;for(const j of[0,1,2]){const n=Math.max(1,Math.round(H[j]/.065));q[j]=j===m?H[j]*(m===1||r()<.5?1:-1):(2*((r()*n|0)+.5)/n-1)*H[j]}}
+  P[1].set([x+q[0],y+q[1],z+q[2]],i*3)}
  {const row=i%13;P[2].set([(r()*2-1)*2.05,(6-row)*.21,(row-6)*.05],i*3)}
- {const c=1.02,k=i%20,e=r()*12|0,w=(r()*2-1)*c,j=()=>-r()*.03,y=(e&1?1:-1)*(c+j()),z=(e&2?1:-1)*(c+j()),m=e>>2;
-  if(k<7){const q=[w,y,z];P[3].set([q[m%3],q[(m+1)%3],q[(m+2)%3]],i*3)}
-  else{const n=1+(r()*6|0),ax=[1,2,0,0,2,1][n-1],sg=n<4?1:-1;let a,b;if(k<12){a=(Math.round(r()*16)/8-1)*c;b=(Math.round(r()*16)/8-1)*c}
-   else{const D={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,1],[-1,1],[1,-1]],5:[[-1,-1],[1,1],[-1,1],[1,-1],[0,0]],6:[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]]}[n],d=D[r()*D.length|0],h=r()*6.283,R=Math.sqrt(r())*.17;a=d[0]*.52+Math.cos(h)*R;b=d[1]*.52+Math.sin(h)*R}
-   const q=[0,0,0];q[ax]=sg*c*(k<12?1:1.03);q[(ax+1)%3]=a;q[(ax+2)%3]=b;P[3].set(q,i*3)}}}
+ {const c=i%(GW*GH),x=c%GW,y=c/GW|0,j=i/(GW*GH)|0,o=j%5<2,q=.135,k=j%4*Math.PI/2,l=(j*.618034%1*2-1)*q;let a,b;if(o){a=Math.cos(k)*q-Math.sin(k)*l;b=Math.sin(k)*q+Math.cos(k)*l}else{const n=((j/5|0)*3+j%5-2)%36;a=(n%6-2.5)*.042;b=((n/6|0)-2.5)*.042}
+  // z carries the rest: where the square is on the snake's route, how busy the square is, and whether this dot is in the middle or on the outline
+  P[3].set([(x-(GW-1)/2)*.345+a,(y-(GH-1)/2)*.345+b,ROUTE.get(c)*8+LEVEL[c]*2+(o?0:1)],i*3)}}
 P.forEach((p,i)=>g.setAttribute(i?'p'+i:'position',new T.BufferAttribute(p,3)));g.setAttribute('sd',new T.BufferAttribute(sd,2));
 const pts=new T.Points(g,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,vertexShader:`attribute vec3 p1,p2,p3;attribute vec2 sd;uniform float s,t,px,day,hz,sag;uniform vec3 mv;uniform vec4 at;uniform vec2 R;varying float a,h;varying vec3 tint;${glsl(LIT)}
 float wave(float x,float k){return (sin(x*5.+k*1.7+t*1.1)*.030+sin(x*11.-k*2.3-t*1.6)*.020+sin(x*23.+k*5.+t*2.)*.010)*(.4+.6*smoothstep(2.05,.9,abs(x)));}
 mat2 rot(float a){float c=cos(a),q=sin(a);return mat2(c,-q,q,c);}
+const vec3 BC[8]=vec3[8](${BOX.map(b=>`vec3(${b.slice(0,3).map(v=>v.toFixed(3))})`)}),BH[8]=vec3[8](${BOX.map(b=>`vec3(${b.slice(3).map(v=>v.toFixed(3))})`)});
+// How far each box is off its resting place: the platforms breathe, and the pieces on top lift and settle in turn.
+float up(float i){return i<3.5?(i-1.5)*.035*sin(t*.8):.0525*sin(t*.8)+.03+.26*pow(max(0.,sin(t*.55-(i-4.)*1.571)),8.);}
 float W(float k,float d){return smoothstep(d*.45,.55+d*.45,1.-clamp(abs(s-k),0.,1.));}
 void main(){vec3 f=position;f.y+=(sin(f.x*.55+t*.8)*.10+sin(f.z*.7-t*.9+f.x*.2)*.12)*smoothstep(60.,6.,-f.z+8.)*1.4;
- vec3 b=p1;float tail=mod(t*1.1-atan(b.y,b.x),6.2832)/.52;b.yz=rot(.5)*b.yz;b.xz=rot(.45+sin(t*.3)*.25)*b.xz;
+ vec3 b=p1;float id=0.,rim=0.;for(int i=0;i<8;i++){vec3 q=abs(p1-BC[i])-BH[i];if(max(q.x,max(q.y,q.z))<.004){id=float(i);rim=step(1.5,step(-.004,q.x)+step(-.004,q.y)+step(-.004,q.z));}}b.y+=up(id);
+ float ya=.72+sin(t*.25)*.16;vec3 bo=b;b.xz=rot(ya)*b.xz;b.yz=rot(-.58)*b.yz;if(mv.x==0.)b=b*.8+vec3(0.,.16,0.);
+ // a dot is hidden when a box stands between it and the camera
+ vec3 vd=normalize(cameraPosition-mv-b);vd.yz=vd.yz*rot(-.58);vd.xz=vd.xz*rot(ya);bo+=vd*.02;float hid=0.;for(int i=0;i<8;i++){vec3 c=BC[i]+vec3(0.,up(float(i)),0.)-bo,x0=(c-BH[i])/vd,x1=(c+BH[i])/vd,lo=min(x0,x1),hi=max(x0,x1);if(min(hi.x,min(hi.y,hi.z))>max(0.,max(lo.x,max(lo.y,lo.z))))hid=1.;}
  // a stack of readings, one of which isn't like the others
  float row=floor(6.5-p2.y/.21),odd=step(abs(row-7.),.1),bump=exp(-pow((p2.x-.5)*5.5,2.));vec3 d=p2;d.y+=wave(p2.x,row)+odd*bump*(.85+.08*sin(t*2.))*cos((p2.x-.5)*9.);d.xz=rot(-.38+sin(t*.25)*.08)*d.xz;d.yz=rot(-.2)*d.yz;
- // a die, turning; only the faces toward you show their pips
- vec3 ab=abs(p3);float mx=max(ab.x,max(ab.y,ab.z));vec3 nm=step(vec3(mx-.0001),ab)*sign(p3);float face=nm.y>.5?0.:nm.x<-.5?2.:nm.x>.5?4.:nm.z>.5?3.:1.;float edge=step(1.5,step(.985,ab.x)+step(.985,ab.y)+step(.985,ab.z));vec3 e=p3;e.xz=rot(t*.35+.6)*e.xz;e.yz=rot(-.5)*e.yz;nm.xz=rot(t*.35+.6)*nm.xz;nm.yz=rot(-.5)*nm.yz;float pip=step(1.03,mx),back=(1.-edge)*step(nm.z,.08);
+ // a contribution graph; the snake eats each square it crosses, which fills back in later
+ float in3=mod(p3.z,2.),busy=mod(floor(p3.z/2.),4.),age=mod(t*4.5-floor(p3.z/8.),${GW*GH}.),snake=smoothstep(0.,.8,age)*(1.-smoothstep(9.2,10.,age));vec3 e=vec3(p3.xy*.94,snake*.2);e.x-=.06*step(.1,mv.x);e.xz=rot(-.42+sin(t*.25)*.08)*e.xz;e.yz=rot(-.36)*e.yz;
  float w1=W(2.,sd.x),w2=W(1.,sd.x),w3=W(3.,sd.x);float w=min(1.,w1+w2+w3);vec3 m=(b*w1+d*w2+e*w3)/max(w1+w2+w3,.001);
  m+=mv;float sw=w*(1.-w);vec3 p=mix(f,m,w);p.y+=sw*2.2*sd.y;p.x+=sw*sin(sd.y*40.)*1.2;
  vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;
@@ -181,10 +198,10 @@ void main(){vec3 f=position;f.y+=(sin(f.x*.55+t*.8)*.10+sin(f.z*.7-t*.9+f.x*.2)*
  vec2 n=gl_Position.xy/gl_Position.w*.5+.5;float A=R.x/R.y,e0=at.z*min(1.,A*1.25),dx=(n.x-at.x)*A/e0,dn=max(hz-n.y,0.)/e0,pull=sag/pow(1.+dx*dx*.5,1.5)*(1.-w);
  // sideways first, then down by the dip at the new spot, so no dot ends up above the edge of the floor
  n.x-=(n.x-at.x)*pull*.5*exp(-dn*.6);dx=(n.x-at.x)*A/e0;pull=sag/pow(1.+dx*dx*.5,1.5)*(1.-w);n.y=mix(min(n.y,hz-.0015),n.y,w)-pull*e0*exp(-dn*.85);gl_Position.xy=(n*2.-1.)*gl_Position.w;float near=pull*(A>1.?2.:-.6)*exp(-dn*.75);
- // The stripes' colors: five parts chasing round the loop, five readings with the odd one in the middle, and one color a face on the die.
- h=w1*step(tail,5.)+w2*step(abs(row-7.),2.1)+w3*pip;tint=(ink(min(floor(tail),4.))*w1+ink(clamp(9.-row,0.,4.))*w2+ink(face)*w3)/max(w1+w2+w3,.001);
- float fl=smoothstep(95.,18.,-v.z)*.75;a=mix(fl,mix(.92,mix(mix(.35,.95,max(edge,pip)),0.,back),w3),w);a*=mix(1.,.6,step(3.5,s)*(1.-w)*(1.-day));a=min(1.,a*(1.+near*(1.1+.8*sin(length(vec2(dx,dn))*5.+t*1.4))));
- gl_PointSize=px*mix(clamp(22./-v.z,1.15,3.4),2.1+(w3*pip+w2*odd)*.9,w);}`,
+ // The stripes' colors: one a layer in the stack, five readings with the odd one in the middle, and five along the snake.
+ h=w1*rim+w2*step(abs(row-7.),2.1)+w3*snake;tint=(ink(max(0.,4.-id))*w1+ink(clamp(9.-row,0.,4.))*w2+ink(clamp(floor(age/2.),0.,4.))*w3)/max(w1+w2+w3,.001);
+ float fl=smoothstep(95.,18.,-v.z)*.75;a=mix(fl,mix(mix(.92,mix(.4,.95,rim)*(1.-hid),w1),mix(.42,1.,snake)*(1.-in3)+in3*max(snake,busy*.32*smoothstep(45.,90.,age)),w3),w);a*=mix(1.,.6,step(3.5,s)*(1.-w)*(1.-day));a=min(1.,a*(1.+near*(1.1+.8*sin(length(vec2(dx,dn))*5.+t*1.4))));
+ gl_PointSize=px*mix(clamp(22./-v.z,1.15,3.4),2.1+(w3*snake+w2*odd)*.9,w);}`,
 fragmentShader:`varying float a,h;varying vec3 tint;uniform vec3 dt;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(dt,tint,clamp(h,0.,1.)),smoothstep(.5,.32,r)*a);}`}));
 U.dt=U.dot;pts.frustumCulled=false;sc.add(pts);
 let q=Math.min(devicePixelRatio||1,2);const fit=()=>{const w=innerWidth,h=$('c').clientHeight;if(R){R.setPixelRatio(q);R.setSize(w,h,false)}cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
