@@ -60,19 +60,19 @@ header .soc.open .socl a{opacity:1;translate:var(--x) var(--y);scale:1;transitio
 .hero p{text-wrap:balance;max-width:40em;margin:20px 0 26px;font-size:19px}
 
 #focus{padding-block:14svh}
-.f{min-height:104svh;display:grid;align-items:center}.f div{width:min(540px,48%)}.f h2{font-size:clamp(32px,3.6vw,46px)}.f p{margin-top:16px;font-size:20px;max-width:450px}
+.f{scroll-margin-top:-90px;min-height:104svh;display:grid;align-items:center}.f div{width:min(540px,48%)}.f h2{font-size:clamp(32px,3.6vw,46px)}.f p{margin-top:16px;font-size:20px;max-width:450px}
 .sec{padding-block:clamp(72px,10vw,130px)}
 .rows{margin-top:36px}.rows a>span{text-align:right}.rows a{display:grid;grid-template-columns:3fr 6fr 7em;gap:4px 32px;padding:24px 0;align-items:baseline}.rows h3{font-size:25px;transition:translate .25s}
 .cards{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .cards .p{border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:translate .3s}
 .cards .p:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
 .cards img{width:100%;height:auto;aspect-ratio:1.9;object-fit:cover;object-position:top;display:block}.cards .d{padding:22px 26px 26px;display:grid;gap:6px}.cards p{font-size:18px;line-height:1.5}.rows p{font-size:19px;line-height:1.5}.cards .soft,.me .soft{text-shadow:none}
-.cards h3{display:flex}.cards h3 span{margin-left:auto;font-weight:400;color:var(--soft)}
+.cards h3{display:flex;align-items:baseline}.cards h3 span{margin-left:auto;font-weight:400;color:var(--soft)}
 .me{text-align:center;display:grid;justify-items:center;gap:18px;padding-block:18svh}.me img{width:112px;height:112px;border-radius:50%}.me p{max-width:35em;font-size:20px}
 .end{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:20svh;padding-bottom:24px}
 .end p{margin:16px 0 26px;font-size:20px}
 footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10px 0}footer a:hover{text-decoration:underline;text-underline-offset:.25em}
-@media(max-width:800px){.w{width:calc(100% - 40px)}.f{align-items:end;padding-bottom:10svh}.f div{width:100%}.f h2{font-size:clamp(27px,7.9vw,40px)}.f p{font-size:18.5px;max-width:none}.rows p{font-size:18.5px}.hero p{font-size:18.5px}.rows a{grid-template-columns:1fr auto}.rows p{grid-column:1/-1;grid-row:2}.cards,.cards .p:first-child{grid-template-columns:1fr}.cards .p{grid-column:1/-1}header a{padding:10px 11px}}
+@media(max-width:800px){.w{width:calc(100% - 40px)}.f{align-items:end;padding-bottom:10svh}.f div{width:100%}h2{font-size:clamp(28px,7.4vw,42px)}.f h2{font-size:clamp(26px,7vw,38px)}.f p{font-size:17.5px;max-width:none}.rows p{font-size:17px}.hero p{font-size:17.5px}.cards p,.cards h3 span{font-size:17px}.me p,.end p{font-size:18px}.rows a{grid-template-columns:1fr auto}.rows p{grid-column:1/-1;grid-row:2}.cards,.cards .p:first-child{grid-template-columns:1fr}.cards .p{grid-column:1/-1}header a{padding:10px 11px}}
 @media(prefers-reduced-motion:reduce){.down svg{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 /* the arrow on anything that opens */
 .go{width:.62em;height:.62em;margin-left:.4em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:translate .25s,opacity .25s}h3 .go{align-self:center}
@@ -92,6 +92,7 @@ h3 em{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:20px;
 .hero{height:100lvh;text-align:left}.hero h1 span{display:block}.hero .name,.hero .line,.hero .more-info{position:absolute;left:0;margin:0}.hero p{margin:0 0 22px;max-width:39em;text-wrap:balance}.hero .more-info{max-width:var(--tw)}.line,.more-info{opacity:var(--in,1)}
 .name{bottom:calc(100% - var(--z) + var(--b));font-size:var(--fs);font-weight:700;letter-spacing:-.045em;line-height:.9;white-space:nowrap;margin-left:-.05em!important}
 .line{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 26px);font-size:var(--l)}.more-info{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 40px + var(--l)*1.05)}
+@media(max-width:800px){.line,.more-info{--l:26px}}
 @media(max-height:520px){.line{top:calc(var(--z) + 12px);--l:28px}.more-info{--l:28px;top:calc(var(--z) + 18px + 28px)}.hero p{font-size:16px;margin-bottom:12px}}
 /* The opening: the dots come up, the sun and its stripes roll in from the left, the cutout slides along the stripes to its seat with the name below it, then the rest of the words arrive one by one. The words wait hidden, but never for more than three seconds, in case the scene is slow or can't load. */
 .name{translate:var(--nx,0) 0;opacity:var(--no,1)}
@@ -151,7 +152,7 @@ LIT.forEach((c,i)=>document.body.style.setProperty('--s'+i,c));
 const ME='1.08',THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38,HOME;
 const tall=()=>innerWidth<=800;
 const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left,wide=$('n').offsetWidth/parseFloat(getComputedStyle($('n')).fontSize)||4.7;// how wide the name is, in ems
- const e=n&&!low?Math.min(w*.25,h*.13):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.82/wide,92),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
+ const e=n&&!low?Math.min(w*.25,h*.13):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.72/wide,84),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
  hz0=low?.54:n?1-Math.max(e*(OUT+ME*.655)+fsn*.9+82,Math.min(h*.565,h-400))/h:.38;HOME=[[cx/w,e/h/k],[low?.8:.5,low?.09:n&&h<620?.095:.115]];
  // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits above my head
  const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-24)/wide):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*(OUT+ME*.655)+8;
@@ -280,7 +281,7 @@ function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=
  U.read.value=T.MathUtils.smoothstep(s,.5,1)*(1-U.day.value);
  document.body.classList.toggle('day',s>6.49);
  cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();if(lift){hv.set(0,0,-80).project(cam);cam.projectionMatrix.elements[9]=-2*(hz0-(hv.y*.5+.5))*lift}// The diagram: above the words on a phone, a bit higher on a short one. Otherwise beside them, and further back when the window is narrow for its height, so it never runs off the side.
- if(tall())U.mv.value.set(0,innerHeight<620?5.5:5,-5.6);else{const d=Math.max(7.8,11.4/A);U.mv.value.set(2.15,1.55+.1087*d,9-d)}
+ if(tall())U.mv.value.set(0,innerHeight<620?5.5:5,-5.6);else{const d=Math.max(7.8,1+12.6/A);U.mv.value.set(2.15,1.55+.1087*d,9-d)}
  hv.set(0,0,-80).project(cam);U.hz.value=hv.y*.5+.5;U.at.value.y=U.hz.value+(end?e*.32:0);if($('flat').hidden===down){$('flat').hidden=!down;$('c').hidden=down}
 
  if(down)plain();else{R.clear();R.render(bg,bc);R.render(sc,cam)}requestAnimationFrame(frame)}
