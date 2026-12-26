@@ -51,6 +51,8 @@ header .socl a{display:grid;place-items:center;width:44px;height:44px;margin:-22
 header .soc.open .socl a{opacity:1;translate:var(--x) var(--y);scale:1;transition:opacity .2s var(--d),translate .55s var(--d) var(--sp),scale .45s var(--d) var(--sp),background .2s}
 .socl svg{width:20px;height:20px;fill:currentColor;display:block}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:26px;background:var(--btn);color:var(--btnk);font-weight:600;font-size:16.5px;transition:background .5s,color .5s,scale .2s}.btn:hover{scale:1.04}
+/* The nudge to scroll: a plain arrow that dips now and then. The link is bigger than the drawing so it is easy to tap. */
+.down{display:grid;place-items:center;width:48px;height:48px;margin:-6px 0 0 -13px;color:var(--ink);opacity:.62;transition:opacity .25s}.down:hover,.down:focus-visible{opacity:1}.down svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;animation:dip 2.6s ease-in-out 4s infinite}@keyframes dip{0%,55%,100%{translate:0 0}28%{translate:0 6px}}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(100px,14svh,170px)}
 #i a{color:#fff;font-weight:500;text-decoration:underline;text-decoration-color:#ffffff73;text-decoration-thickness:1.5px;text-underline-offset:.22em;transition:text-decoration-color .2s}#i a:hover{text-decoration-color:var(--s0)}
 .hero p{text-wrap:balance;max-width:40em;margin:20px 0 26px;font-size:19px}
@@ -69,7 +71,7 @@ header .soc.open .socl a{opacity:1;translate:var(--x) var(--y);scale:1;transitio
 .end p{margin:16px 0 26px;font-size:20px}
 footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10px 0}footer a:hover{text-decoration:underline;text-underline-offset:.25em}
 @media(max-width:800px){.w{width:calc(100% - 40px)}.f{align-items:end;padding-bottom:10svh}.f div{width:100%}.f h2{font-size:clamp(27px,7.9vw,40px)}.f p{font-size:18.5px;max-width:none}.rows p{font-size:18.5px}.hero p{font-size:18.5px}.rows a{grid-template-columns:1fr auto}.rows p{grid-column:1/-1;grid-row:2}.cards,.cards .p:first-child{grid-template-columns:1fr}.cards .p{grid-column:1/-1}header a{padding:9px 11px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.down svg{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 /* the arrow on anything that opens */
 .go{width:.62em;height:.62em;margin-left:.4em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:translate .25s,opacity .25s}h3 .go{align-self:center}a:hover>h3 .go,a:hover>.d .go{translate:2px -2px;opacity:1}
 h3 em{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:20px;background:var(--s0);color:var(--dk);font-style:normal;font-weight:500;font-size:13px;line-height:1;letter-spacing:0;white-space:nowrap;align-self:center;vertical-align:.15em}h3 em.old{background:color-mix(in srgb,var(--s0),var(--s1))}
@@ -91,13 +93,13 @@ h3 em{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:20px;
 @media(max-height:520px){.line{top:calc(var(--z) + 12px);--l:28px}.more-info{--l:28px;top:calc(var(--z) + 18px + 28px)}.hero p{font-size:16px;margin-bottom:12px}}
 /* The opening: the dots come up, the sun and its stripes roll in from the left, the cutout slides along the stripes to its seat with the name below it, then the rest of the words arrive one by one. The words wait hidden, but never for more than three seconds, in case the scene is slow or can't load. */
 .name{translate:var(--nx,0) 0;opacity:var(--no,1)}
-.intro .name,.intro .line,.intro #i,.intro .btn{opacity:0;animation:show .4s 3s forwards}@keyframes show{to{opacity:1}}
-.roll .line,.roll #i,.roll .btn{animation:land .7s cubic-bezier(.16,1,.3,1) 2.35s backwards}.roll #i{animation-delay:2.55s}.roll .btn{animation-delay:2.75s}@keyframes land{from{opacity:0;translate:0 22px;scale:.97}}
+.intro .name,.intro .line,.intro #i,.intro .down{opacity:0;animation:show .4s 3s forwards}@keyframes show{to{opacity:1}}
+.roll .line,.roll #i,.roll .down{animation:land .7s cubic-bezier(.16,1,.3,1) 2.35s backwards}.roll #i{animation-delay:2.55s}.roll .down{animation-delay:2.75s}@keyframes land{from{opacity:0;translate:0 22px;scale:.97}}
 /* Words crossing the stripes. --X and --Y are the sun's center, --e its radius and --D how far the stripes drop below it; --ox and --oy are the words' own corner. The script draws the same stripes inside the letters, mixed with --m of the stripe's color. */
 .ink{--c0:var(--ink);--m:64%;-webkit-text-fill-color:transparent;text-shadow:none!important;-webkit-background-clip:text;background-clip:text;background-color:var(--c0);background-repeat:no-repeat;--S:calc(var(--e)*1.7);--x0:calc(var(--X) - var(--ox));--y0:calc(var(--Y) - var(--oy));background-size:max(0px,var(--x0)) var(--S),var(--S) var(--S),var(--S) var(--D);background-position:0 calc(var(--y0) - var(--S)),var(--x0) calc(var(--y0) - var(--S)),var(--x0) var(--y0)}
 .ink.soft{--c0:var(--tint);--m:50%}h1 .ink,h2.ink{padding:.1em .08em .14em 0;margin:-.1em 0 -.14em!important}.hero .name.ink{margin:0 0 -.14em -.05em!important}
 /* small phones: keep the words clear of the diagram above them */
-@media(max-width:380px),(max-width:800px) and (max-height:700px){.f h2{font-size:27px}.f p{font-size:16px;line-height:1.5}.hero p{font-size:17.5px}}
+@media(max-width:380px),(max-width:800px) and (max-height:700px){.f h2{font-size:27px}.f p{font-size:16px;line-height:1.5}.hero p{font-size:17.5px}.down{margin-top:-22px}}
 @media(max-width:1000px){.rows h3{font-size:22px}.rows a{column-gap:16px}}
 </style>
 </head>
@@ -106,7 +108,7 @@ h3 em{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:20px;
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8.5" result="g"/><feMorphology in="g" operator="dilate" radius="1"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .2 0" result="e"/><feMerge><feMergeNode in="e"/><feMergeNode in="g"/></feMerge></filter></svg>
 <header><div id="menu"><i id="spot" aria-hidden="true"></i><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><span class="soc" id="soc"><a href="#contact">Contact</a><span class="goo" id="blobs" aria-hidden="true"></span><span class="socl" id="socl"></span></span></div></header>
 <main id="top">
-<div class="w hero" data-key><h1><span class="name" id="n"></span> <span class="line" id="t"></span></h1><div class="more-info"><p class="soft" id="i"></p><a class="btn" href="#projects">See what I’ve made</a></div></div>
+<div class="w hero" data-key><h1><span class="name" id="n"></span> <span class="line" id="t"></span></h1><div class="more-info"><p class="soft" id="i"></p><a class="down" href="#focus" aria-label="Keep going"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5"/></svg></a></div></div>
 <div id="focus"></div>
 <div class="w sec" id="work" data-key><h2>Work</h2><div class="rows" id="rows"></div></div>
 <div class="w sec" id="projects" data-key style="padding-top:0"><h2>Projects</h2><div class="cards" id="cards"></div><h3 class="more">Open source</h3><div class="rows" id="open"></div><h3 class="more">Small tools</h3><div class="rows" id="more"></div></div>
@@ -129,6 +131,7 @@ const pacer=(max,set)=>{let q=max,n=0,t=0;return dt=>{if(document.hidden||dt>.5)
 const $=i=>document.getElementById(i),S=SITE,x='target="_blank" rel="noopener"';
 $('n').textContent=S.name;$('t').textContent=S.title;$('i').innerHTML=S.work.reduce((t,[n,,,u])=>t.replace(n,`<a href="${u}" ${x}>${n}</a>`),S.intro);$('bio').innerHTML=S.about.map(p=>`<p class="soft">${p}</p>`).join('');
 $('focus').innerHTML=S.focus.map(([h,p])=>`<section class="w f" data-key><div><h2>${h}</h2><p class="soft">${p}</p></div></section>`).join('');
+document.querySelector('.down').onclick=e=>{const f=document.querySelector('#focus section');if(f){e.preventDefault();f.scrollIntoView({block:'center'})}};
 const go=u=>u?'<svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg>':'',tag=l=>l?`<em${l==='Archived'?' class="old"':''}>${l}</em>`:'',rows=a=>a.map(([n,w,d,u,l])=>`<a href="${u}" ${x}><h3>${n}${go(u)}${tag(l)}</h3><p class="soft">${d}</p><span class="soft">${w}</span></a>`).join('');$('rows').innerHTML=rows(S.work);$('open').innerHTML=rows(S.open);$('more').innerHTML=rows(S.more);
 $('cards').innerHTML=S.projects.map(([n,w,d,u,i,a,l])=>`<${u?`a href="${u}" ${x}`:'div'} class="p"><img src="img/${i}.webp" alt="${a}" loading="lazy"><div class="d"><h3>${n}${go(u)}${tag(l)}<span>${w}</span></h3><p class="soft">${d}</p></div></${u?'a':'div'}>`).join('');
 $('em').textContent=S.email;$('em').href='mailto:'+S.email;$('ft').innerHTML=S.links.map(([n,u])=>`<a href="${u}" ${x}>${n}</a>`).join('');
