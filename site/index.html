@@ -189,12 +189,12 @@ fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform float roll;unifo
   float tall=pow(n3(q*3.1+t*.05),3.)*.62+.02,lick=fb(vec3(q*6.5+vec3(0.,0.,t*.05))+n3(vec3(n*5.,o*7.-t*.55))*1.3);k=pow(smoothstep(1.,.0,o/tall),1.3)*smoothstep(.36,.66,lick+.2*(1.-o/tall))*(.55+.45*pow(1.-abs(2.*n3(vec3(q*17.)+vec3(0.,o*4.-t*.5,0.))-1.),2.));float hot=.70-.42*smoothstep(0.,.9,o/tall)+(lick-.5)*.5;
   for(int i=0;i<3;i++){float I=float(i),T=9.+I*2.7,c=t/T+I*.37,l=fract(c),z=floor(c)+I*31.,a=mix(.25,2.9,h3(vec3(z,2.7,I))),R=mix(.10,.21,h3(vec3(I,z,5.1)))*smoothstep(0.,.45,l);vec2 g=vec2(cos(a),sin(a)),b=v-g*.985,e2=vec2(dot(b,vec2(-g.y,g.x)),dot(b,g)/1.35);
    // a few bright strands inside a soft red glow, hottest where they meet the surface
-   float x=length(e2)-R,sway=(n3(vec3(e2*16.,t*.5+I))-.5)*.05,on=smoothstep(0.,.15,l)*smoothstep(1.,.62,l),strand=0.;for(int j=0;j<3;j++)strand=max(strand,smoothstep(.0085,.001,abs(x+sway*(.5+float(j)*.55)+(float(j)-1.)*.016)));
-   float glow=smoothstep(.05,0.,abs(x+sway*.8))*.38,kk=max(strand*(.65+.35*n3(vec3(e2*30.,t*2.))),glow)*on;if(kk>k){k=kk;hot=mix(.30,.62+.25*exp(-o*14.),strand);}}
+   float x=length(e2)-R,sway=(n3(vec3(e2*7.,t*.35+I))-.5)*.055,on=smoothstep(0.,.15,l)*smoothstep(1.,.62,l),strand=0.;for(int j=0;j<3;j++)strand=max(strand,smoothstep(.012,.0,abs(x+sway*(.5+float(j)*.55)+(float(j)-1.)*.016)));
+   float glow=pow(smoothstep(.085,0.,abs(x+sway*.8)),1.6)*.55,kk=max(strand*(.65+.35*n3(vec3(e2*30.,t*2.))),glow)*on;if(kk>k){k=kk;hot=mix(.30,.62+.25*exp(-o*14.),strand);}}
   // drops pull on each other and on the surface, so they stretch and snap off like something thick
-  float m=.00022/max(.0001,o*o);for(int i=0;i<14;i++){float I=float(i),B=floor(I/7.),T=6.5+B*2.3,c=t/T+B*.5,z=floor(c)+B*17.,l=fract(c)*1.5-h3(vec3(I,z,1.))*.18;if(l<0.||l>1.)continue;
-   float a=mix(.35,2.8,h3(vec3(z,B,9.3)))+(h3(vec3(I,z,3.3))-.5)*.75*(.25+l),H=mix(.10,.62,pow(h3(vec3(z,I,6.1)),1.6)),q2=1.+H*4.*l*(1.-l),s=mix(.012,.036,h3(vec3(I,3.7,z)))*(1.-.45*l);vec2 c2=vec2(cos(a),sin(a)),b=v-c2*q2;float al=dot(b,c2),st2=1.+2.6*abs(1.-2.*l);b+=c2*al*(1./st2-1.);m+=s*s/max(1e-5,dot(b,b));}
-  float drop=smoothstep(.7,1.05,m)*step(0.,o);if(drop>k){k=drop;hot=mix(.34,.80,smoothstep(.85,2.6,m))-o*.25;}
+  float m=.00022/max(.0001,o*o);for(int i=0;i<18;i++){float I=float(i),B=floor(I/9.),T=6.5+B*2.3,c=t/T+B*.5,z=floor(c)+B*17.,l=fract(c)*1.5-h3(vec3(I,z,1.))*.18;if(l<0.||l>1.)continue;
+   float a=mix(.35,2.8,h3(vec3(z,B,9.3)))+(h3(vec3(I,z,3.3))-.5)*.75*(.25+l),H=mix(.10,.62,pow(h3(vec3(z,I,6.1)),1.6)),q2=1.+H*4.*l*(1.-l),s=mix(.006,.027,pow(h3(vec3(I,3.7,z)),2.))*(1.-.5*l);vec2 c2=vec2(cos(a),sin(a)),b=v-c2*q2;float al=dot(b,c2),st2=1.+2.6*abs(1.-2.*l);b+=c2*al*(1./st2-1.);m+=s*s/max(1e-5,dot(b,b));}
+  float drop=(smoothstep(.75,1.25,m)+.30*smoothstep(.12,.75,m))/1.30*step(0.,o);if(drop>k){k=drop;hot=mix(.44,.86,smoothstep(.7,1.9,m))-o*.22;}
   return vec4(heat(hot),clamp(k,0.,1.));}
  // Five stripes stacked outward from d=0, as color and coverage. d is in sun radii.
  vec4 bands(float d,float a,int n){vec4 o=vec4(0);for(int i=0;i<n;i++){float y=float(i)*(st.x+st.y),k=smoothstep(-a,a,d-y)*smoothstep(-a,a,y+st.x-d);o+=vec4(ink(float(i))*k,k);}return o;}
