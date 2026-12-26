@@ -1,9 +1,18 @@
-# Personal Website
+# lineville.github.io
 
-## Credit
+My personal site. Plain HTML, CSS and JavaScript in `site/`, with no build step and no dependencies to go stale.
 
-Design and Implementation forked from 👉 [brittanychiang.com](https://brittanychiang.com).
+```bash
+python3 -m http.server 8000 --directory site
+```
 
----
+- `site/content.js` has all the words. Start there.
+- `site/index.html` is the page: styles, layout and the scene behind it (sunset, night, sunrise, and dots that fold into diagrams).
+- `site/sw.js` clears the old site out of returning visitors’ browsers. Keep it for a year or so.
+- `site/vendor` has Three.js, under its MIT license.
 
-![D69D42C4-9F96-4E9B-B202-3318495A7013](https://user-images.githubusercontent.com/25349044/180633628-bd2e94b5-a0a3-47a5-8118-6f56f6bc1a54.gif)
+A project can carry a label such as "Coming soon" or "Archived". One with an empty link isn't clickable. To launch Shadow Swing, add its link and remove its label.
+
+The scene's colors are in `PAL` in `site/index.html`, and the five stripe colors used all over the page are in `STRIPES` and `LIT`. The text color for the sunrise is `--dk` in the CSS. The stripes' thickness and spacing are `THICK` and `GAP`. How far the sun sinks into the dots is `SAG`. The cutout sitting on the stripes is `img/sitting.webp`, and its size is `ME`. `img/share.jpg` is the picture that shows when someone shares the link: a screenshot of the top of the page, so retake it if that changes. If a browser can’t show 3D graphics, `plain()` draws the same scene without the dots.
+
+Pushing to `main` deploys.

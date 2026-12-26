@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liam Neville</title>
+<meta name="description" content="Full-stack software engineer at Sift, previously at GitHub and QuantumScape. I build software for other engineers, plus games, apps, and open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lineville.github.io/">
+<meta property="og:title" content="Liam Neville">
+<meta property="og:description" content="Full-stack software engineer at Sift, previously at GitHub and QuantumScape. I build for builders.">
+<meta property="og:image" content="https://lineville.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Liam Neville, sitting on the stripes of a retro sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Liam Neville’s personal website. It goes from sunset through night to sunrise as you scroll, with a retro striped sun that rolls off to the left and back in at the end, over a field of dots that fold into diagrams. A cutout of Liam sits on the stripes at both ends. Hovering Contact in the menu opens GitHub, LinkedIn and email links. It lists work, projects and contact links.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317171a'/%3E%3Cpath d='M6 21a10 10 0 0 1 20 0z' fill='%23f4f2ee'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#08080a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash)document.documentElement.classList.add('intro')</script>
+<style>
+:root{color-scheme:dark;--ink:#fff;--dk:#17171a;--soft:#ffffffc7;--line:#ffffff24;--card:#ffffff12;--btn:#fff;--btnk:var(--dk);--halo:0 0 5px #0b0b0d,0 0 12px #0b0b0dcc}
+html:has(body.day){background:#f3f2ef}
+body.day{--ink:var(--dk);--soft:color-mix(in srgb,var(--dk) 85%,transparent);--line:color-mix(in srgb,var(--dk) 20%,transparent);--card:#ffffff66;--btn:var(--dk);--btnk:#fff;--halo:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;background:#08080a}
+body{margin:0;color:var(--ink);font:400 18px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:color .25s}
+canvas{position:fixed;inset:0;width:100%;height:100lvh}canvas[hidden]{display:block;visibility:hidden}
+.w{width:min(1120px,100% - 48px);margin-inline:auto;position:relative}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:8px}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(42px,6.6vw,86px)}h2{font-size:clamp(32px,4vw,52px)}h3{font-weight:600;font-size:21px;letter-spacing:-.015em}
+.soft{color:var(--soft);text-shadow:var(--halo);text-wrap:pretty;transition:color .25s}
+header{position:fixed;top:14px;left:0;right:0;z-index:5;display:flex;justify-content:center;pointer-events:none}
+header div{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:5px;border-radius:30px;background:color-mix(in srgb,var(--dk) 80%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;font-size:15px;font-weight:500}
+header div{position:relative}header a{padding:10px 15px;border-radius:22px}
+/* the pill that slides to the section you're in */
+#spot{position:absolute;z-index:-1;left:0;top:5px;bottom:5px;width:var(--w,0);translate:var(--x,0) 0;border-radius:22px;background:#ffffff24;opacity:0;transition:translate .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),opacity .25s}#spot.on{opacity:1}
+/* Hovering Contact in the menu splays three links out of it like drops of goo, which pull apart as they land. Each link --i sits --r from the middle of the word, fanned out by --as. #goo melts the shapes together and draws the edge. */
+.soc{position:relative;--sp:cubic-bezier(.34,1.56,.64,1);--r:76px;--as:46deg;--a0:calc((var(--n) - 1)*-.5*var(--as))}
+.soc>a{position:relative;z-index:2;display:block}
+.goo{position:absolute;inset:-30px -110px -120px;pointer-events:none;filter:url(#goo);opacity:0;transition:opacity .1s .2s}.soc.open .goo{opacity:1;transition-delay:0s}
+.goo i,.socl a{--a:calc(var(--a0) + var(--i)*var(--as));--x:calc(sin(var(--a))*var(--r));--y:calc(cos(var(--a))*var(--r));position:absolute}
+.goo i{left:50%;top:calc(50% - 45px);width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--dk);scale:.7;transition:translate .26s cubic-bezier(.4,0,.2,1),scale .26s}.soc.open .goo i{scale:1;transition:translate .55s var(--d,0s) var(--sp),scale .45s var(--d,0s) var(--sp)}
+.goo .c{inset:30px 110px 120px;width:auto;height:auto;margin:0;border-radius:22px;scale:.9}.soc.open .goo .a{translate:var(--x) var(--y)}
+/* keeps the links open while the pointer crosses the gaps */
+.soc.open::after{content:"";position:absolute;top:100%;left:50%;width:160px;margin-left:-80px;height:84px}
+.socl{position:absolute;left:50%;top:50%;z-index:1;visibility:hidden;transition:visibility 0s .2s}.soc.open .socl{visibility:visible;transition-delay:0s}
+header .socl a{display:grid;place-items:center;width:44px;height:44px;margin:-22px;padding:0;border-radius:50%;opacity:0;scale:.3;transition:opacity .12s,translate .26s cubic-bezier(.4,0,.2,1),scale .26s,background .2s}
+header .soc.open .socl a{opacity:1;translate:var(--x) var(--y);scale:1;transition:opacity .2s var(--d),translate .55s var(--d) var(--sp),scale .45s var(--d) var(--sp),background .2s}
+.socl svg{width:20px;height:20px;fill:currentColor;display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:26px;background:var(--btn);color:var(--btnk);font-weight:600;font-size:16.5px;transition:background .5s,color .5s,scale .2s}
+/* The nudge to scroll: a plain arrow that dips now and then. The link is bigger than the drawing so it is easy to tap. */
+.down{display:grid;place-items:center;width:48px;height:48px;margin:-6px 0 0 -13px;color:var(--ink);opacity:.62;transition:opacity .25s}.down:hover,.down:focus-visible{opacity:1}.down svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;animation:dip 2.6s ease-in-out 4s infinite}@keyframes dip{0%,55%,100%{translate:0 0}28%{translate:0 6px}}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(100px,14svh,170px)}
+#i a{color:#fff;font-weight:500;text-decoration:underline;text-decoration-color:#ffffff73;text-decoration-thickness:1.5px;text-underline-offset:.22em;transition:text-decoration-color .2s}#i a:hover{text-decoration-color:var(--s0)}
+.hero p{text-wrap:balance;max-width:40em;margin:20px 0 26px;font-size:19px}
+
+#focus{padding-block:14svh}
+.f{scroll-margin-top:-90px;min-height:104svh;display:grid;align-items:center}.f div{width:min(540px,48%)}.f h2{font-size:clamp(32px,3.6vw,46px)}.f p{margin-top:16px;font-size:20px;max-width:450px}
+.sec{padding-block:clamp(72px,10vw,130px)}
+.rows{margin-top:36px}.rows a>span{text-align:right}.rows a{display:grid;grid-template-columns:3fr 6fr 7em;gap:4px 32px;padding:24px 0;align-items:baseline}.rows h3{font-size:25px;transition:translate .25s}
+.cards{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cards .p{border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:translate .3s}
+.cards .p:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
+.cards img{width:100%;height:auto;aspect-ratio:1.9;object-fit:cover;object-position:top;display:block}.cards .d{padding:22px 26px 26px;display:grid;gap:6px}.cards p{font-size:18px;line-height:1.5}.rows p{font-size:19px;line-height:1.5}.cards .soft,.me .soft{text-shadow:none}
+.cards h3{display:flex;align-items:baseline}.cards h3 span{margin-left:auto;font-weight:400;color:var(--soft)}
+.me{text-align:center;display:grid;justify-items:center;gap:18px;padding-block:18svh}.me img{width:112px;height:112px;border-radius:50%}.me p{max-width:35em;font-size:20px}
+.end{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:20svh;padding-bottom:24px}
+.end p{margin:16px 0 26px;font-size:20px}
+footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10px 0}footer a:hover{text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:800px){.w{width:calc(100% - 40px)}.f{align-items:end;padding-bottom:10svh}.f div{width:100%}h2{font-size:clamp(28px,7.4vw,42px)}.f h2{font-size:clamp(26px,7vw,38px)}.f p{font-size:17.5px;max-width:none}.rows p{font-size:17px}.hero p{font-size:17.5px}.cards p,.cards h3 span{font-size:17px}.me p,.end p{font-size:18px}.rows a{grid-template-columns:1fr auto}.rows p{grid-column:1/-1;grid-row:2}.cards,.cards .p:first-child{grid-template-columns:1fr}.cards .p{grid-column:1/-1}header a{padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){.down svg{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+/* the arrow on anything that opens */
+.go{width:.62em;height:.62em;margin-left:.4em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:translate .25s,opacity .25s}h3 .go{align-self:center}
+h3 em{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:20px;background:var(--s0);color:var(--dk);font-style:normal;font-weight:500;font-size:13px;line-height:1;letter-spacing:0;white-space:nowrap;align-self:center;vertical-align:.15em}h3 em.old{background:color-mix(in srgb,var(--s0),var(--s1))}
+@media(max-width:380px),(min-width:801px) and (max-width:1000px){.cards .d{padding-inline:16px}.cards h3 em{margin-left:7px;padding:5px 7px;font-size:12px}}
+/* The Work list's lines take the stripes' colors, ending on yellow. The lists under Projects have plain lines, and a timeline beside the years with dots in those colors. */
+.rows a{border-top:2px solid var(--s4)}.rows a:nth-last-child(4){border-color:var(--s3)}.rows a:nth-last-child(3){border-color:var(--s2)}.rows a:nth-last-child(2){border-color:var(--s1)}.rows a:last-child{border-top-color:var(--s0)}
+.more{margin-top:64px}.more+.rows{margin-top:18px}.more+.rows a{padding:17px 0}.more+.rows h3{font-size:19px}.more+.rows a:last-child{border-bottom:1px solid var(--line)}
+#projects .rows{padding-right:36px}#projects .rows a{position:relative;border-top:1px solid var(--line)}
+#projects .rows a::before,#projects .rows a::after{content:"";position:absolute;pointer-events:none}
+#projects .rows a::before{right:-32px;top:-1px;bottom:0;width:1px;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+#projects .rows a:first-child::before{top:32px}#projects .rows a:last-child::before{bottom:auto;height:33px}
+#projects .rows a::after{right:-36px;top:28px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--s0));transition:scale .25s}#projects .rows a:nth-child(5n+2){--c:var(--s1)}#projects .rows a:nth-child(5n+3){--c:var(--s2)}#projects .rows a:nth-child(5n+4){--c:var(--s3)}#projects .rows a:nth-child(5n+5){--c:var(--s4)}
+.me{text-align:left;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;justify-items:start}.me>img{width:100%;height:auto;border-radius:28px}.me p{margin-top:18px}
+@media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
+/* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones), --tw (how wide the intro can be before it reaches the sun) and --in (fades the intro as it scrolls up past the sun) and --fs. */
+.hero{height:100lvh;text-align:left}.hero h1 span{display:block}.hero .name,.hero .line,.hero .more-info{position:absolute;left:0;margin:0}.hero p{margin:0 0 22px;max-width:39em;text-wrap:balance}.hero .more-info{max-width:var(--tw)}.line,.more-info{opacity:var(--in,1)}
+.name{bottom:calc(100% - var(--z) + var(--b));font-size:var(--fs);font-weight:700;letter-spacing:-.045em;line-height:.9;white-space:nowrap;margin-left:-.05em!important}
+.line{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 26px);font-size:var(--l)}.more-info{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 40px + var(--l)*1.05)}
+@media(max-width:800px){.line,.more-info{--l:26px}}
+@media(max-height:520px){.line{top:calc(var(--z) + 12px);--l:28px}.more-info{--l:28px;top:calc(var(--z) + 18px + 28px)}.hero p{font-size:16px;margin-bottom:12px}}
+/* The opening: the dots come up, the sun and its stripes roll in from the left, the cutout slides along the stripes to its seat with the name below it, then the rest of the words arrive one by one. The words wait hidden, but never for more than three seconds, in case the scene is slow or can't load. */
+.name{translate:var(--nx,0) 0;opacity:var(--no,1)}
+.intro .name,.intro .line,.intro #i,.intro .down{opacity:0;animation:show .4s 3s forwards}@keyframes show{to{opacity:1}}
+.roll .line,.roll #i,.roll .down{animation:land .7s cubic-bezier(.16,1,.3,1) 2.35s backwards}.roll #i{animation-delay:2.55s}.roll .down{animation-delay:2.75s}@keyframes land{from{opacity:0;translate:0 22px;scale:.97}}
+/* small phones: keep the words clear of the diagram above them */
+@media(max-width:380px),(max-width:800px) and (max-height:700px){.f h2{font-size:27px}.f p{font-size:16px;line-height:1.5}.hero p{font-size:17.5px}.down{margin-top:-22px}}
+@media(max-width:1000px){.rows h3{font-size:22px}.rows a{column-gap:16px}}
+@media(max-width:800px) and (max-height:620px){.f{padding-bottom:26px}}
+@media(max-width:340px){.rows h3{font-size:20px}.rows a{column-gap:8px}.cards h3{font-size:18px;white-space:nowrap}.cards h3 em{margin-left:6px;padding:5px 6px;font-size:11px}.cards h3 span{font-size:16px}}
+/* phones held sideways: keep the words out from under the menu */
+@media(max-height:520px) and (min-width:560px){.f{padding-top:56px}.f h2{font-size:26px}.f p{font-size:16px;line-height:1.5;margin-top:10px}.end{padding-top:76px}.me{padding-block:80px}}
+/* Only where there's a real pointer. On a touch screen these would stick after a tap. */
+@media(hover:hover){header a:hover{background:#ffffff1f}header .soc>a:hover{background:none}.btn:hover{scale:1.04}.rows a:hover h3{translate:10px 0}a.p:hover{translate:0 -6px}a:hover>h3 .go,a:hover>.d .go{translate:2px -2px;opacity:1}#projects .rows a:hover::after{scale:1.4}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas><canvas id="flat" aria-hidden="true" hidden></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="6"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8.5" result="g"/><feMorphology in="g" operator="dilate" radius="1"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .2 0" result="e"/><feMerge><feMergeNode in="e"/><feMergeNode in="g"/></feMerge></filter></svg>
+<header><div id="menu"><i id="spot" aria-hidden="true"></i><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><span class="soc" id="soc"><a href="#contact">Contact</a><span class="goo" id="blobs" aria-hidden="true"></span><span class="socl" id="socl"></span></span></div></header>
+<main id="top">
+<div class="w hero" data-key><h1><span class="name" id="n"></span> <span class="line" id="t"></span></h1><div class="more-info"><p class="soft" id="i"></p><a class="down" href="#focus" aria-label="Keep going"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5"/></svg></a></div></div>
+<div id="focus"></div>
+<div class="w sec" id="work" data-key><h2>Work</h2><div class="rows" id="rows"></div></div>
+<div class="w sec" id="projects" data-key style="padding-top:0"><h2>Projects</h2><div class="cards" id="cards"></div><h3 class="more">Open source</h3><div class="rows" id="open"></div><h3 class="more">Small tools</h3><div class="rows" id="more"></div></div>
+<div class="w me" id="about" data-key><img src="img/liam.webp" width="460" height="460" alt="Liam sitting on a wooden bridge over a narrow canal"><div><h2>Hi, I’m Liam</h2><div id="bio"></div></div></div>
+<div class="w end" id="contact" data-key><h2>Let’s chat</h2><p class="soft">Email is the best way to reach me.</p><a class="btn" id="em"></a><footer id="ft"></footer></div>
+</main>
+<script src="content.js"></script>
+<script>
+// The words, the menu and the layout of the top of the page. This part runs on its own, so the page still works if the 3D scene below is slow to arrive or never does.
+const $=i=>document.getElementById(i),S=SITE,x='target="_blank" rel="noopener"';
+$('n').textContent=S.name;$('t').textContent=S.title;$('i').innerHTML=S.work.reduce((t,[n,,,u])=>t.replace(n,`<a href="${u}" ${x}>${n}</a>`),S.intro);$('bio').innerHTML=S.about.map(p=>`<p class="soft">${p}</p>`).join('');
+$('focus').innerHTML=S.focus.map(([h,p])=>`<section class="w f" data-key><div><h2>${h}</h2><p class="soft">${p}</p></div></section>`).join('');
+document.querySelector('.down').onclick=e=>{const f=document.querySelector('#focus section');if(f){e.preventDefault();f.scrollIntoView({block:'center'})}};
+const go=u=>u?'<svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg>':'',tag=l=>l?`<em${l==='Archived'?' class="old"':''}>${l}</em>`:'',rows=a=>a.map(([n,w,d,u,l])=>`<a href="${u}" ${x}><h3>${n}${go(u)}${tag(l)}</h3><p class="soft">${d}</p><span class="soft">${w}</span></a>`).join('');$('rows').innerHTML=rows(S.work);$('open').innerHTML=rows(S.open);$('more').innerHTML=rows(S.more);
+$('cards').innerHTML=S.projects.map(([n,w,d,u,i,a,l])=>`<${u?`a href="${u}" ${x}`:'div'} class="p"><img src="img/${i}.webp" alt="${a}" loading="lazy"><div class="d"><h3>${n}${go(u)}${tag(l)}<span>${w}</span></h3><p class="soft">${d}</p></div></${u?'a':'div'}>`).join('');
+$('em').textContent=S.email;$('em').href='mailto:'+S.email;$('ft').innerHTML=S.links.map(([n,u])=>`<a href="${u}" ${x}>${n}</a>`).join('');
+/* The links that come out of Contact: the ones in content.js that have an icon here, then email. */
+const ICONS={Email:'M2.6 5h18.8L12 12.3zM1.2 6.6 12 15l10.8-8.4V17a2 2 0 0 1-2 2H3.2a2 2 0 0 1-2-2z',GitHub:'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',LinkedIn:'M5.3 8.6H1.1V22h4.2zM3.2 2a2.45 2.45 0 1 0 0 4.9 2.45 2.45 0 0 0 0-4.9zM22.9 14.3c0-3.7-.8-6.1-4.9-6.1-2 0-3.3 1.1-3.8 2.1h-.1V8.6h-4V22h4.2v-6.6c0-1.8.3-3.4 2.5-3.4s2.2 2 2.2 3.5V22h3.9z'};
+{const box=$('soc'),go=box.firstElementChild,has=[...S.links,['Email','mailto:'+S.email]].filter(([n])=>ICONS[n]);let shut;
+ $('socl').innerHTML=has.map(([n,u],i)=>`<a href="${u}" ${n==='Email'?'':x} aria-label="${n}" title="${n}" style="--i:${i};--d:${i*40}ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg></a>`).join('');box.style.setProperty('--n',has.length);$('blobs').innerHTML='<i class="c"></i>'+has.map((_,i)=>`<i class="a" style="--i:${i};--d:${i*40}ms"></i>`).join('');
+ // Hovering or tabbing to Contact opens them. Clicking it still jumps down the page, which is all a tap does.
+ const open=v=>{clearTimeout(shut);box.classList.toggle('open',v)};
+ box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open(true)});box.addEventListener('pointerleave',()=>{clearTimeout(shut);shut=setTimeout(()=>open(false),160)});
+ go.addEventListener('focus',()=>{if(go.matches(':focus-visible'))open(true)});go.addEventListener('click',()=>open(false));
+ box.addEventListener('focusout',e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))open(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open')){if($('socl').contains(document.activeElement))go.focus();open(false)}})}
+/* Marks the section you're in. It counts from when its top reaches the middle of the screen; before Work, nothing is marked. */
+let here;const mark=again=>{const as=[...$('menu').querySelectorAll('a[href^="#"]')],end=scrollY+innerHeight>=document.documentElement.scrollHeight-4,now=end?as[as.length-1]:as.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.5).pop();if(now===here&&again!==true)return;
+ const from=here;here=now;for(const a of as)a===now?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current');const p=$('spot');p.classList.toggle('on',!!now);if(!now)return;const r=now.getBoundingClientRect(),b=$('menu').getBoundingClientRect();if(!from)p.style.transition='opacity .25s';p.style.setProperty('--x',r.left-b.left+'px');p.style.setProperty('--w',r.width+'px');if(!from){p.offsetWidth;p.style.transition=''}};
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',()=>mark(true));document.fonts.ready.then(()=>mark(true));
+/* STRIPES are the five colors around the sun; LIT is the same five with the dark two brightened, for thin lines and dots on black. */
+const STRIPES=['#f4c75c','#f2963a','#e56545','#b33e4a','#6e2d47'],LIT=['#f4c75c','#f2963a','#e56545','#d14b5a','#a8507a'];
+LIT.forEach((c,i)=>document.body.style.setProperty('--s'+i,c));
+/* The sun and its stripes at the top of the page. Thickness and gap are in sun radii; OUT is how far the outer stripe reaches, SAG how deep the sun sinks into the floor, and ME the height of the cutout. */
+const ME='1.08',THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38,HOME;
+const tall=()=>innerWidth<=800;
+const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left,wide=$('n').offsetWidth/parseFloat(getComputedStyle($('n')).fontSize)||4.7;// how wide the name is, in ems
+ const e=n&&!low?Math.min(w*.25,h*.13):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.72/wide,84),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
+ hz0=low?.54:n?1-Math.max(e*(OUT+ME*.655)+fsn*.9+82,Math.min(h*.565,h-400))/h:.38;HOME=[[cx/w,e/h/k],[low?.8:.5,low?.09:n&&h<620?.095:.115]];
+ // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits above my head
+ const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-24)/wide):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*(OUT+ME*.655)+8;
+ for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px','--tw':under?cx-e-x0-20+'px':'none'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);document.fonts.ready.then(place);
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as T from 'three';
+// The scene behind the page.
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+// Scroll position as a smooth 0..n number: n is reached when the nth [data-key] element is centred.
+// Each stop holds for a while, so transitions happen between sections and not while you're reading.
+const stops=()=>[...document.querySelectorAll('[data-key]')].map(e=>{const r=e.getBoundingClientRect();return r.top+scrollY+r.height/2});
+const along=(at,hold=.28)=>{const y=scrollY+innerHeight/2;let i=0;while(i<at.length-1&&y>at[i+1])i++;if(i>=at.length-1||y<=at[0])return i;const t=Math.max(0,Math.min(1,((y-at[i])/(at[i+1]-at[i])-hold)/(1-2*hold)));return i+t*t*(3-2*t)};
+/* The same, but straight from the scroll position with no pauses. The sun rolls on this. */
+const raw=at=>{const y=scrollY+innerHeight/2;let i=0;while(i<at.length-2&&y>at[i+1])i++;return i+Math.max(0,Math.min(1,(y-at[i])/(at[i+1]-at[i])))};
+// Drops resolution when frames run slow, so weak GPUs stay smooth. If it gets to the bottom and that didn't help, something else sets the pace, such as a phone saving power at 30 frames a second, so it goes back to sharp and leaves it there.
+const pacer=(max,set)=>{let q=max,n=0,t=0,was=0;return dt=>{if(document.hidden||dt>.5||was<0)return;t+=dt;if(++n<40)return;const f=t/n;n=t=0;if(was&&q<=.5){if(f>was*.85)set(q=max);was=-1}else if(f>.024&&q>.5){was=was||f;set(q=Math.max(.5,q*.7))}}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,V=h=>new T.Vector3(...rgb(h));
+// The browser can refuse 3D graphics, or take them away later. Then plain() draws the scene without the dots, until they come back.
+let R=null,down=true;try{R=new T.WebGLRenderer({canvas:$('c'),antialias:true});R.outputColorSpace=T.LinearSRGBColorSpace;R.autoClear=false;down=false}catch{}
+$('c').addEventListener('webglcontextlost',()=>{down=true});$('c').addEventListener('webglcontextrestored',()=>{down=false});
+const glsl=c=>`vec3 ink(float i){return ${c.slice(0,4).map((h,i)=>`i<${i}.5?vec3(${rgb(h).map(v=>v.toFixed(3))}):`).join('')}vec3(${rgb(c[4]).map(v=>v.toFixed(3))});}`;
+/* Colors for sunset, night, before dawn and sunrise. Each is [top of sky, horizon, sun, dots]. */
+const PAL=[['#08080a','#3c3c42','#ffb638','#b5b5bc'],['#070708','#111114','#ffb638','#dededf'],['#18181b','#4b4b52','#ffb638','#c9c9cf'],['#f3f2ef','#d3d2ce','#ffb638','#6c6c70']];
+/* One night, one entry per stop: which sky, and how much the sun glows. The sun rolls off to the left, it's dark for the middle of the page, and it rolls back in for the sunrise. */
+const SKY=[[0,.8],[1,.35],[1,.2],[1,.3],[1,.5],[1,.5],[2,.9],[3,1]];
+const K=SKY.map(([k,...a])=>[...PAL[k].map(V),...a]);
+/* The cutout of me on the stripes. */
+let sat;const seated=new Promise(r=>sat=r),who=new T.TextureLoader().load('img/sitting.webp',()=>{who.ready=1;sat()});who.premultiplyAlpha=true;
+const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},read:{value:0},born:{value:1},mv:{value:new T.Vector3()},st:{value:new T.Vector2()},roll:{value:0},who:{value:who},fig:{value:new T.Vector3()},sag:{value:0},px2:{value:1}};
+const bg=new T.Scene(),bc=new T.Camera();bg.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
+fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform float roll;uniform sampler2D who;uniform vec3 fig;uniform vec4 at;uniform vec2 R;uniform float hz,day,px2,sag,read;uniform vec2 st;float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
+ ${glsl(STRIPES)}
+ // Five stripes stacked outward from d=0, as color and coverage. d is in sun radii.
+ vec4 bands(float d,float a,int n){vec4 o=vec4(0);for(int i=0;i<n;i++){float y=float(i)*(st.x+st.y),k=smoothstep(-a,a,d-y)*smoothstep(-a,a,y+st.x-d);o+=vec4(ink(float(i))*k,k);}return o;}
+ void main(){float A=R.x/R.y,k=min(1.,A*1.25);vec2 p=vec2((u.x-at.x)*A,u.y-at.y);float r=length(p),e=at.z*k;
+ // The sun is heavy, so the edge of the floor dips under it. The dots use the same curve.
+ float dx=p.x/e,fl=hz-sag*e/pow(1.+dx*dx*.5,1.5);
+ float y=clamp((u.y-hz)/(1.-hz),0.,1.);vec3 c=mix(low,top,pow(y,.62));c=mix(c,mix(low,top,.75)*mix(.55,1.04,day),smoothstep(.0015,-.0015-read*.3,u.y-fl-read*.04));
+ float g=exp(-max(r-e,0.)*4.6)*at.w;c=mix(c,mix(low,sun*vec3(1.,.72,.5),.75),g*.7*step(fl,u.y)+g*.22*step(u.y,fl));
+ float up=smoothstep(-.001,.001,u.y-fl);float aa=.75/R.y,gs=R.y/px2*1.1;
+ // The stripes run in level from the left, bend over the sun and drop straight down to the horizon, so they follow it anywhere. st: thickness, gap.
+ float over=u.x<at.x?p.y:u.y<at.y?p.x:r;vec4 b=bands((over-e)/e-.1,aa/e,5)*up;float fine=.96-(hs(floor(p*gs))-.5)*.2;c=mix(c,b.rgb/max(b.a,.001),clamp(b.a,0.,1.)*fine);
+ // Me, sitting on the outer stripe: legs over the first three, then tucked behind the last two. fig: shown, lean, where the seat is across from the sun's center. Sizes are in sun radii, measured from the seat.
+ vec2 z=p/e-vec2(fig.z,1.1+st.x*5.+st.y*4.);z=vec2(cos(fig.y)*z.x-sin(fig.y)*z.y,sin(fig.y)*z.x+cos(fig.y)*z.y);z=vec2(z.x/(${ME}*0.5034)+.5,z.y/${ME}+.345);vec4 me=texture2D(who,z,-.6)*fig.x*step(abs(z.x-.5),.5)*step(abs(z.y-.5),.5);
+ me*=1.-clamp(bands((over-e)/e-.1,aa/e,2).a,0.,1.);c=c*(1.-me.a)+me.rgb*(1.-(hs(floor(p*gs))-.5)*.07);
+ // The sun's shading and grain turn with it as it rolls.
+ float cr=cos(roll),sr=sin(roll);vec2 j=vec2(cr*p.x+sr*p.y,cr*p.y-sr*p.x);float d=smoothstep(.0016,-.0016,r-e)*up;c=mix(c,mix(sun,vec3(.945,.49,.22),smoothstep(e*.6,-e,j.y)*.8),d*(.968-(hs(floor(j*gs))-.5)*.16));
+ float q=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(c+(q-.5)/170.,1.);}`})));
+/* The dots. A calm floor to the horizon, which folds itself into a small diagram for each thing I work on. */
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,200),NX=150,NZ=96,N=NX*NZ,g=new T.BufferGeometry(),A=()=>new Float32Array(N*3),P=[A(),A(),A(),A()],sd=new Float32Array(N*2);
+// The stack: four platforms with things built on top. Each box is its center, then half its size.
+const BOX=[...[0,1,2,3].map(i=>[0,i*.4-1.12,0,1.2,.09,1.2]),[-.62,.51,-.58,.38,.34,.42],[.52,.68,-.62,.42,.51,.36],[-.52,.34,.54,.46,.17,.44],[.62,.42,.5,.34,.25,.46]];
+// The game: a contribution graph, W by H squares, with a snake loose in it. ROUTE is the loop it follows, which visits every square: a walk around the outside of a random maze.
+const NTH=[],GW=12,GH=8,LEVEL=Array.from({length:GW*GH},()=>[0,0,1,1,2,3][Math.random()*6|0]),ROUTE=(()=>{const w=GW/2,h=GH/2,D=[[1,0],[0,1],[-1,0],[0,-1]],open=new Set,seen=new Set(['0,0']),go=[[0,0]];
+ while(go.length){const [x,y]=go[go.length-1],to=D.filter(([a,b])=>x+a>=0&&y+b>=0&&x+a<w&&y+b<h&&!seen.has([x+a,y+b].join()));if(!to.length){go.pop();continue}const [a,b]=to[Math.random()*to.length|0],n=[x+a,y+b];open.add([x,y,...n].join()).add([...n,x,y].join());seen.add(n.join());go.push(n)}
+ // keep a hand on the wall: turn toward it when it opens, and away when it's blocked
+ const free=(x,y,a,b)=>{const X=x+a,Y=y+b;if(X<0||Y<0||X>=GW||Y>=GH)return false;const p=[x>>1,y>>1],q=[X>>1,Y>>1];if(p.join()===q.join()){// inside one room, a wall runs out toward each open door
+   const [i,j]=p,n=a?[i,y&1?j+1:j-1]:[x&1?i+1:i-1,j];return !open.has([...p,...n].join())}return open.has([...p,...q].join())};
+ const at=new Map;let x=0,y=0,px=-1,py=-1;for(let k=0;k<GW*GH;k++){at.set(x+y*GW,k);const n=D.find(([a,b])=>free(x,y,a,b)&&!(x+a===px&&y+b===py)&&!at.has(x+a+(y+b)*GW));if(!n)break;px=x;py=y;x+=n[0];y+=n[1]}return at})();
+for(let i=0;i<N;i++){const a=i%NX,b=i/NX|0,u=a/(NX-1),v=b/(NZ-1),f=i/N,r=Math.random;sd[i*2]=r();sd[i*2+1]=r();
+ P[0].set([(u-.5)*(14+v*110),0,8-Math.pow(v,1.9)*88],i*3);
+ {const edge=r()<.62,k=r()<(edge?.72:.8)?r()*4|0:4+(r()*4|0),[x,y,z,...H]=BOX[k],q=[0,0,0];
+  // along the edges, evenly spaced; or on a grid across the faces
+  if(edge){const v=(NTH[k]=(NTH[k]||0)+1)*.618034%1*4,e=v|0;let l=(v-e)*(H[0]+H[1]+H[2]),m=0,n=0;while(m<2&&l>H[m])l-=H[m++];for(const j of[0,1,2])q[j]=j===m?(l/H[j]*2-1)*H[j]:(e>>n++&1?1:-1)*H[j]}
+  else{const m=k<4||r()<.35?1:r()<.5?0:2;for(const j of[0,1,2]){const n=Math.max(1,Math.round(H[j]/.065));q[j]=j===m?H[j]*(m===1||r()<.5?1:-1):(2*((r()*n|0)+.5)/n-1)*H[j]}}
+  P[1].set([x+q[0],y+q[1],z+q[2]],i*3)}
+ {const row=i%13;P[2].set([(r()*2-1)*2.05,(6-row)*.21,(row-6)*.05],i*3)}
+ {const c=i%(GW*GH),x=c%GW,y=c/GW|0,j=i/(GW*GH)|0,o=j%5<2,q=.135,k=j%4*Math.PI/2,l=(j*.618034%1*2-1)*q;let a,b;if(o){a=Math.cos(k)*q-Math.sin(k)*l;b=Math.sin(k)*q+Math.cos(k)*l}else{const n=((j/5|0)*3+j%5-2)%36;a=(n%6-2.5)*.042;b=((n/6|0)-2.5)*.042}
+  // z carries the rest: where the square is on the snake's route, how busy the square is, and whether this dot is in the middle or on the outline
+  P[3].set([(x-(GW-1)/2)*.345+a,(y-(GH-1)/2)*.345+b,ROUTE.get(c)*8+LEVEL[c]*2+(o?0:1)],i*3)}}
+P.forEach((p,i)=>g.setAttribute(i?'p'+i:'position',new T.BufferAttribute(p,3)));g.setAttribute('sd',new T.BufferAttribute(sd,2));
+const pts=new T.Points(g,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,vertexShader:`attribute vec3 p1,p2,p3;attribute vec2 sd;uniform float s,t,px,day,hz,sag,read,born;uniform vec3 mv;uniform vec4 at;uniform vec2 R;varying float a,h;varying vec3 tint;${glsl(LIT)}
+float wave(float x,float k){return (sin(x*5.+k*1.7+t*1.1)*.030+sin(x*11.-k*2.3-t*1.6)*.020+sin(x*23.+k*5.+t*2.)*.010)*(.4+.6*smoothstep(2.05,.9,abs(x)));}
+mat2 rot(float a){float c=cos(a),q=sin(a);return mat2(c,-q,q,c);}
+const vec3 BC[8]=vec3[8](${BOX.map(b=>`vec3(${b.slice(0,3).map(v=>v.toFixed(3))})`)}),BH[8]=vec3[8](${BOX.map(b=>`vec3(${b.slice(3).map(v=>v.toFixed(3))})`)});
+// How far each box is off its resting place: the platforms breathe, and the pieces on top lift and settle in turn.
+float up(float i){return i<3.5?(i-1.5)*.035*sin(t*.8):.0525*sin(t*.8)+.03+.26*pow(max(0.,sin(t*.55-(i-4.)*1.571)),8.);}
+float W(float k,float d){return smoothstep(d*.45,.55+d*.45,1.-clamp(abs(s-k),0.,1.));}
+void main(){vec3 f=position;f.y-=(1.-born)*(1.-born)*.9;f.y+=(sin(f.x*.55+t*.8)*.10+sin(f.z*.7-t*.9+f.x*.2)*.12)*smoothstep(60.,6.,-f.z+8.)*1.4;
+ vec3 b=p1;float id=0.,rim=0.;for(int i=0;i<8;i++){vec3 q=abs(p1-BC[i])-BH[i];if(max(q.x,max(q.y,q.z))<.004){id=float(i);rim=step(1.5,step(-.004,q.x)+step(-.004,q.y)+step(-.004,q.z));}}b.y+=up(id);
+ float ya=.72+sin(t*.25)*.16;vec3 bo=b;b.xz=rot(ya)*b.xz;b.yz=rot(-.58)*b.yz;if(mv.x==0.)b=b*.8+vec3(0.,.16,0.);
+ // a dot is hidden when a box stands between it and the camera
+ vec3 vd=normalize(cameraPosition-mv-b);vd.yz=vd.yz*rot(-.58);vd.xz=vd.xz*rot(ya);bo+=vd*.02;float hid=0.;for(int i=0;i<8;i++){vec3 c=BC[i]+vec3(0.,up(float(i)),0.)-bo,x0=(c-BH[i])/vd,x1=(c+BH[i])/vd,lo=min(x0,x1),hi=max(x0,x1);if(min(hi.x,min(hi.y,hi.z))>max(0.,max(lo.x,max(lo.y,lo.z))))hid=1.;}
+ // a stack of readings, one of which isn't like the others
+ float row=floor(6.5-p2.y/.21),odd=step(abs(row-7.),.1),bump=exp(-pow((p2.x-.5)*5.5,2.));vec3 d=p2;d.y+=wave(p2.x,row)+odd*bump*(.85+.08*sin(t*2.))*cos((p2.x-.5)*9.);d.xz=rot(-.38+sin(t*.25)*.08)*d.xz;d.yz=rot(-.2)*d.yz;
+ // a contribution graph; the snake eats each square it crosses, which fills back in later
+ float in3=mod(p3.z,2.),busy=mod(floor(p3.z/2.),4.),age=mod(t*4.5-floor(p3.z/8.),${GW*GH}.),snake=smoothstep(0.,.8,age)*(1.-smoothstep(9.2,10.,age));vec3 e=vec3(p3.xy*.94,snake*.2);e.x-=.06*step(.1,mv.x);e.xz=rot(-.42+sin(t*.25)*.08)*e.xz;e.yz=rot(-.36)*e.yz;
+ float w1=W(2.,sd.x),w2=W(1.,sd.x),w3=W(3.,sd.x);float w=min(1.,w1+w2+w3);vec3 m=(b*w1+d*w2+e*w3)/max(w1+w2+w3,.001);
+ m+=mv;float sw=w*(1.-w);vec3 p=mix(f,m,w);p.y+=sw*2.2*sd.y;p.x+=sw*sin(sd.y*40.)*1.2;
+ vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;
+ // Dots near the sun are dragged down and in with the floor, and light up a little as slow pulses run toward it. On a phone they dim instead, because the intro sits on them.
+ vec2 n=gl_Position.xy/gl_Position.w*.5+.5;float A=R.x/R.y,e0=at.z*min(1.,A*1.25),dx=(n.x-at.x)*A/e0,dn=max(hz-n.y,0.)/e0,pull=sag/pow(1.+dx*dx*.5,1.5)*(1.-w);
+ // sideways first, then down by the dip at the new spot, so no dot ends up above the edge of the floor
+ n.x-=(n.x-at.x)*pull*.5*exp(-dn*.6);dx=(n.x-at.x)*A/e0;pull=sag/pow(1.+dx*dx*.5,1.5)*(1.-w);n.y=mix(min(n.y,hz-.0015),n.y,w)-pull*e0*exp(-dn*.85);gl_Position.xy=(n*2.-1.)*gl_Position.w;float near=pull*(A>1.?2.:-.6)*exp(-dn*.75);
+ // The stripes' colors: one a layer in the stack, five readings with the odd one in the middle, and five along the snake.
+ h=w1*rim+w2*step(abs(row-7.),2.1)+w3*snake;tint=(ink(max(0.,4.-id))*w1+ink(clamp(9.-row,0.,4.))*w2+ink(clamp(floor(age/2.),0.,4.))*w3)/max(w1+w2+w3,.001);
+ float fl=smoothstep(95.,18.,-v.z)*.75;a=mix(fl,mix(mix(.92,mix(.4,.95,rim)*(1.-hid),w1),mix(.42,1.,snake)*(1.-in3)+in3*max(snake,busy*.32*smoothstep(45.,90.,age)),w3),w);a*=mix(1.,.34,read*(1.-w));if(born<1.)a*=smoothstep(0.,.3,born*1.3-(.55*smoothstep(-4.,60.,-f.z)+.45*sd.x));a=min(1.,a*(1.+near*(1.1+.8*sin(length(vec2(dx,dn))*5.+t*1.4))));
+ gl_PointSize=px*mix(clamp(22./-v.z,1.15,3.4),2.1+(w3*snake+w2*odd)*.9,w);}`,
+fragmentShader:`varying float a,h;varying vec3 tint;uniform vec3 dt;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(dt,tint,clamp(h,0.,1.)),smoothstep(.5,.32,r)*a);}`}));
+U.dt=U.dot;pts.frustumCulled=false;sc.add(pts);
+let q=Math.min(devicePixelRatio||1,2);let size='';const fit=()=>{const w=innerWidth,h=$('c').clientHeight;if(size===(size=[w,h,q].join()))return;/* a phone's toolbar coming and going changes nothing here */if(R){R.setPixelRatio(q);R.setSize(w,h,false)}cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
+const M=[0,0],m=[0,0];addEventListener('pointermove',e=>{if(tall()||e.pointerType==='touch')return;M[0]=e.clientX/innerWidth*2-1;M[1]=1-e.clientY/innerHeight*2},{passive:true});
+/* The opening's clock, in seconds. It starts once the font and the cutout are in. Opening the page partway down skips it, and scrolling hurries it along. */
+const root=document.documentElement;let began=0,clock=root.classList.contains('intro')?-1:9;const skip=()=>{clock=9;root.classList.remove('intro','roll')};
+if(clock<0){const late=ms=>new Promise(r=>setTimeout(r,ms));Promise.race([Promise.all([document.fonts.ready,seated]),late(1500)]).then(()=>{if(performance.now()>2900||scrollY>60)return skip();began=performance.now();clock=0;root.classList.replace('intro','roll')});}
+let lift=0,sat0=0,lean=0,s=along(stops()),w=raw(stops()),last=performance.now();const hv=new T.Vector3();
+function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=n;if(!calm)U.t.value+=dt;const at=stops(),z=along(at),y=raw(at),ease=calm?1:1-Math.exp(-dt*6);s+=(z-s)*ease;w+=(y-w)*ease;if(Math.abs(z-s)<.0004)s=z;if(Math.abs(y-w)<.0004)w=y;for(const i of[0,1])m[i]+=(M[i]-m[i])*(1-Math.exp(-dt*3));
+ const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));
+ // gone: how far off to the left the sun has rolled, 0 at home and 1 out of sight. The timing keeps it out from behind the words as they pass.
+ if(began&&clock<4){if(scrollY>60){began-=dt*6000;root.classList.remove('roll')}clock=(n-began)/1000;if(clock>=4)skip()}
+ // come: how far the sun still has to roll. ride: the same for me and my name.
+ const part=(a,d)=>clock<4?(1-T.MathUtils.clamp((clock-a)/d,0,1))**3:0,come=part(.45,1.5),ride=part(1.5,1.2);U.born.value=clock<0?0:T.MathUtils.smoothstep(clock,0,1.4);
+ const end=w>3.5,[hx,ez]=HOME[+end],off=end?1-Math.max(0,(w-6.1)/.9)**1.7:Math.min(1,w/.8)**2.8,gone=end?off:Math.max(off,come),A=innerWidth/$('c').clientHeight,e=ez*Math.min(1,A*1.25),trip=hx*A+e*3.2;
+ {const b=document.body.style;b.setProperty('--nx',-ride*(HOME[0][0]*A+e*.6)*$('c').clientHeight+'px');b.setProperty('--no',1-T.MathUtils.smoothstep(ride,.04,.6))}
+ U.at.value.set(hx-gone*trip/A,0,ez,a[4]+(b[4]-a[4])*f);U.roll.value=gone*trip/e;
+ // I lean back a little when the sun moves fast
+ const slide=end?0:ride*(hx*A/e+.6),seat=U.at.value.x*A/e-slide,v=(seat-sat0)/Math.max(dt,.008);sat0=seat;lean+=((calm?0:Math.max(-.13,Math.min(.13,-v*.05)))-lean)*(1-Math.exp(-dt*7));// at the end I sit further back, a quarter of the way across the page
+ U.fig.value.set(who.ready?1:0,lean,end?-.5-(hx-.25)*A/e:-.1-slide);
+ U.st.value.set(THICK,GAP);U.sag.value=SAG*(1-T.MathUtils.smoothstep(gone,.85,1));U.px2.value=q;lift=T.MathUtils.smoothstep(1-s,0,1);
+ document.body.style.setProperty('--in',1-(tall()?T.MathUtils.smoothstep(w,.05,.17):T.MathUtils.smoothstep(w,.12,.3)));
+ // the floor stays down until the sun has mostly passed over it, then folds into the first diagram
+ U.s.value=w<1?T.MathUtils.smoothstep(w,.42,.92):Math.max(1,s);U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
+ // read: how much the floor and its dots step back so the words over them are easy to read. All the way between the top and the sunrise.
+ U.read.value=T.MathUtils.smoothstep(s,.5,1)*(1-U.day.value);
+ document.body.classList.toggle('day',s>6.49);
+ cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();if(lift){hv.set(0,0,-80).project(cam);cam.projectionMatrix.elements[9]=-2*(hz0-(hv.y*.5+.5))*lift}// The diagram: above the words on a phone, a bit higher on a short one. Otherwise beside them, and further back when the window is narrow for its height, so it never runs off the side.
+ if(tall())U.mv.value.set(0,innerHeight<620?5.5:5,-5.6);else{const d=Math.max(7.8,1+12.6/A);U.mv.value.set(2.15,1.55+.1087*d,9-d)}
+ hv.set(0,0,-80).project(cam);U.hz.value=hv.y*.5+.5;U.at.value.y=U.hz.value+(end?e*.32:0);if($('flat').hidden===down){$('flat').hidden=!down;$('c').hidden=down}
+
+ if(down)plain();else{R.clear();R.render(bg,bc);R.render(sc,cam)}requestAnimationFrame(frame)}
+/* The same sky, floor, stripes, sun and cutout as the shader above, drawn flat. */
+function plain(){const c=$('flat'),d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=c.clientHeight,x=c.getContext('2d'),u=U,day=u.day.value,a=u.at.value,e=a.z*Math.min(1,W/H*1.25)*H,X=a.x*W,Y=(1-a.y)*H,hy=(1-u.hz.value)*H,far=X<-e*3;
+ if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}x.setTransform(d,0,0,d,0,0);
+ const mix=(p,q,t,k=1)=>`rgb(${['x','y','z'].map(i=>Math.min(255,(p[i]+(q[i]-p[i])*t)*k*255)).join()})`,lo=u.low.value,hi=u.top.value,sky=x.createLinearGradient(0,0,0,hy);for(let i=0;i<=6;i++)sky.addColorStop(i/6,mix(lo,hi,(1-i/6)**.62));x.fillStyle=sky;x.fillRect(0,0,W,H);
+ const glow=o=>{if(far)return;const g=x.createRadialGradient(X,Y,e*.9,X,Y,e+H*.6);for(let i=0;i<=6;i++)g.addColorStop(i/6,`rgba(210,120,45,${(Math.exp(-i/6*2.76)-.063*i/6)*a.w*o})`);x.fillStyle=g;x.fillRect(0,0,W,H)};glow(.5);
+ if(!far){x.lineWidth=THICK*e;STRIPES.forEach((k,i)=>{const r=(1.1+i*(THICK+GAP)+THICK/2)*e;x.strokeStyle=k;x.beginPath();x.moveTo(Math.min(0,X)-9,Y-r);x.lineTo(X,Y-r);x.arc(X,Y,r,-Math.PI/2,0);x.lineTo(X+r,H);x.stroke();});
+  const g=x.createLinearGradient(0,Y-e,0,Y+e);g.addColorStop(.2,mix(u.sun.value,u.sun.value,0));g.addColorStop(1,'#f28a3c');x.fillStyle=g;x.beginPath();x.arc(X,Y,e,0,7);x.fill();
+  if(who.ready){const h=ME*e,f=u.fig.value;x.save();x.beginPath();x.rect(0,0,W,Y-(1.1+THICK*2+GAP)*e);x.clip();x.translate(X+f.z*e,Y-OUT*e);x.rotate(f.y);x.drawImage(who.image,-h*.2517,-h*.655,h*.5034,h);x.restore()}}
+ x.fillStyle=mix(lo,hi,.75,.55+.49*day);x.beginPath();x.moveTo(0,H);for(let i=0;i<=W+12;i+=12)x.lineTo(i,hy+u.sag.value*e/(1+((i-X)/e)**2*.5)**1.5);x.lineTo(W+12,H);x.fill();x.save();x.clip();glow(.16);x.restore()}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
