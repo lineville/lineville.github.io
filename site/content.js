@@ -40,6 +40,8 @@ window.SITE = {
     'In 2015 I started at Vassar, where I studied computer science and math and worked as a teaching assistant. After college I joined QuantumScape in the Bay Area.',
     'In 2022 I moved to GitHub and went remote, first from the Bay Area, then from Boston for two years. Now I live in Los Angeles, working in person again at Sift.',
   ],
+  // Visitor counts, at https://lineville.goatcounter.com. This is the code picked at sign-up. Leave it empty to turn counting off.
+  goatcounter: 'lineville',
   email: 'liamgneville@gmail.com',
   links: [['GitHub', 'https://github.com/lineville'], ['LinkedIn', 'https://www.linkedin.com/in/liam-neville/']],
 };

@@ -157,6 +157,12 @@ const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=M
  // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits above my head
  const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-24)/wide):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*(OUT+ME*.655)+8;
  for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px','--tw':under?cx-e-x0-20+'px':'none'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);document.fonts.ready.then(place);
+/* Visitor counts, with no cookies: page views, links that lead off the page, and which sections people stop at. Only the live site counts. */
+if(S.goatcounter&&location.hostname==='lineville.github.io'){const js=document.createElement('script'),send=(path,title)=>window.goatcounter?.count?.({path,title,event:true});js.src='vendor/goatcounter.js';js.async=true;js.dataset.goatcounter=`https://${S.goatcounter}.goatcounter.com/count`;document.head.append(js);
+ const click=e=>{const a=e.target.closest?.('a[href]');if(!a||a.getAttribute('href')[0]==='#'||e.button>1)return;const n=a.protocol==='mailto:'?'Email':a.getAttribute('aria-label')||(a.querySelector('h3')?.firstChild||a).textContent.trim(),where=a.closest('header')?'menu':a.closest('main>[id]')?.id||'top';send(`click-${where}-${n}`.toLowerCase().replace(/[^a-z0-9]+/g,'-'),`Clicked ${n} (${where})`)};
+ addEventListener('click',click);addEventListener('auxclick',click);
+ // a section counts once, after it has held the middle of the screen for a second, so jumping past it from the menu doesn't
+ const wait=new Map,seen=new IntersectionObserver(es=>{for(const{target:t,isIntersecting:on}of es){clearTimeout(wait.get(t));if(on)wait.set(t,setTimeout(()=>{seen.unobserve(t);send('saw-'+t.id,'Saw '+t.id)},1000))}},{rootMargin:'-50% 0px -49% 0px'});for(const i of['focus','work','projects','about','contact'])seen.observe($(i))}
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
