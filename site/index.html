@@ -18,9 +18,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317171a'/%3E%3Cpath d='M6 21a10 10 0 0 1 20 0z' fill='%23f4f2ee'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash)document.documentElement.classList.add('intro')</script>
 <style>
-:root{color-scheme:dark;--ink:#fff;--dk:#17171a;--soft:#ffffffc7;--line:#ffffff24;--card:#ffffff12;--btn:#fff;--btnk:var(--dk);--halo:0 0 5px #0b0b0d,0 0 12px #0b0b0dcc}
-body.day{--ink:var(--dk);--soft:color-mix(in srgb,var(--dk) 85%,transparent);--line:color-mix(in srgb,var(--dk) 20%,transparent);--card:#ffffff66;--btn:var(--dk);--btnk:#fff;--halo:none}
+:root{color-scheme:dark;--ink:#fff;--dk:#17171a;--soft:#ffffffc7;--line:#ffffff24;--card:#ffffff12;--btn:#fff;--btnk:var(--dk);--tint:#cbcbce;--halo:0 0 5px #0b0b0d,0 0 12px #0b0b0dcc}
+body.day{--ink:var(--dk);--soft:color-mix(in srgb,var(--dk) 85%,transparent);--line:color-mix(in srgb,var(--dk) 20%,transparent);--card:#ffffff66;--btn:var(--dk);--btnk:#fff;--tint:#3b3b3e;--halo:none}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;background:#08080a}
 body{margin:0;color:var(--ink);font:400 18px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:color .25s}
@@ -83,11 +84,18 @@ h3 em{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:20px;
 #projects .rows a::after{right:-36px;top:28px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--s0));transition:scale .25s}#projects .rows a:hover::after{scale:1.4}#projects .rows a:nth-child(5n+2){--c:var(--s1)}#projects .rows a:nth-child(5n+3){--c:var(--s2)}#projects .rows a:nth-child(5n+4){--c:var(--s3)}#projects .rows a:nth-child(5n+5){--c:var(--s4)}
 .me{text-align:left;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;justify-items:start}.me>img{width:100%;height:auto;border-radius:28px}.me p{margin-top:18px}
 @media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
-/* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones), --tw (how wide the intro can be before it reaches the sun) and --in (fades the intro as it scrolls up past the sun) and --fs. */
-.hero{height:100lvh;text-align:left}.hero h1 span{display:block}.hero .name,.hero .line,.hero .more-info{position:absolute;left:0;margin:0}.hero p{margin:0 0 22px;max-width:39em;text-wrap:balance}.hero .more-info{max-width:var(--tw)}.line,.more-info{opacity:var(--in,1)}
+/* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones), --tw (how wide the intro can be before it reaches the sun) and --in and --in2 (fade the intro, then the line above it, as they scroll up past the sun) and --fs. */
+.hero{height:100lvh;text-align:left}.hero h1 span{display:block}.hero .name,.hero .line,.hero .more-info{position:absolute;left:0;margin:0}.hero p{margin:0 0 22px;max-width:39em;text-wrap:balance}.hero .more-info{max-width:var(--tw)}.line{opacity:var(--in2,1)}.more-info{opacity:var(--in,1)}
 .name{bottom:calc(100% - var(--z) + var(--b));font-size:var(--fs);font-weight:700;letter-spacing:-.045em;line-height:.9;white-space:nowrap;margin-left:-.05em!important}
 .line{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 26px);font-size:var(--l)}.more-info{--l:clamp(28px,3.5vw,46px);top:calc(var(--z) + var(--sag) + 40px + var(--l)*1.05)}
 @media(max-height:520px){.line{top:calc(var(--z) + 12px);--l:28px}.more-info{--l:28px;top:calc(var(--z) + 18px + 28px)}.hero p{font-size:16px;margin-bottom:12px}}
+/* The opening: the dots come up, the sun and its stripes roll in from the left, the cutout slides along the stripes to its seat with the name below it, then the rest of the words arrive one by one. The words wait hidden, but never for more than three seconds, in case the scene is slow or can't load. */
+.name{translate:var(--nx,0) 0;opacity:var(--no,1)}
+.intro .name,.intro .line,.intro #i,.intro .btn{opacity:0;animation:show .4s 3s forwards}@keyframes show{to{opacity:1}}
+.roll .line,.roll #i,.roll .btn{animation:land .7s cubic-bezier(.16,1,.3,1) 2.35s backwards}.roll #i{animation-delay:2.55s}.roll .btn{animation-delay:2.75s}@keyframes land{from{opacity:0;translate:0 22px;scale:.97}}
+/* Words crossing the stripes. --X and --Y are the sun's center, --e its radius and --D how far the stripes drop below it; --ox and --oy are the words' own corner. The script draws the same stripes inside the letters, mixed with --m of the stripe's color. */
+.ink{--c0:var(--ink);--m:64%;-webkit-text-fill-color:transparent;text-shadow:none!important;-webkit-background-clip:text;background-clip:text;background-color:var(--c0);background-repeat:no-repeat;--S:calc(var(--e)*1.7);--x0:calc(var(--X) - var(--ox));--y0:calc(var(--Y) - var(--oy));background-size:max(0px,var(--x0)) var(--S),var(--S) var(--S),var(--S) var(--D);background-position:0 calc(var(--y0) - var(--S)),var(--x0) calc(var(--y0) - var(--S)),var(--x0) var(--y0)}
+.ink.soft{--c0:var(--tint);--m:50%}h1 .ink,h2.ink{padding:.1em .08em .14em 0;margin:-.1em 0 -.14em!important}.hero .name.ink{margin:0 0 -.14em -.05em!important}
 /* small phones: keep the words clear of the diagram above them */
 @media(max-width:380px),(max-width:800px) and (max-height:700px){.f h2{font-size:27px}.f p{font-size:16px;line-height:1.5}.hero p{font-size:17.5px}}
 @media(max-width:1000px){.rows h3{font-size:22px}.rows a{column-gap:16px}}
@@ -151,8 +159,8 @@ const PAL=[['#08080a','#3c3c42','#ffb638','#b5b5bc'],['#070708','#111114','#ffb6
 const SKY=[[0,.8],[1,.35],[1,.2],[1,.3],[1,.5],[1,.5],[2,.9],[3,1]];
 const K=SKY.map(([k,...a])=>[...PAL[k].map(V),...a]);
 /* The cutout of me on the stripes, and its height in sun radii. */
-const ME='1.08',who=new T.TextureLoader().load('img/sitting.webp',()=>{who.ready=1});who.premultiplyAlpha=true;
-const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},read:{value:0},mv:{value:new T.Vector3()},st:{value:new T.Vector2()},roll:{value:0},who:{value:who},fig:{value:new T.Vector3()},sag:{value:0},px2:{value:1}};
+let sat;const seated=new Promise(r=>sat=r),ME='1.08',who=new T.TextureLoader().load('img/sitting.webp',()=>{who.ready=1;sat()});who.premultiplyAlpha=true;
+const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},read:{value:0},born:{value:1},mv:{value:new T.Vector3()},st:{value:new T.Vector2()},roll:{value:0},who:{value:who},fig:{value:new T.Vector3()},sag:{value:0},px2:{value:1}};
 const bg=new T.Scene(),bc=new T.Camera();bg.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
 fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform float roll;uniform sampler2D who;uniform vec3 fig;uniform vec4 at;uniform vec2 R;uniform float hz,day,px2,sag,read;uniform vec2 st;float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
  ${glsl(STRIPES)}
@@ -195,14 +203,14 @@ for(let i=0;i<N;i++){const a=i%NX,b=i/NX|0,u=a/(NX-1),v=b/(NZ-1),f=i/N,r=Math.ra
   // z carries the rest: where the square is on the snake's route, how busy the square is, and whether this dot is in the middle or on the outline
   P[3].set([(x-(GW-1)/2)*.345+a,(y-(GH-1)/2)*.345+b,ROUTE.get(c)*8+LEVEL[c]*2+(o?0:1)],i*3)}}
 P.forEach((p,i)=>g.setAttribute(i?'p'+i:'position',new T.BufferAttribute(p,3)));g.setAttribute('sd',new T.BufferAttribute(sd,2));
-const pts=new T.Points(g,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,vertexShader:`attribute vec3 p1,p2,p3;attribute vec2 sd;uniform float s,t,px,day,hz,sag,read;uniform vec3 mv;uniform vec4 at;uniform vec2 R;varying float a,h;varying vec3 tint;${glsl(LIT)}
+const pts=new T.Points(g,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,vertexShader:`attribute vec3 p1,p2,p3;attribute vec2 sd;uniform float s,t,px,day,hz,sag,read,born;uniform vec3 mv;uniform vec4 at;uniform vec2 R;varying float a,h;varying vec3 tint;${glsl(LIT)}
 float wave(float x,float k){return (sin(x*5.+k*1.7+t*1.1)*.030+sin(x*11.-k*2.3-t*1.6)*.020+sin(x*23.+k*5.+t*2.)*.010)*(.4+.6*smoothstep(2.05,.9,abs(x)));}
 mat2 rot(float a){float c=cos(a),q=sin(a);return mat2(c,-q,q,c);}
 const vec3 BC[8]=vec3[8](${BOX.map(b=>`vec3(${b.slice(0,3).map(v=>v.toFixed(3))})`)}),BH[8]=vec3[8](${BOX.map(b=>`vec3(${b.slice(3).map(v=>v.toFixed(3))})`)});
 // How far each box is off its resting place: the platforms breathe, and the pieces on top lift and settle in turn.
 float up(float i){return i<3.5?(i-1.5)*.035*sin(t*.8):.0525*sin(t*.8)+.03+.26*pow(max(0.,sin(t*.55-(i-4.)*1.571)),8.);}
 float W(float k,float d){return smoothstep(d*.45,.55+d*.45,1.-clamp(abs(s-k),0.,1.));}
-void main(){vec3 f=position;f.y+=(sin(f.x*.55+t*.8)*.10+sin(f.z*.7-t*.9+f.x*.2)*.12)*smoothstep(60.,6.,-f.z+8.)*1.4;
+void main(){vec3 f=position;f.y-=(1.-born)*(1.-born)*.9;f.y+=(sin(f.x*.55+t*.8)*.10+sin(f.z*.7-t*.9+f.x*.2)*.12)*smoothstep(60.,6.,-f.z+8.)*1.4;
  vec3 b=p1;float id=0.,rim=0.;for(int i=0;i<8;i++){vec3 q=abs(p1-BC[i])-BH[i];if(max(q.x,max(q.y,q.z))<.004){id=float(i);rim=step(1.5,step(-.004,q.x)+step(-.004,q.y)+step(-.004,q.z));}}b.y+=up(id);
  float ya=.72+sin(t*.25)*.16;vec3 bo=b;b.xz=rot(ya)*b.xz;b.yz=rot(-.58)*b.yz;if(mv.x==0.)b=b*.8+vec3(0.,.16,0.);
  // a dot is hidden when a box stands between it and the camera
@@ -220,31 +228,43 @@ void main(){vec3 f=position;f.y+=(sin(f.x*.55+t*.8)*.10+sin(f.z*.7-t*.9+f.x*.2)*
  n.x-=(n.x-at.x)*pull*.5*exp(-dn*.6);dx=(n.x-at.x)*A/e0;pull=sag/pow(1.+dx*dx*.5,1.5)*(1.-w);n.y=mix(min(n.y,hz-.0015),n.y,w)-pull*e0*exp(-dn*.85);gl_Position.xy=(n*2.-1.)*gl_Position.w;float near=pull*(A>1.?2.:-.6)*exp(-dn*.75);
  // The stripes' colors: one a layer in the stack, five readings with the odd one in the middle, and five along the snake.
  h=w1*rim+w2*step(abs(row-7.),2.1)+w3*snake;tint=(ink(max(0.,4.-id))*w1+ink(clamp(9.-row,0.,4.))*w2+ink(clamp(floor(age/2.),0.,4.))*w3)/max(w1+w2+w3,.001);
- float fl=smoothstep(95.,18.,-v.z)*.75;a=mix(fl,mix(mix(.92,mix(.4,.95,rim)*(1.-hid),w1),mix(.42,1.,snake)*(1.-in3)+in3*max(snake,busy*.32*smoothstep(45.,90.,age)),w3),w);a*=mix(1.,.34,read*(1.-w));a=min(1.,a*(1.+near*(1.1+.8*sin(length(vec2(dx,dn))*5.+t*1.4))));
+ float fl=smoothstep(95.,18.,-v.z)*.75;a=mix(fl,mix(mix(.92,mix(.4,.95,rim)*(1.-hid),w1),mix(.42,1.,snake)*(1.-in3)+in3*max(snake,busy*.32*smoothstep(45.,90.,age)),w3),w);a*=mix(1.,.34,read*(1.-w));if(born<1.)a*=smoothstep(0.,.3,born*1.3-(.55*smoothstep(-4.,60.,-f.z)+.45*sd.x));a=min(1.,a*(1.+near*(1.1+.8*sin(length(vec2(dx,dn))*5.+t*1.4))));
  gl_PointSize=px*mix(clamp(22./-v.z,1.15,3.4),2.1+(w3*snake+w2*odd)*.9,w);}`,
 fragmentShader:`varying float a,h;varying vec3 tint;uniform vec3 dt;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(dt,tint,clamp(h,0.,1.)),smoothstep(.5,.32,r)*a);}`}));
 U.dt=U.dot;pts.frustumCulled=false;sc.add(pts);
 let q=Math.min(devicePixelRatio||1,2);const fit=()=>{const w=innerWidth,h=$('c').clientHeight;if(R){R.setPixelRatio(q);R.setSize(w,h,false)}cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
+/* Words let the stripes' colors through as they pass over them. Between two stripes the letters keep a little of both. */
+{const c=(i,k)=>`color-mix(in srgb,${STRIPES[i]} ${k},var(--c0))`,at=d=>`calc(var(--e)*${d.toFixed(4)})`,T0=.065,G0=.045,L=[`var(--c0) ${at(1.05)}`];STRIPES.forEach((_,i)=>{const d=1.1+i*(T0+G0);if(i)L.push(`${c(i,'calc(var(--m)*.4)')} ${at(d-G0/2)}`);L.push(`${c(i,'var(--m)')} ${at(d)}`,`${c(i,'var(--m)')} ${at(d+T0)}`)});L.push(`var(--c0) ${at(1.1+T0*5+G0*4+.05)}`);
+ const l=L.join(),y=document.createElement('style');y.textContent=`.ink{background-image:linear-gradient(to top,${l}),radial-gradient(circle at 0 100%,${l}),linear-gradient(to right,${l})}`;document.head.append(y)}
+const words=[...document.querySelectorAll('.name,.line,#i,.f h2,.f p,.end h2,.end>p')],soak=(X,Y,e,D)=>{const b=document.body.style;let any=false;for(const w of words){const r=w.getBoundingClientRect(),on=X>-e*1.7&&r.bottom>Math.max(0,Y-e*1.7)&&r.top<Math.min(innerHeight,Y+D)&&r.left<X+e*1.7&&!(r.left>X-e&&r.right<X+e&&r.top>Y-e);w.classList.toggle('ink',on);if(on){any=true;w.style.setProperty('--ox',r.left+'px');w.style.setProperty('--oy',r.top+'px')}}
+ if(any){b.setProperty('--X',X+'px');b.setProperty('--Y',Y+'px');b.setProperty('--e',e+'px');b.setProperty('--D',Math.max(0,D)+'px')}};
 const M=[0,0],m=[0,0];addEventListener('pointermove',e=>{if(tall()||e.pointerType==='touch')return;M[0]=e.clientX/innerWidth*2-1;M[1]=1-e.clientY/innerHeight*2},{passive:true});
 /* The sun and its stripes at the top of the page. Thickness and gap are in sun radii; OUT is how far the outer stripe reaches, SAG how deep the sun sinks into the floor. */
 const THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38,HOME;
-const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left,wide=$('n').offsetWidth/parseFloat(getComputedStyle($('n')).fontSize)||4.7;// how wide the name is, in ems
+const place=()=>{$('n').classList.remove('ink');const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left,wide=$('n').offsetWidth/parseFloat(getComputedStyle($('n')).fontSize)||4.7;// how wide the name is, in ems
  const e=n&&!low?Math.min(w*.25,h*.13):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.82/wide,92),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
  hz0=low?.54:n?1-Math.max(e*(OUT+ME*.655)+fsn*.9+82,Math.min(h*.565,h-400))/h:.38;HOME=[[cx/w,e/h/k],[.5,low?.075:.115]];
  // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits above my head
  const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-24)/wide):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*(OUT+ME*.655)+8;
  for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px','--tw':under?cx-e-x0-20+'px':'none'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);document.fonts.ready.then(place);
-let lift=0,atx=0,lean=0,s=along(stops()),w=raw(stops()),last=performance.now();const hv=new T.Vector3();
+/* The opening's clock, in seconds. It starts once the font and the cutout are in. Opening the page partway down skips it, and scrolling hurries it along. */
+const root=document.documentElement;let began=0,clock=root.classList.contains('intro')?-1:9;const skip=()=>{clock=9;root.classList.remove('intro','roll')};
+if(clock<0){const late=ms=>new Promise(r=>setTimeout(r,ms));Promise.race([Promise.all([document.fonts.ready,seated]),late(1500)]).then(()=>{if(performance.now()>2900||scrollY>60)return skip();began=performance.now();clock=0;root.classList.replace('intro','roll')});}
+let lift=0,sat0=0,lean=0,s=along(stops()),w=raw(stops()),last=performance.now();const hv=new T.Vector3();
 function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=n;if(!calm)U.t.value+=dt;const at=stops(),z=along(at),y=raw(at),ease=calm?1:1-Math.exp(-dt*6);s+=(z-s)*ease;w+=(y-w)*ease;if(Math.abs(z-s)<.0004)s=z;if(Math.abs(y-w)<.0004)w=y;for(const i of[0,1])m[i]+=(M[i]-m[i])*(1-Math.exp(-dt*3));
  const i=Math.min(6,Math.floor(s)),r=s-i,f=i===6?T.MathUtils.smoothstep(r,.36,.64):r,a=K[i],b=K[i+1];['top','low','sun','dot'].forEach((k,j)=>U[k].value.lerpVectors(a[j],b[j],f));
  // gone: how far off to the left the sun has rolled, 0 at home and 1 out of sight. The timing keeps it out from behind the words as they pass.
- const end=w>3.5,[hx,ez]=HOME[+end],gone=end?1-Math.max(0,(w-6.1)/.9)**1.7:Math.min(1,w/.8)**2.8,A=innerWidth/$('c').clientHeight,e=ez*Math.min(1,A*1.25),trip=hx*A+e*3.2;
+ if(began&&clock<4){if(scrollY>60){began-=dt*6000;root.classList.remove('roll')}clock=(n-began)/1000;if(clock>=4)skip()}
+ // come: how far the sun still has to roll. ride: the same for me and my name.
+ const part=(a,d)=>clock<4?(1-T.MathUtils.clamp((clock-a)/d,0,1))**3:0,come=part(.45,1.5),ride=part(1.5,1.2);U.born.value=clock<0?0:T.MathUtils.smoothstep(clock,0,1.4);
+ const end=w>3.5,[hx,ez]=HOME[+end],off=end?1-Math.max(0,(w-6.1)/.9)**1.7:Math.min(1,w/.8)**2.8,gone=end?off:Math.max(off,come),A=innerWidth/$('c').clientHeight,e=ez*Math.min(1,A*1.25),trip=hx*A+e*3.2;
+ {const b=document.body.style;b.setProperty('--nx',-ride*(HOME[0][0]*A+e*.6)*$('c').clientHeight+'px');b.setProperty('--no',1-T.MathUtils.smoothstep(ride,.04,.6))}
  U.at.value.set(hx-gone*trip/A,0,ez,a[4]+(b[4]-a[4])*f);U.roll.value=gone*trip/e;
  // I lean back a little when the sun moves fast
- const v=(U.at.value.x-atx)*A/e/Math.max(dt,.008);atx=U.at.value.x;lean+=((calm?0:Math.max(-.13,Math.min(.13,-v*.05)))-lean)*(1-Math.exp(-dt*7));// at the end I sit further back, halfway between the edge of the page and the sun
- U.fig.value.set(who.ready?1:0,lean,end?-.5-A/e/4:-.1);
+ const slide=end?0:ride*(hx*A/e+.6),seat=U.at.value.x*A/e-slide,v=(seat-sat0)/Math.max(dt,.008);sat0=seat;lean+=((calm?0:Math.max(-.13,Math.min(.13,-v*.05)))-lean)*(1-Math.exp(-dt*7));// at the end I sit further back, halfway between the edge of the page and the sun
+ U.fig.value.set(who.ready?1:0,lean,end?-.5-A/e/4:-.1-slide);
  U.st.value.set(THICK,GAP);U.sag.value=SAG*(1-T.MathUtils.smoothstep(gone,.85,1));U.px2.value=q;lift=T.MathUtils.smoothstep(1-s,0,1);
- document.body.style.setProperty('--in',1-(tall()?T.MathUtils.smoothstep(w,.05,.17):T.MathUtils.smoothstep(w,.12,.3)));
+ {const f=(k,a,b)=>document.body.style.setProperty(k,1-T.MathUtils.smoothstep(w,a,b));if(tall()){f('--in',.05,.17);f('--in2',.23,.3)}else{f('--in',.34,.5);f('--in2',.4,.55)}}
  // the floor stays down until the sun has mostly passed over it, then folds into the first diagram
  U.s.value=w<1?T.MathUtils.smoothstep(w,.42,.92):Math.max(1,s);U.day.value=T.MathUtils.smoothstep(s,6.36,6.64);
  // read: how much the floor and its dots step back so the words over them are easy to read. All the way between the top and the sunrise.
@@ -252,6 +272,7 @@ function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=
  document.body.classList.toggle('day',s>6.49);
  cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();if(lift){hv.set(0,0,-80).project(cam);cam.projectionMatrix.elements[9]=-2*(hz0-(hv.y*.5+.5))*lift}U.mv.value.set(tall()?0:2.15,tall()?5:2.4,tall()?-5.6:1.2);
  hv.set(0,0,-80).project(cam);U.hz.value=hv.y*.5+.5;U.at.value.y=U.hz.value+(end?e*.32:0);if($('flat').hidden===down){$('flat').hidden=!down;$('c').hidden=down}
+ {const H=$('c').clientHeight,a=U.at.value,k=e*H;soak(a.x*innerWidth,(1-a.y)*H,k,(a.y-U.hz.value)*H+U.sag.value*k*.38)}
  if(down)plain();else{R.clear();R.render(bg,bc);R.render(sc,cam)}requestAnimationFrame(frame)}
 /* The same sky, floor, stripes, sun and cutout as the shader above, drawn flat. */
 function plain(){const c=$('flat'),d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=c.clientHeight,x=c.getContext('2d'),u=U,day=u.day.value,a=u.at.value,e=a.z*Math.min(1,W/H*1.25)*H,X=a.x*W,Y=(1-a.y)*H,hy=(1-u.hz.value)*H,far=X<-e*3;
