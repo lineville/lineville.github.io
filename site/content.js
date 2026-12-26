@@ -39,7 +39,6 @@ window.SITE = {
   about: [
     'In 2015 I started at Vassar, where I studied computer science and math and worked as a teaching assistant. After college I joined QuantumScape in the Bay Area.',
     'In 2022 I moved to GitHub and went remote, first from the Bay Area, then from Boston for two years. Now I live in Los Angeles, working in person again at Sift.',
-    'I like building things with a bit of me in them. Tennis keeps turning up, first as a tool for looking up rankings and now as a game you play with your webcam. My grandfather Don turns up too: he’s the one giving the advice in my blackjack game.',
   ],
   email: 'liamgneville@gmail.com',
   links: [['GitHub', 'https://github.com/lineville'], ['LinkedIn', 'https://www.linkedin.com/in/liam-neville/']],
