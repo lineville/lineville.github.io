@@ -16,11 +16,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Liam Neville’s personal website. It goes from sunset through night to sunrise as you scroll, with a retro striped sun that rolls off to the left and back in at the end, over a field of dots that fold into diagrams. A cutout of Liam sits on the stripes at both ends. Hovering Contact in the menu opens GitHub, LinkedIn and email links. It lists work, projects and contact links.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317171a'/%3E%3Cpath d='M6 21a10 10 0 0 1 20 0z' fill='%23f4f2ee'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#08080a">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash)document.documentElement.classList.add('intro')</script>
 <style>
 :root{color-scheme:dark;--ink:#fff;--dk:#17171a;--soft:#ffffffc7;--line:#ffffff24;--card:#ffffff12;--btn:#fff;--btnk:var(--dk);--halo:0 0 5px #0b0b0d,0 0 12px #0b0b0dcc}
+html:has(body.day){background:#f3f2ef}
 body.day{--ink:var(--dk);--soft:color-mix(in srgb,var(--dk) 85%,transparent);--line:color-mix(in srgb,var(--dk) 20%,transparent);--card:#ffffff66;--btn:var(--dk);--btnk:#fff;--halo:none}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;background:#08080a}
@@ -32,14 +35,13 @@ h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.05
 h1{font-size:clamp(42px,6.6vw,86px)}h2{font-size:clamp(32px,4vw,52px)}h3{font-weight:600;font-size:21px;letter-spacing:-.015em}
 .soft{color:var(--soft);text-shadow:var(--halo);text-wrap:pretty;transition:color .25s}
 header{position:fixed;top:14px;left:0;right:0;z-index:5;display:flex;justify-content:center;pointer-events:none}
-header div{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:5px;border-radius:30px;background:color-mix(in srgb,var(--dk) 80%,transparent);backdrop-filter:blur(16px);color:#fff;font-size:15px;font-weight:500}
-header div{position:relative}header a{padding:9px 15px;border-radius:22px}
+header div{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:5px;border-radius:30px;background:color-mix(in srgb,var(--dk) 80%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;font-size:15px;font-weight:500}
+header div{position:relative}header a{padding:10px 15px;border-radius:22px}
 /* the pill that slides to the section you're in */
 #spot{position:absolute;z-index:-1;left:0;top:5px;bottom:5px;width:var(--w,0);translate:var(--x,0) 0;border-radius:22px;background:#ffffff24;opacity:0;transition:translate .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),opacity .25s}#spot.on{opacity:1}
-header a:hover{background:#ffffff1f}
 /* Hovering Contact in the menu splays three links out of it like drops of goo, which pull apart as they land. Each link --i sits --r from the middle of the word, fanned out by --as. #goo melts the shapes together and draws the edge. */
 .soc{position:relative;--sp:cubic-bezier(.34,1.56,.64,1);--r:76px;--as:46deg;--a0:calc((var(--n) - 1)*-.5*var(--as))}
-.soc>a{position:relative;z-index:2;display:block}header .soc>a:hover{background:none}
+.soc>a{position:relative;z-index:2;display:block}
 .goo{position:absolute;inset:-30px -110px -120px;pointer-events:none;filter:url(#goo);opacity:0;transition:opacity .1s .2s}.soc.open .goo{opacity:1;transition-delay:0s}
 .goo i,.socl a{--a:calc(var(--a0) + var(--i)*var(--as));--x:calc(sin(var(--a))*var(--r));--y:calc(cos(var(--a))*var(--r));position:absolute}
 .goo i{left:50%;top:calc(50% - 45px);width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--dk);scale:.7;transition:translate .26s cubic-bezier(.4,0,.2,1),scale .26s}.soc.open .goo i{scale:1;transition:translate .55s var(--d,0s) var(--sp),scale .45s var(--d,0s) var(--sp)}
@@ -50,7 +52,7 @@ header a:hover{background:#ffffff1f}
 header .socl a{display:grid;place-items:center;width:44px;height:44px;margin:-22px;padding:0;border-radius:50%;opacity:0;scale:.3;transition:opacity .12s,translate .26s cubic-bezier(.4,0,.2,1),scale .26s,background .2s}
 header .soc.open .socl a{opacity:1;translate:var(--x) var(--y);scale:1;transition:opacity .2s var(--d),translate .55s var(--d) var(--sp),scale .45s var(--d) var(--sp),background .2s}
 .socl svg{width:20px;height:20px;fill:currentColor;display:block}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:26px;background:var(--btn);color:var(--btnk);font-weight:600;font-size:16.5px;transition:background .5s,color .5s,scale .2s}.btn:hover{scale:1.04}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:26px;background:var(--btn);color:var(--btnk);font-weight:600;font-size:16.5px;transition:background .5s,color .5s,scale .2s}
 /* The nudge to scroll: a plain arrow that dips now and then. The link is bigger than the drawing so it is easy to tap. */
 .down{display:grid;place-items:center;width:48px;height:48px;margin:-6px 0 0 -13px;color:var(--ink);opacity:.62;transition:opacity .25s}.down:hover,.down:focus-visible{opacity:1}.down svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;animation:dip 2.6s ease-in-out 4s infinite}@keyframes dip{0%,55%,100%{translate:0 0}28%{translate:0 6px}}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(100px,14svh,170px)}
@@ -60,9 +62,9 @@ header .soc.open .socl a{opacity:1;translate:var(--x) var(--y);scale:1;transitio
 #focus{padding-block:14svh}
 .f{min-height:104svh;display:grid;align-items:center}.f div{width:min(540px,48%)}.f h2{font-size:clamp(32px,3.6vw,46px)}.f p{margin-top:16px;font-size:20px;max-width:450px}
 .sec{padding-block:clamp(72px,10vw,130px)}
-.rows{margin-top:36px}.rows a>span{text-align:right}.rows a{display:grid;grid-template-columns:3fr 6fr 7em;gap:4px 32px;padding:24px 0;align-items:baseline}.rows h3{font-size:25px;transition:translate .25s}.rows a:hover h3{translate:10px 0}
+.rows{margin-top:36px}.rows a>span{text-align:right}.rows a{display:grid;grid-template-columns:3fr 6fr 7em;gap:4px 32px;padding:24px 0;align-items:baseline}.rows h3{font-size:25px;transition:translate .25s}
 .cards{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.cards .p{border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:translate .3s}a.p:hover{translate:0 -6px}
+.cards .p{border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:translate .3s}
 .cards .p:first-child{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
 .cards img{width:100%;height:auto;aspect-ratio:1.9;object-fit:cover;object-position:top;display:block}.cards .d{padding:22px 26px 26px;display:grid;gap:6px}.cards p{font-size:18px;line-height:1.5}.rows p{font-size:19px;line-height:1.5}.cards .soft,.me .soft{text-shadow:none}
 .cards h3{display:flex}.cards h3 span{margin-left:auto;font-weight:400;color:var(--soft)}
@@ -70,10 +72,10 @@ header .soc.open .socl a{opacity:1;translate:var(--x) var(--y);scale:1;transitio
 .end{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:20svh;padding-bottom:24px}
 .end p{margin:16px 0 26px;font-size:20px}
 footer{margin-top:auto;display:flex;gap:28px;font-weight:500}footer a{padding:10px 0}footer a:hover{text-decoration:underline;text-underline-offset:.25em}
-@media(max-width:800px){.w{width:calc(100% - 40px)}.f{align-items:end;padding-bottom:10svh}.f div{width:100%}.f h2{font-size:clamp(27px,7.9vw,40px)}.f p{font-size:18.5px;max-width:none}.rows p{font-size:18.5px}.hero p{font-size:18.5px}.rows a{grid-template-columns:1fr auto}.rows p{grid-column:1/-1;grid-row:2}.cards,.cards .p:first-child{grid-template-columns:1fr}.cards .p{grid-column:1/-1}header a{padding:9px 11px}}
+@media(max-width:800px){.w{width:calc(100% - 40px)}.f{align-items:end;padding-bottom:10svh}.f div{width:100%}.f h2{font-size:clamp(27px,7.9vw,40px)}.f p{font-size:18.5px;max-width:none}.rows p{font-size:18.5px}.hero p{font-size:18.5px}.rows a{grid-template-columns:1fr auto}.rows p{grid-column:1/-1;grid-row:2}.cards,.cards .p:first-child{grid-template-columns:1fr}.cards .p{grid-column:1/-1}header a{padding:10px 11px}}
 @media(prefers-reduced-motion:reduce){.down svg{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 /* the arrow on anything that opens */
-.go{width:.62em;height:.62em;margin-left:.4em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:translate .25s,opacity .25s}h3 .go{align-self:center}a:hover>h3 .go,a:hover>.d .go{translate:2px -2px;opacity:1}
+.go{width:.62em;height:.62em;margin-left:.4em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:translate .25s,opacity .25s}h3 .go{align-self:center}
 h3 em{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:20px;background:var(--s0);color:var(--dk);font-style:normal;font-weight:500;font-size:13px;line-height:1;letter-spacing:0;white-space:nowrap;align-self:center;vertical-align:.15em}h3 em.old{background:color-mix(in srgb,var(--s0),var(--s1))}
 @media(max-width:380px),(min-width:801px) and (max-width:1000px){.cards .d{padding-inline:16px}.cards h3 em{margin-left:7px;padding:5px 7px;font-size:12px}}
 /* The Work list's lines take the stripes' colors, ending on yellow. The lists under Projects have plain lines, and a timeline beside the years with dots in those colors. */
@@ -83,7 +85,7 @@ h3 em{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:20px;
 #projects .rows a::before,#projects .rows a::after{content:"";position:absolute;pointer-events:none}
 #projects .rows a::before{right:-32px;top:-1px;bottom:0;width:1px;background:color-mix(in srgb,var(--ink) 38%,transparent)}
 #projects .rows a:first-child::before{top:32px}#projects .rows a:last-child::before{bottom:auto;height:33px}
-#projects .rows a::after{right:-36px;top:28px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--s0));transition:scale .25s}#projects .rows a:hover::after{scale:1.4}#projects .rows a:nth-child(5n+2){--c:var(--s1)}#projects .rows a:nth-child(5n+3){--c:var(--s2)}#projects .rows a:nth-child(5n+4){--c:var(--s3)}#projects .rows a:nth-child(5n+5){--c:var(--s4)}
+#projects .rows a::after{right:-36px;top:28px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--s0));transition:scale .25s}#projects .rows a:nth-child(5n+2){--c:var(--s1)}#projects .rows a:nth-child(5n+3){--c:var(--s2)}#projects .rows a:nth-child(5n+4){--c:var(--s3)}#projects .rows a:nth-child(5n+5){--c:var(--s4)}
 .me{text-align:left;grid-template-columns:300px minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;justify-items:start}.me>img{width:100%;height:auto;border-radius:28px}.me p{margin-top:18px}
 @media(max-width:800px){.me{grid-template-columns:1fr;gap:26px}.me>img{width:200px}}
 /* The top of the page. The script sets --z (where the horizon is, from the top), --b (how far the name sits above it), --sag (room for the dip on phones), --tw (how wide the intro can be before it reaches the sun) and --in (fades the intro as it scrolls up past the sun) and --fs. */
@@ -98,6 +100,12 @@ h3 em{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:20px;
 /* small phones: keep the words clear of the diagram above them */
 @media(max-width:380px),(max-width:800px) and (max-height:700px){.f h2{font-size:27px}.f p{font-size:16px;line-height:1.5}.hero p{font-size:17.5px}.down{margin-top:-22px}}
 @media(max-width:1000px){.rows h3{font-size:22px}.rows a{column-gap:16px}}
+@media(max-width:800px) and (max-height:620px){.f{padding-bottom:26px}}
+@media(max-width:340px){.rows h3{font-size:20px}.rows a{column-gap:8px}.cards h3{font-size:18px;white-space:nowrap}.cards h3 em{margin-left:6px;padding:5px 6px;font-size:11px}.cards h3 span{font-size:16px}}
+/* phones held sideways: keep the words out from under the menu */
+@media(max-height:520px) and (min-width:560px){.f{padding-top:56px}.f h2{font-size:26px}.f p{font-size:16px;line-height:1.5;margin-top:10px}.end{padding-top:76px}.me{padding-block:80px}}
+/* Only where there's a real pointer. On a touch screen these would stick after a tap. */
+@media(hover:hover){header a:hover{background:#ffffff1f}header .soc>a:hover{background:none}.btn:hover{scale:1.04}.rows a:hover h3{translate:10px 0}a.p:hover{translate:0 -6px}a:hover>h3 .go,a:hover>.d .go{translate:2px -2px;opacity:1}#projects .rows a:hover::after{scale:1.4}}
 </style>
 </head>
 <body>
@@ -113,18 +121,8 @@ h3 em{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:20px;
 <div class="w end" id="contact" data-key><h2>Let’s chat</h2><p class="soft">Email is the best way to reach me.</p><a class="btn" id="em"></a><footer id="ft"></footer></div>
 </main>
 <script src="content.js"></script>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module">
-import * as T from 'three';
-const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
-// Scroll position as a smooth 0..n number: n is reached when the nth [data-key] element is centred.
-// Each stop holds for a while, so transitions happen between sections and not while you're reading.
-const stops=()=>[...document.querySelectorAll('[data-key]')].map(e=>{const r=e.getBoundingClientRect();return r.top+scrollY+r.height/2});
-const along=(at,hold=.28)=>{const y=scrollY+innerHeight/2;let i=0;while(i<at.length-1&&y>at[i+1])i++;if(i>=at.length-1||y<=at[0])return i;const t=Math.max(0,Math.min(1,((y-at[i])/(at[i+1]-at[i])-hold)/(1-2*hold)));return i+t*t*(3-2*t)};
-/* The same, but straight from the scroll position with no pauses. The sun rolls on this. */
-const raw=at=>{const y=scrollY+innerHeight/2;let i=0;while(i<at.length-2&&y>at[i+1])i++;return i+Math.max(0,Math.min(1,(y-at[i])/(at[i+1]-at[i])))};
-// Drops resolution when frames run slow, so weak GPUs stay smooth.
-const pacer=(max,set)=>{let q=max,n=0,t=0;return dt=>{if(document.hidden||dt>.5)return;t+=dt;if(++n<40)return;const f=t/n;n=t=0;if(f>.024&&q>.5)set(q=Math.max(.5,q*.8))}};
+<script>
+// The words, the menu and the layout of the top of the page. This part runs on its own, so the page still works if the 3D scene below is slow to arrive or never does.
 const $=i=>document.getElementById(i),S=SITE,x='target="_blank" rel="noopener"';
 $('n').textContent=S.name;$('t').textContent=S.title;$('i').innerHTML=S.work.reduce((t,[n,,,u])=>t.replace(n,`<a href="${u}" ${x}>${n}</a>`),S.intro);$('bio').innerHTML=S.about.map(p=>`<p class="soft">${p}</p>`).join('');
 $('focus').innerHTML=S.focus.map(([h,p])=>`<section class="w f" data-key><div><h2>${h}</h2><p class="soft">${p}</p></div></section>`).join('');
@@ -146,20 +144,44 @@ const ICONS={Email:'M2.6 5h18.8L12 12.3zM1.2 6.6 12 15l10.8-8.4V17a2 2 0 0 1-2 2
 let here;const mark=again=>{const as=[...$('menu').querySelectorAll('a[href^="#"]')],end=scrollY+innerHeight>=document.documentElement.scrollHeight-4,now=end?as[as.length-1]:as.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.5).pop();if(now===here&&again!==true)return;
  const from=here;here=now;for(const a of as)a===now?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current');const p=$('spot');p.classList.toggle('on',!!now);if(!now)return;const r=now.getBoundingClientRect(),b=$('menu').getBoundingClientRect();if(!from)p.style.transition='opacity .25s';p.style.setProperty('--x',r.left-b.left+'px');p.style.setProperty('--w',r.width+'px');if(!from){p.offsetWidth;p.style.transition=''}};
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',()=>mark(true));document.fonts.ready.then(()=>mark(true));
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=()=>innerWidth<=800,V=h=>new T.Vector3(...rgb(h));
+/* STRIPES are the five colors around the sun; LIT is the same five with the dark two brightened, for thin lines and dots on black. */
+const STRIPES=['#f4c75c','#f2963a','#e56545','#b33e4a','#6e2d47'],LIT=['#f4c75c','#f2963a','#e56545','#d14b5a','#a8507a'];
+LIT.forEach((c,i)=>document.body.style.setProperty('--s'+i,c));
+/* The sun and its stripes at the top of the page. Thickness and gap are in sun radii; OUT is how far the outer stripe reaches, SAG how deep the sun sinks into the floor, and ME the height of the cutout. */
+const ME='1.08',THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38,HOME;
+const tall=()=>innerWidth<=800;
+const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left,wide=$('n').offsetWidth/parseFloat(getComputedStyle($('n')).fontSize)||4.7;// how wide the name is, in ems
+ const e=n&&!low?Math.min(w*.25,h*.13):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.82/wide,92),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
+ hz0=low?.54:n?1-Math.max(e*(OUT+ME*.655)+fsn*.9+82,Math.min(h*.565,h-400))/h:.38;HOME=[[cx/w,e/h/k],[low?.8:.5,low?.09:n&&h<620?.095:.115]];
+ // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits above my head
+ const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-24)/wide):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*(OUT+ME*.655)+8;
+ for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px','--tw':under?cx-e-x0-20+'px':'none'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);document.fonts.ready.then(place);
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as T from 'three';
+// The scene behind the page.
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+// Scroll position as a smooth 0..n number: n is reached when the nth [data-key] element is centred.
+// Each stop holds for a while, so transitions happen between sections and not while you're reading.
+const stops=()=>[...document.querySelectorAll('[data-key]')].map(e=>{const r=e.getBoundingClientRect();return r.top+scrollY+r.height/2});
+const along=(at,hold=.28)=>{const y=scrollY+innerHeight/2;let i=0;while(i<at.length-1&&y>at[i+1])i++;if(i>=at.length-1||y<=at[0])return i;const t=Math.max(0,Math.min(1,((y-at[i])/(at[i+1]-at[i])-hold)/(1-2*hold)));return i+t*t*(3-2*t)};
+/* The same, but straight from the scroll position with no pauses. The sun rolls on this. */
+const raw=at=>{const y=scrollY+innerHeight/2;let i=0;while(i<at.length-2&&y>at[i+1])i++;return i+Math.max(0,Math.min(1,(y-at[i])/(at[i+1]-at[i])))};
+// Drops resolution when frames run slow, so weak GPUs stay smooth. If it gets to the bottom and that didn't help, something else sets the pace, such as a phone saving power at 30 frames a second, so it goes back to sharp and leaves it there.
+const pacer=(max,set)=>{let q=max,n=0,t=0,was=0;return dt=>{if(document.hidden||dt>.5||was<0)return;t+=dt;if(++n<40)return;const f=t/n;n=t=0;if(was&&q<=.5){if(f>was*.85)set(q=max);was=-1}else if(f>.024&&q>.5){was=was||f;set(q=Math.max(.5,q*.7))}}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,V=h=>new T.Vector3(...rgb(h));
 // The browser can refuse 3D graphics, or take them away later. Then plain() draws the scene without the dots, until they come back.
 let R=null,down=true;try{R=new T.WebGLRenderer({canvas:$('c'),antialias:true});R.outputColorSpace=T.LinearSRGBColorSpace;R.autoClear=false;down=false}catch{}
 $('c').addEventListener('webglcontextlost',()=>{down=true});$('c').addEventListener('webglcontextrestored',()=>{down=false});
-/* Colors for sunset, night, before dawn and sunrise. Each is [top of sky, horizon, sun, dots]. STRIPES are the five colors around the sun; LIT is the same five with the dark two brightened, for thin lines and dots on black. */
-const STRIPES=['#f4c75c','#f2963a','#e56545','#b33e4a','#6e2d47'],LIT=['#f4c75c','#f2963a','#e56545','#d14b5a','#a8507a'];
 const glsl=c=>`vec3 ink(float i){return ${c.slice(0,4).map((h,i)=>`i<${i}.5?vec3(${rgb(h).map(v=>v.toFixed(3))}):`).join('')}vec3(${rgb(c[4]).map(v=>v.toFixed(3))});}`;
-LIT.forEach((c,i)=>document.body.style.setProperty('--s'+i,c));
+/* Colors for sunset, night, before dawn and sunrise. Each is [top of sky, horizon, sun, dots]. */
 const PAL=[['#08080a','#3c3c42','#ffb638','#b5b5bc'],['#070708','#111114','#ffb638','#dededf'],['#18181b','#4b4b52','#ffb638','#c9c9cf'],['#f3f2ef','#d3d2ce','#ffb638','#6c6c70']];
 /* One night, one entry per stop: which sky, and how much the sun glows. The sun rolls off to the left, it's dark for the middle of the page, and it rolls back in for the sunrise. */
 const SKY=[[0,.8],[1,.35],[1,.2],[1,.3],[1,.5],[1,.5],[2,.9],[3,1]];
 const K=SKY.map(([k,...a])=>[...PAL[k].map(V),...a]);
-/* The cutout of me on the stripes, and its height in sun radii. */
-let sat;const seated=new Promise(r=>sat=r),ME='1.08',who=new T.TextureLoader().load('img/sitting.webp',()=>{who.ready=1;sat()});who.premultiplyAlpha=true;
+/* The cutout of me on the stripes. */
+let sat;const seated=new Promise(r=>sat=r),who=new T.TextureLoader().load('img/sitting.webp',()=>{who.ready=1;sat()});who.premultiplyAlpha=true;
 const U={top:{value:V('#000000')},low:{value:V('#000000')},sun:{value:V('#000000')},dot:{value:V('#000000')},at:{value:new T.Vector4()},hz:{value:.3},R:{value:new T.Vector2(1,1)},t:{value:0},s:{value:0},px:{value:1},day:{value:0},read:{value:0},born:{value:1},mv:{value:new T.Vector3()},st:{value:new T.Vector2()},roll:{value:0},who:{value:who},fig:{value:new T.Vector3()},sag:{value:0},px2:{value:1}};
 const bg=new T.Scene(),bc=new T.Camera();bg.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
 fragmentShader:`varying vec2 u;uniform vec3 top,low,sun;uniform float roll;uniform sampler2D who;uniform vec3 fig;uniform vec4 at;uniform vec2 R;uniform float hz,day,px2,sag,read;uniform vec2 st;float hs(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
@@ -232,16 +254,8 @@ void main(){vec3 f=position;f.y-=(1.-born)*(1.-born)*.9;f.y+=(sin(f.x*.55+t*.8)*
  gl_PointSize=px*mix(clamp(22./-v.z,1.15,3.4),2.1+(w3*snake+w2*odd)*.9,w);}`,
 fragmentShader:`varying float a,h;varying vec3 tint;uniform vec3 dt;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(dt,tint,clamp(h,0.,1.)),smoothstep(.5,.32,r)*a);}`}));
 U.dt=U.dot;pts.frustumCulled=false;sc.add(pts);
-let q=Math.min(devicePixelRatio||1,2);const fit=()=>{const w=innerWidth,h=$('c').clientHeight;if(R){R.setPixelRatio(q);R.setSize(w,h,false)}cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
+let q=Math.min(devicePixelRatio||1,2);let size='';const fit=()=>{const w=innerWidth,h=$('c').clientHeight;if(size===(size=[w,h,q].join()))return;/* a phone's toolbar coming and going changes nothing here */if(R){R.setPixelRatio(q);R.setSize(w,h,false)}cam.aspect=w/h;cam.updateProjectionMatrix();U.R.value.set(w*q,h*q);U.px.value=q*Math.max(1,h/900)};const pace=pacer(q,v=>{q=v;fit()});fit();addEventListener('resize',fit);
 const M=[0,0],m=[0,0];addEventListener('pointermove',e=>{if(tall()||e.pointerType==='touch')return;M[0]=e.clientX/innerWidth*2-1;M[1]=1-e.clientY/innerHeight*2},{passive:true});
-/* The sun and its stripes at the top of the page. Thickness and gap are in sun radii; OUT is how far the outer stripe reaches, SAG how deep the sun sinks into the floor. */
-const THICK=.065,GAP=.045,OUT=1.1+THICK*5+GAP*4,SAG=.42;let hz0=.38,HOME;
-const place=()=>{const w=innerWidth,h=$('c').clientHeight,n=tall(),low=h<520,k=Math.min(1,w/h*1.25),x0=$('n').parentNode.parentNode.getBoundingClientRect().left,wide=$('n').offsetWidth/parseFloat(getComputedStyle($('n')).fontSize)||4.7;// how wide the name is, in ems
- const e=n&&!low?Math.min(w*.25,h*.13):Math.min(h*(low?.19:.235),w*.17),fsn=Math.min(w*.82/wide,92),cx=Math.min(w*.77,w-e*OUT-Math.max(14,w*.02));// on a phone, sit high enough that the button clears the browser's toolbar, but keep the name below the menu
- hz0=low?.54:n?1-Math.max(e*(OUT+ME*.655)+fsn*.9+82,Math.min(h*.565,h-400))/h:.38;HOME=[[cx/w,e/h/k],[.5,low?.075:.115]];
- // on a wide screen the name sits under the stripes, beside the sun; on a phone it sits above my head
- const under=!n||low,fs=under?Math.min(w*.112,150,e*.92,(cx-e-x0-24)/wide):fsn,b=under?Math.max(10,(e-fs*.72)/2-fs*.12):e*(OUT+ME*.655)+8;
- for(const[k,v]of Object.entries({'--z':(1-hz0)*100+'lvh','--b':b+'px','--fs':fs+'px','--sag':(under?0:e*SAG*.8)+'px','--tw':under?cx-e-x0-20+'px':'none'}))document.body.style.setProperty(k,v)};place();addEventListener('resize',place);document.fonts.ready.then(place);
 /* The opening's clock, in seconds. It starts once the font and the cutout are in. Opening the page partway down skips it, and scrolling hurries it along. */
 const root=document.documentElement;let began=0,clock=root.classList.contains('intro')?-1:9;const skip=()=>{clock=9;root.classList.remove('intro','roll')};
 if(clock<0){const late=ms=>new Promise(r=>setTimeout(r,ms));Promise.race([Promise.all([document.fonts.ready,seated]),late(1500)]).then(()=>{if(performance.now()>2900||scrollY>60)return skip();began=performance.now();clock=0;root.classList.replace('intro','roll')});}
@@ -256,8 +270,8 @@ function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=
  {const b=document.body.style;b.setProperty('--nx',-ride*(HOME[0][0]*A+e*.6)*$('c').clientHeight+'px');b.setProperty('--no',1-T.MathUtils.smoothstep(ride,.04,.6))}
  U.at.value.set(hx-gone*trip/A,0,ez,a[4]+(b[4]-a[4])*f);U.roll.value=gone*trip/e;
  // I lean back a little when the sun moves fast
- const slide=end?0:ride*(hx*A/e+.6),seat=U.at.value.x*A/e-slide,v=(seat-sat0)/Math.max(dt,.008);sat0=seat;lean+=((calm?0:Math.max(-.13,Math.min(.13,-v*.05)))-lean)*(1-Math.exp(-dt*7));// at the end I sit further back, halfway between the edge of the page and the sun
- U.fig.value.set(who.ready?1:0,lean,end?-.5-A/e/4:-.1-slide);
+ const slide=end?0:ride*(hx*A/e+.6),seat=U.at.value.x*A/e-slide,v=(seat-sat0)/Math.max(dt,.008);sat0=seat;lean+=((calm?0:Math.max(-.13,Math.min(.13,-v*.05)))-lean)*(1-Math.exp(-dt*7));// at the end I sit further back, a quarter of the way across the page
+ U.fig.value.set(who.ready?1:0,lean,end?-.5-(hx-.25)*A/e:-.1-slide);
  U.st.value.set(THICK,GAP);U.sag.value=SAG*(1-T.MathUtils.smoothstep(gone,.85,1));U.px2.value=q;lift=T.MathUtils.smoothstep(1-s,0,1);
  document.body.style.setProperty('--in',1-(tall()?T.MathUtils.smoothstep(w,.05,.17):T.MathUtils.smoothstep(w,.12,.3)));
  // the floor stays down until the sun has mostly passed over it, then folds into the first diagram
@@ -265,7 +279,8 @@ function frame(n){const dt=Math.min(.05,(n-last)/1000);pace((n-last)/1000);last=
  // read: how much the floor and its dots step back so the words over them are easy to read. All the way between the top and the sunrise.
  U.read.value=T.MathUtils.smoothstep(s,.5,1)*(1-U.day.value);
  document.body.classList.toggle('day',s>6.49);
- cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();if(lift){hv.set(0,0,-80).project(cam);cam.projectionMatrix.elements[9]=-2*(hz0-(hv.y*.5+.5))*lift}U.mv.value.set(tall()?0:2.15,tall()?5:2.4,tall()?-5.6:1.2);
+ cam.position.set(m[0]*.5,1.55+m[1]*.12,9);cam.rotation.set(.165,-m[0]*.025,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();if(lift){hv.set(0,0,-80).project(cam);cam.projectionMatrix.elements[9]=-2*(hz0-(hv.y*.5+.5))*lift}// The diagram: above the words on a phone, a bit higher on a short one. Otherwise beside them, and further back when the window is narrow for its height, so it never runs off the side.
+ if(tall())U.mv.value.set(0,innerHeight<620?5.5:5,-5.6);else{const d=Math.max(7.8,11.4/A);U.mv.value.set(2.15,1.55+.1087*d,9-d)}
  hv.set(0,0,-80).project(cam);U.hz.value=hv.y*.5+.5;U.at.value.y=U.hz.value+(end?e*.32:0);if($('flat').hidden===down){$('flat').hidden=!down;$('c').hidden=down}
 
  if(down)plain();else{R.clear();R.render(bg,bc);R.render(sc,cam)}requestAnimationFrame(frame)}
